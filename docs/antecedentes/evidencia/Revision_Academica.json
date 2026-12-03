@@ -1,0 +1,33 @@
+{
+  "revision": "2026-10-27",
+  "alcance": "Auditoría R2 de los PPT/PDF; no equivale a evaluación docente ni ensayo humano",
+  "identidad": "Recursos oficiales UdeC; Poppins y Roboto",
+  "diapositivas_entrega": 22,
+  "diapositivas_exposicion": 15,
+  "contenido_principal": 14,
+  "respaldos_solo_en_entrega": 7,
+  "autores_solo_en_portada": true,
+  "tiempos_de_exposicion_fuera_del_ppt": true,
+  "figuras": "C4 L1/L2/L3 y UML en exposición; siete mockups vectoriales en paneles y captura móvil",
+  "revision_visual": "22 láminas renderizadas, con revisión ampliada de encuesta, C4, UML, matriz y mockups",
+  "evidencia_tecnica": "15/15 PoC y 23/23 modelo reejecutados en aislamiento el 27/10/2026",
+  "comprobacion_pdf": "Cajas de texto, imágenes proporcionales y tipografías incorporadas en la QA del paquete",
+  "archivos": [
+    {
+      "ruta": "Orienta_E2_Grupo9.pptx",
+      "sha256": "4066ce46420b2605b6d3aefd93b3550eaebaf18ae8a8a7034d8686d16c44111b"
+    },
+    {
+      "ruta": "Orienta_E2_Grupo9.pdf",
+      "sha256": "ba54b4a8fe0486679af8de26bf66e55e00b7df9d54825934cfc91b83822ff6f6"
+    },
+    {
+      "ruta": "Orienta_E2_Exposicion_10_min.pptx",
+      "sha256": "a1e815764246fb74ae5f744d447dd12dc092c1cec452041d5d3460e0f7309374"
+    },
+    {
+      "ruta": "Orienta_E2_Exposicion_10_min.pdf",
+      "sha256": "9391a00d1e34b86ac4626f7c9de209a0897125c459c02937e525a9d4ded9ad01"
+    }
+  ]
+}

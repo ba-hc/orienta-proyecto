@@ -1,0 +1,321 @@
+{
+  "fecha": "2026-10-27T10:59:19.631580-03:00",
+  "alcance": "QA documental y artefactos E2; no nota docente,ensayo,CI,despliegue o validación de usuarios",
+  "checks": [
+    {
+      "comprobacion": "Original íntegro: Orienta_E1_Grupo9_Informe_SRS.pdf",
+      "resultado": "PASS",
+      "detalle": "b5ec22944882fb83a17f69da7633be5ad05f4fe09189fb620d57be185cab766f"
+    },
+    {
+      "comprobacion": "Original íntegro: Orienta_Grupo9_Guion_Jorge_E2.pdf",
+      "resultado": "PASS",
+      "detalle": "275dea19df8fd5930866366e9d00f2ce91c0aa070dc91c1921a27de3edb47ca7"
+    },
+    {
+      "comprobacion": "Original íntegro: Orienta_E2_01_Guia_del_Equipo.pdf",
+      "resultado": "PASS",
+      "detalle": "4d5cde85d1f9741b85d9156e25b46e16dec8b7adc3294fba74785bd2e9d70426"
+    },
+    {
+      "comprobacion": "Original íntegro: Orienta_E2_02_Guia_de_Defensa_Oral.pdf",
+      "resultado": "PASS",
+      "detalle": "574e9217013264b823498ea939492f8a6f726ca455c18c3b410539bacc18f13c"
+    },
+    {
+      "comprobacion": "Original íntegro: Enunciado_Proyecto_Semestral.pdf",
+      "resultado": "PASS",
+      "detalle": "4a671f62123b98d10f4c10deda41f1e9fd40d1947e1c2ee2c93a3a565b65ff2c"
+    },
+    {
+      "comprobacion": "Original íntegro: Rubricas_Proyecto_Semestral.pdf",
+      "resultado": "PASS",
+      "detalle": "f7b66c71e1e8469b5741f1a6431988030d55ab727d024e0ae2f529313fed5c0f"
+    },
+    {
+      "comprobacion": "Original íntegro: Proyecto Informático Syllabus.pdf",
+      "resultado": "PASS",
+      "detalle": "329032295a3bb8aa1cbc13f644c10d7e354c0c905f50257117519f2f6f6fc623"
+    },
+    {
+      "comprobacion": "E1 tiene49páginas",
+      "resultado": "PASS",
+      "detalle": "PDF original preservado"
+    },
+    {
+      "comprobacion": "PPT completo",
+      "resultado": "PASS",
+      "detalle": "14 principales y 8 anexos/referencias"
+    },
+    {
+      "comprobacion": "PPT exposición",
+      "resultado": "PASS",
+      "detalle": "14 láminas principales y una de referencias"
+    },
+    {
+      "comprobacion": "PDF Orienta_E2_Grupo9.pdf",
+      "resultado": "PASS",
+      "detalle": "Exportación real de LibreOffice"
+    },
+    {
+      "comprobacion": "PDF Orienta_E2_Exposicion_10_min.pdf",
+      "resultado": "PASS",
+      "detalle": "Exportación real de LibreOffice"
+    },
+    {
+      "comprobacion": "Notas de entrega académicas",
+      "resultado": "PASS",
+      "detalle": "Fuentes y alcance; sin coordinación de expositores"
+    },
+    {
+      "comprobacion": "Guiones en notas de exposición",
+      "resultado": "PASS",
+      "detalle": "Texto oral actualizado; asignaciones y cronómetro en guiones separados"
+    },
+    {
+      "comprobacion": "Objetos dentro de diapositiva",
+      "resultado": "PASS",
+      "detalle": []
+    },
+    {
+      "comprobacion": "Sin bloques dejados como plantilla",
+      "resultado": "PASS",
+      "detalle": []
+    },
+    {
+      "comprobacion": "Logo UdeC en todas las láminas",
+      "resultado": "PASS",
+      "detalle": []
+    },
+    {
+      "comprobacion": "Autores solo en portada",
+      "resultado": "PASS",
+      "detalle": []
+    },
+    {
+      "comprobacion": "Sin turnos/tiempos de exposición en láminas o notas",
+      "resultado": "PASS",
+      "detalle": []
+    },
+    {
+      "comprobacion": "Imágenes sin deformación",
+      "resultado": "PASS",
+      "detalle": []
+    },
+    {
+      "comprobacion": "Resolución efectiva de mockups",
+      "resultado": "PASS",
+      "detalle": {
+        "mínimo_ppi": 565.2,
+        "criterio_ppi": 135,
+        "imagenes_revisadas": 2
+      }
+    },
+    {
+      "comprobacion": "Texto renderizado dentro de márgenes",
+      "resultado": "PASS",
+      "detalle": []
+    },
+    {
+      "comprobacion": "Sin solapamientos significativos de texto en PDF",
+      "resultado": "PASS",
+      "detalle": {
+        "intersecciones_detectadas": [],
+        "metodo": "Cajas de líneas de texto de Poppler; inspección visual complementaria"
+      }
+    },
+    {
+      "comprobacion": "Tipografías institucionales incrustadas en PDF",
+      "resultado": "PASS",
+      "detalle": []
+    },
+    {
+      "comprobacion": "Tiempo planificado600s",
+      "resultado": "PASS",
+      "detalle": "Coordinación en el guion; no equivale a ensayo humano"
+    },
+    {
+      "comprobacion": "Exponen cinco roles",
+      "resultado": "PASS",
+      "detalle": "Todos tienen guion y transición"
+    },
+    {
+      "comprobacion": "50preguntas de defensa",
+      "resultado": "PASS",
+      "detalle": "Diez preguntas con respuesta por rol; original de Jorge adicional"
+    },
+    {
+      "comprobacion": "Cálculo independiente desde CSV",
+      "resultado": "PASS",
+      "detalle": [
+        3.95,
+        3.6,
+        2.2
+      ]
+    },
+    {
+      "comprobacion": "Referencias de notas declaradas",
+      "resultado": "PASS",
+      "detalle": "Fuentes por criterio en JSON"
+    },
+    {
+      "comprobacion": "Cinco riesgos y tres sacrificios",
+      "resultado": "PASS",
+      "detalle": "Incluye datos,licencias y disponibilidad de usuarios"
+    },
+    {
+      "comprobacion": "Riesgos ordenados",
+      "resultado": "PASS",
+      "detalle": "P×I ordinal; no pérdida esperada"
+    },
+    {
+      "comprobacion": "Costo ALT-1",
+      "resultado": "PASS",
+      "detalle": {
+        "HH": 400,
+        "CLP": 9240000
+      }
+    },
+    {
+      "comprobacion": "Costo ALT-2",
+      "resultado": "PASS",
+      "detalle": {
+        "HH": 460,
+        "CLP": 10585000
+      }
+    },
+    {
+      "comprobacion": "Costo ALT-3",
+      "resultado": "PASS",
+      "detalle": {
+        "HH": 400,
+        "CLP": 9255000
+      }
+    },
+    {
+      "comprobacion": "XLSX con fórmulas",
+      "resultado": "PASS",
+      "detalle": "Sin macros/enlaces externos"
+    },
+    {
+      "comprobacion": "XLSX recalculado en LibreOffice",
+      "resultado": "PASS",
+      "detalle": "Valores caché corresponden a fórmulas"
+    },
+    {
+      "comprobacion": "Resultado poc_contracts.json",
+      "resultado": "PASS",
+      "detalle": {
+        "aprobadas": 15,
+        "total": 15,
+        "alcance": "Contratos técnicos con fixture e instrumento sintéticos; no prueba de carga, validación psicométrica ni MVP completo"
+      }
+    },
+    {
+      "comprobacion": "Resultado modelo_integridad.json",
+      "resultado": "PASS",
+      "detalle": {
+        "aprobadas": 23,
+        "total": 23,
+        "alcance": "Modelo lógico y restricciones; no prueba de PostgreSQL ni del MVP completo"
+      }
+    },
+    {
+      "comprobacion": "Revisión de mockups en navegador",
+      "resultado": "PASS",
+      "detalle": {
+        "casos_observados": 12,
+        "limite": "No usuarios/psicometría/WCAG completa"
+      }
+    },
+    {
+      "comprobacion": "Captura 01_inicio",
+      "resultado": "PASS",
+      "detalle": "Captura real guardada desde el navegador"
+    },
+    {
+      "comprobacion": "Captura 03_intereses",
+      "resultado": "PASS",
+      "detalle": "Captura real guardada desde el navegador"
+    },
+    {
+      "comprobacion": "Captura 04_prioridades",
+      "resultado": "PASS",
+      "detalle": "Captura real guardada desde el navegador"
+    },
+    {
+      "comprobacion": "Captura 06_catalogo",
+      "resultado": "PASS",
+      "detalle": "Captura real guardada desde el navegador"
+    },
+    {
+      "comprobacion": "Captura 07_comparacion",
+      "resultado": "PASS",
+      "detalle": "Captura real guardada desde el navegador"
+    },
+    {
+      "comprobacion": "Captura 08_progreso",
+      "resultado": "PASS",
+      "detalle": "Captura real guardada desde el navegador"
+    },
+    {
+      "comprobacion": "Captura 09_privacidad",
+      "resultado": "PASS",
+      "detalle": "Captura real guardada desde el navegador"
+    },
+    {
+      "comprobacion": "Captura 10_movil_comparacion",
+      "resultado": "PASS",
+      "detalle": "Captura real guardada desde el navegador"
+    },
+    {
+      "comprobacion": "Enlaces locales Markdown",
+      "resultado": "PASS",
+      "detalle": []
+    },
+    {
+      "comprobacion": "PDF/DOCX legibles y no vacíos",
+      "resultado": "PASS",
+      "detalle": {
+        "PDF": 24,
+        "DOCX": 17,
+        "errores": []
+      }
+    },
+    {
+      "comprobacion": "Sin runtime/secretos/BD en archivos publicables",
+      "resultado": "PASS",
+      "detalle": []
+    },
+    {
+      "comprobacion": "Git diff sin errores de espacios",
+      "resultado": "PASS",
+      "detalle": "Revisión del diff local"
+    }
+  ],
+  "aprobadas": 51,
+  "total": 51,
+  "palabras_y_tiempos": {
+    "Jorge": {
+      "palabras": 267,
+      "segundos_plan": 120
+    },
+    "Mauro": {
+      "palabras": 252,
+      "segundos_plan": 130
+    },
+    "Benjamín": {
+      "palabras": 391,
+      "segundos_plan": 185
+    },
+    "Diego": {
+      "palabras": 183,
+      "segundos_plan": 85
+    },
+    "Lucas": {
+      "palabras": 184,
+      "segundos_plan": 80
+    }
+  },
+  "ensayo_humano": false
+}

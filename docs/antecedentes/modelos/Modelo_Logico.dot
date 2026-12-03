@@ -1,0 +1,55 @@
+digraph G {
+graph [bgcolor="white",pad="0.3",nodesep="0.4",ranksep="0.65",fontname="Noto Sans",fontsize=13];
+node [shape=box,style="rounded,filled",fillcolor="#EDF6F5",color="#087F7C",penwidth=1.3,fontname="Noto Sans",fontsize=12,margin="0.18,0.12"];
+edge [fontname="Noto Sans",fontsize=10,color="#53677B",fontcolor="#142840",arrowsize=0.7];
+rankdir=LR;node [shape=record,style=filled,fillcolor="#F3F7FA",fontsize=11];
+subgraph cluster_0 {label="Proceso personal";color="#B4CACF";
+titular [label="{titular|PK id\lreferencia_credencial\l}"];
+proceso [label="{proceso|PK id\lFK titular_id\lestado\lcreado\l}"];
+criterio [label="{criterio|PK codigo\lnombre\l}"];
+prioridad [label="{prioridad|PK proceso_id\lPK criterio_codigo\lnivel\l}"];
+guardado [label="{guardado|PK proceso_id\lPK oferta_id\lcreado\l}"];
+comparacion [label="{comparacion|PK id\lFK proceso_id\lFK revision_a\lFK revision_b\lcreado\l}"];
+}
+subgraph cluster_1 {label="Instrumento versionado";color="#B4CACF";
+instrumento [label="{instrumento|PK id\lnombre\lfuente\l}"];
+instrumento_version [label="{instrumento_version|PK id\lFK instrumento_id\lversion\lidioma\llicencia_url\lpermiso\l}"];
+item [label="{item|PK id\lFK version_id\lcodigo\lminimo\lmaximo\l}"];
+aplicacion [label="{aplicacion|PK id\lFK proceso_id\lFK version_id\lestado\l}"];
+respuesta [label="{respuesta|PK aplicacion_id\lPK item_id\lvalor\l}"];
+}
+subgraph cluster_2 {label="Catálogo y procedencia";color="#B4CACF";
+institucion [label="{institucion|PK id\lnombre\l}"];
+campus [label="{campus|PK id\lFK institucion_id\lnombre\l}"];
+carrera [label="{carrera|PK id\lnombre\l}"];
+oferta [label="{oferta|PK id\lFK carrera_id\lFK campus_id\lcodigo_oficial\lciclo\l}"];
+catalogo_version [label="{catalogo_version|PK id\letiqueta\lcreado\l}"];
+oferta_revision [label="{oferta_revision|PK id\lFK oferta_id\lFK catalogo_id\l}"];
+fuente [label="{fuente|PK id\lurl\ltitulo\lconsultado\lhash_documento\l}"];
+definicion [label="{definicion|PK codigo\lnombre\lsignificado\l}"];
+dato [label="{dato|PK id\lFK revision_id\lFK definicion_codigo\lperiodo\lunidad\lvalor\lestado\lFK fuente_id\l}"];
+}
+proceso -> titular [label="titular_id → id",fontsize=8];
+prioridad -> criterio [label="criterio_codigo → codigo",fontsize=8];
+prioridad -> proceso [label="proceso_id → id",fontsize=8];
+guardado -> oferta [label="oferta_id → id",fontsize=8];
+guardado -> proceso [label="proceso_id → id",fontsize=8];
+comparacion -> oferta_revision [label="revision_b → id",fontsize=8];
+comparacion -> oferta_revision [label="revision_a → id",fontsize=8];
+comparacion -> proceso [label="proceso_id → id",fontsize=8];
+instrumento_version -> instrumento [label="instrumento_id → id",fontsize=8];
+item -> instrumento_version [label="version_id → id",fontsize=8];
+aplicacion -> instrumento_version [label="version_id → id",fontsize=8];
+aplicacion -> proceso [label="proceso_id → id",fontsize=8];
+respuesta -> item [label="item_id → id",fontsize=8];
+respuesta -> aplicacion [label="aplicacion_id → id",fontsize=8];
+campus -> institucion [label="institucion_id → id",fontsize=8];
+oferta -> campus [label="campus_id → id",fontsize=8];
+oferta -> carrera [label="carrera_id → id",fontsize=8];
+oferta_revision -> catalogo_version [label="catalogo_id → id",fontsize=8];
+oferta_revision -> oferta [label="oferta_id → id",fontsize=8];
+dato -> fuente [label="fuente_id → id",fontsize=8];
+dato -> definicion [label="definicion_codigo → codigo",fontsize=8];
+dato -> oferta_revision [label="revision_id → id",fontsize=8];
+label="Modelo relacional E2 · PK: clave primaria · FK: referencia hija → padre (N:1)\nClaves compuestas: varios atributos PK · UNIQUE/CHECK/triggers completos en esquema_logico.sql\nSQLite es dialecto de comprobación; motor objetivo PostgreSQL pendiente de migración";labelloc=b;
+}
