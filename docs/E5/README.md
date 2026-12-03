@@ -19,7 +19,7 @@ Preparación de la defensa de 15 minutos y 10 minutos de preguntas. Este paquete
 | Cinco voces | Planificadas | Asignación propuesta; falta confirmación de cada integrante |
 | Diapositivas | Borrador | 15 láminas generadas desde el guion |
 | Checklist | Preparado | Comandos y criterios verificables |
-| Banco de preguntas | Preparado | 40 preguntas con límites |
+| Banco de preguntas | Preparado | 45 preguntas con límites |
 | Contingencia | Preparada | Falta probarla en el ensayo |
 | Ensayo cronometrado | Bloqueado | Requiere las cinco personas y fecha real |
 | Acta de ensayo | Bloqueado | No se inventan participantes, tiempos ni firmas |
