@@ -1,0 +1,9 @@
+{
+  "herramienta": "Impeccable detect",
+  "inicial": [
+    "tiny-text:11px"
+  ],
+  "correccion": "Textos mínimos de12px y estados hidden explícitos; revisión visual posterior",
+  "resultado_final": [],
+  "limite": "Detector heurístico; no certifica WCAG"
+}

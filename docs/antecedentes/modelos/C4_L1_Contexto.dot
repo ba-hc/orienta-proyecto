@@ -1,0 +1,33 @@
+digraph G { graph [bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans", fontsize=14]; node [shape=box, style="rounded,filled", fillcolor="#E9F5F4", color="#087F7C", penwidth=1.5, fontname="Noto Sans", fontsize=12, margin="0.15,0.12"]; edge [fontname="Noto Sans", fontsize=10, color="#546981", fontcolor="#142840", arrowsize=0.75];
+rankdir=TB;
+student [label="Estudiante
+[Persona]
+Explora y compara su propio proceso", fillcolor="#142840", fontcolor="white", color="#142840"];
+staff [label="Orientador/a
+[Persona indirecta]
+Sin panel MVP", fillcolor="#F1F5F9", color="#94A3B8"];
+family [label="Apoderado/a
+[Persona afectada]
+Sin acceso por defecto", fillcolor="#F1F5F9", color="#94A3B8"];
+system [label="Orienta
+[Sistema de software]
+Intereses, prioridades, catálogo,
+comparación y recuperación", fontsize=15];
+ops [label="Mantenedor del catálogo
+[Persona / equipo]
+Valida e importa publicaciones"];
+sources [label="Sitios oficiales de admisión
+[Sistemas externos]
+UdeC / Sistema de Acceso / SIES", fillcolor="#F1F5F9", color="#94A3B8"];
+staff -> student [label="Acompañamiento fuera del sistema",style=dashed];
+family -> student [label="Conversación fuera del sistema",style=dashed];
+student -> system [label="Respuestas, prioridades y consultas
+HTML / HTTPS (diseño)"];
+sources -> ops [label="Publicaciones consultadas
+HTTPS / descarga manual"];
+ops -> system [label="Carga validada y versionada
+CLI interna / archivo estructurado"];
+label="C4 L1 · Contexto de ALT-1 propuesta
+Azul oscuro: persona directa · Verde: sistema propio · Gris: externo o indirecto
+Flecha: intercambio indicado · Discontinua: relación fuera de Orienta"; labelloc=b;
+}

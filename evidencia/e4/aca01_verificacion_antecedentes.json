@@ -1,0 +1,9 @@
+{
+  "fecha": "2026-12-03T21:13:06+00:00",
+  "paquete": "docs/antecedentes",
+  "inventario": "docs/antecedentes/INVENTARIO.csv",
+  "archivos_inventariados": 79,
+  "enlaces_locales_revisados": 51,
+  "errores": [],
+  "resultado": "ok"
+}

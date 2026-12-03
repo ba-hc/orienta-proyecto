@@ -1,0 +1,4 @@
+[
+  {"code":"DEMO-A","title":"Oferta ficticia A","cycle":2027,"source_url":"https://example.invalid/orienta-e2/fixture-a","source_label":"Fixture sintética del equipo; sin validez académica","source_date":"2026-10-26","attributes":{"duracion":{"value":10,"unit":"semestres","period":"nominal"},"arancel":{"value":4000000,"unit":"CLP","period":"anual"},"empleabilidad":{"value":null,"unit":"%","period":"primer año"}}},
+  {"code":"DEMO-B","title":"Oferta ficticia B","cycle":2027,"source_url":"https://example.invalid/orienta-e2/fixture-b","source_label":"Fixture sintética del equipo; sin validez académica","source_date":"2026-10-26","attributes":{"duracion":{"value":8,"unit":"semestres","period":"nominal"},"arancel":{"value":3500000,"unit":"CLP","period":"anual"},"empleabilidad":{"value":80,"unit":"%","period":"primer año"}}}
+]

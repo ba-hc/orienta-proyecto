@@ -1,6 +1,6 @@
 # Cobertura de la rúbrica R2 · versión académica E2
 
-Revisión breve: **27/10/2026**. Fuente: [Rúbrica R2, pp.4–5](../../docs/curso/Rubricas_Proyecto_Semestral.pdf). La entrega contiene **22 diapositivas** (14 principales, 7 respaldos y una referencia bibliográfica); la exposición contiene **14 principales y una de referencias**, sin láminas de respaldo. El dossier conserva el desarrollo técnico extenso. Los documentos de preparación conservan turnos y tiempos; las diapositivas solo incluyen autores en portada y no muestran cronómetros o nombres de expositores.
+Revisión breve: **27/10/2026**. Fuente: [Rúbrica R2, pp.4–5](../fuentes/Rubricas_Proyecto_Semestral.pdf). La entrega contiene **22 diapositivas** (14 principales, 7 respaldos y una referencia bibliográfica); la exposición contiene **14 principales y una de referencias**, sin láminas de respaldo. El dossier conserva el desarrollo técnico extenso. Los documentos de preparación conservan turnos y tiempos; las diapositivas solo incluyen autores en portada y no muestran cronómetros o nombres de expositores.
 
 | Criterio | Peso | Contenido principal | Anexos / fuentes | Desarrollo preparado |
 | --- | --- | --- | --- | --- |
@@ -14,13 +14,12 @@ Revisión breve: **27/10/2026**. Fuente: [Rúbrica R2, pp.4–5](../../docs/curs
 
 ## Archivos de evaluación
 
-- [PPT académico de entrega](../../Orienta_E2_Grupo9.pptx) y [PDF](../../Orienta_E2_Grupo9.pdf).
-- [PPT académico de exposición](../../Orienta_E2_Exposicion_10_min.pptx) y [PDF](../../Orienta_E2_Exposicion_10_min.pdf).
-- [Dossier](Dossier_E2_Completo.pdf), [guion del equipo](Guion_E2_Equipo.pdf) y [50 preguntas](Preguntas_Defensa_E2.pdf).
-- [Revisión detallada de la rúbrica R2](Revision_Rubrica_R2_2026-10-27.pdf) · [Markdown](Revision_Rubrica_R2_2026-10-27.md).
-- [Matriz con fórmulas](../../integrantes/diego-gutierrez/Matriz_Decision_E2.xlsx), [modelo lógico](modelos/esquema_logico.sql) y [evidencia](evidencia).
+- [Dossier](Dossier_E2_Completo.md), [guion del equipo](Guion_E2_Equipo.md) y [50 preguntas](Preguntas_Defensa_E2.md).
+- [Revisión detallada de la rúbrica R2](Revision_Rubrica_R2_2026-10-27.md).
+- Las diapositivas de entrega y exposición se conservan en el checkout histórico privado; no se copian aquí para no ampliar la exposición de marca y metadatos. La cobertura se evalúa con el dossier y los guiones.
+- [Matriz con fórmulas](Matriz_Decision_E2.xlsx), [modelo lógico](modelos/esquema_logico.sql) y [evidencia](evidencia).
 - Revalidación local del 27/10: [PoC](evidencia/poc_revalidacion_2026-10-27.json) y [modelo lógico](evidencia/modelo_revalidacion_2026-10-27.json).
-- [Identidad UdeC y tipografías](../../docs/identidad/README.md); diagramas y paneles editables, con capturas PNG a 2× preservadas.
+- [Identidad UdeC y tipografías](../identidad/README.md); diagramas y paneles editables, con capturas PNG a 2× preservadas.
 
 ## Alcance de la cobertura
 
