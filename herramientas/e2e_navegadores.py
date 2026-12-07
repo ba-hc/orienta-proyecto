@@ -1,6 +1,7 @@
-"""Recorrido real Chromium/Firefox, escritorio/móvil, persistencia y supresión."""
+"""Recorrido real Chromium/Firefox, escritorio/m?vil, persistencia, PDF y supresi?n."""
 
 import json
+import re
 import secrets
 import time
 from pathlib import Path
@@ -25,22 +26,22 @@ with sync_playwright() as p:
             page.goto(BASE + "/acceso/")
             page.screenshot(path=str(out / f"{engine}-{width}-acceso.png"), full_page=True)
             page.get_by_label("Alias", exact=False).fill(alias)
-            page.get_by_label("Contraseña", exact=False).fill(password)
+            page.get_by_label("Contrase?a", exact=False).fill(password)
             page.get_by_role("button", name="Crear mi proceso", exact=True).click()
             page.wait_for_url(BASE + "/")
             page.goto(BASE + "/intereses/")
-            for i in range(1, 13):
-                page.locator(f"#id_q{i}").select_option("4" if i % 2 else "2")
-            page.get_by_role("button", name="Guardar respuestas y ver resumen").click()
-            page.get_by_role("heading", name="Lo que expresaste").wait_for()
+            for i in range(1, 31):
+                page.locator(f"#id_item_{i}").select_option("4" if i % 2 else "2")
+            page.get_by_role("button", name="Completar y ver perfil", exact=True).click()
+            page.get_by_role("heading", name="Perfil RIASEC registrado").wait_for()
             page.screenshot(path=str(out / f"{engine}-{width}-intereses.png"), full_page=True)
             page.goto(BASE + "/prioridades/")
-            page.get_by_label("Duración", exact=False).select_option("3")
+            page.get_by_label("Duraci?n", exact=False).select_option("3")
             page.get_by_label("Arancel anual", exact=False).select_option("2")
             page.get_by_role("button", name="Guardar prioridades").click()
             page.goto(BASE + "/catalogo/")
             assert page.locator("article.offer").count() == 91
-            page.get_by_label("Carrera o código").fill("13073")
+            page.get_by_label("Carrera o c?digo").fill("13073")
             page.get_by_role("button", name="Filtrar", exact=True).click()
             page.locator("article.offer form button").click()
             page.goto(BASE + "/catalogo/?q=13086")
@@ -55,19 +56,29 @@ with sync_playwright() as p:
             page.locator("#id_offer_a").select_option(a)
             page.locator("#id_offer_b").select_option(b)
             page.get_by_role("button", name="Guardar y comparar").click()
-            page.get_by_role("heading", name="Tu comparación guardada").wait_for()
+            page.get_by_role("heading", name="Tu comparaci?n guardada").wait_for()
             assert "Prioridad alta" in page.locator("main").inner_text()
-            assert "Información no disponible" in page.locator("main").inner_text()
+            assert "Informaci?n no disponible" in page.locator("main").inner_text()
             page.screenshot(path=str(out / f"{engine}-{width}-comparacion.png"), full_page=True)
             overflow = page.evaluate("document.documentElement.scrollWidth > innerWidth")
-            assert not overflow, "Desborde de página fuera de la tabla desplazable"
+            assert not overflow, "Desborde de p?gina fuera de la tabla desplazable"
             page.get_by_role("button", name="Salir", exact=True).click()
             page.get_by_label("Alias", exact=False).fill(alias)
-            page.get_by_label("Contraseña", exact=False).fill(password)
+            page.get_by_label("Contrase?a", exact=False).fill(password)
             page.get_by_role("button", name="Retomar proceso", exact=True).click()
             page.goto(BASE + "/comparar/")
             assert page.locator("#id_offer_b").input_value() == b
             page.goto(BASE + "/")
+            pdf_href = page.locator('a[href*="/informe.pdf"]').first.get_attribute("href")
+            assert pdf_href and re.search(r"/proceso/[0-9a-f-]+/informe\.pdf$", pdf_href)
+            pdf_resp = context.request.get(BASE + pdf_href)
+            assert pdf_resp.status == 200
+            assert "application/pdf" in pdf_resp.headers.get("content-type", "")
+            pdf_body = pdf_resp.body()
+            assert pdf_body.startswith(b"%PDF-1.4")
+            assert b"ONET-MINI-IP-ES-V1" in pdf_body
+            assert b"RIASEC-SUM-V1" in pdf_body
+            assert b"sin veredicto." in pdf_body
             page.get_by_role("link", name="Eliminar mi proceso y cuenta").click()
             page.get_by_label("Escribe ELIMINAR para confirmar").fill("ELIMINAR")
             page.get_by_role("button", name="Eliminar definitivamente").click()
@@ -82,10 +93,12 @@ with sync_playwright() as p:
                     "seconds": round(time.perf_counter() - began, 2),
                     "page_errors": errors,
                     "horizontal_page_overflow": overflow,
-                    "steps": "alta,12 respuestas,prioridades,91 ofertas,filtro,2 guardados,comparación,logout/login,recuperación,supresión",
+                    "steps": "alta,30_riasec,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,supresion",
                 }
             )
             print(engine, width, "PASS", flush=True)
             context.close()
         browser.close()
-(ROOT / "evidencia/e2e.json").write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n")
+(ROOT / "evidencia/e2e.json").write_text(
+    json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+)

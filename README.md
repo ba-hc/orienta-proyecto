@@ -56,3 +56,7 @@ La respuesta docente, tres iteraciones, ciencias, costos/riesgos, plan, bitácor
 La cobertura documental de los siete criterios no garantiza el 100 % de nota: la validación de uso con personas externas, contribución distribuida auténtica, instalación por otro integrante, ensayo y exposición requieren evidencia humana real. No se generaron respuestas, firmas, HH o commits ficticios. El reanálisis de 192 registros de E1 es evidencia de necesidades, no de usabilidad de E3.
 
 Antes de un piloto real faltan TLS, cifrado integral, protocolo efectivo, responsables y controles operativos. La demo local y el cifrado de respuestas no equivalen a un despliegue autorizado con datos de menores.
+
+## Documentaci?n del estudiante y cierre PROD-01
+- Gu?a del estudiante: `docs/E3/Guia_Estudiante.md`
+- Evidencia y cierre de PROD-01: `docs/E3/PROD01_Cierre.md`

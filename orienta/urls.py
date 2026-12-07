@@ -15,6 +15,7 @@ urlpatterns = [
     path("comparar/", views.comparison, name="comparison"),
     path("proceso/<uuid:process_id>/", views.process_snapshot, name="snapshot"),
     path("proceso/<uuid:process_id>/eliminar/", views.delete_process, name="delete"),
+    path("proceso/<uuid:process_id>/informe.pdf", views.process_report_pdf, name="report_pdf"),
     path("salir/", views.end_session, name="logout"),
     path("health/", views.health, name="health"),
 ]
