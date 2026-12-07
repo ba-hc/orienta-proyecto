@@ -6,3 +6,4 @@
 *.ttf binary
 *.zip binary
 docs/identidad/** -text -diff
+*.json eol=lf

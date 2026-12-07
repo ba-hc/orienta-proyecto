@@ -10,7 +10,7 @@ from pathlib import Path
 
 INSTRUMENT_VERSION = "ONET-MINI-IP-ES-V1"
 SCORING_VERSION = "RIASEC-SUM-V1"
-EXPECTED_SHA256 = "5d97758ac65dccf2cd2fa87f319bd316edfaf234930f804bdfab0d00b8fceb09"
+EXPECTED_SHA256 = "a7c1f6a7a5a9f7560a45fd58fef1bca583fb24a9ec2214581bd5780ba1d44d7e"
 
 DIMENSIONS: tuple[str, ...] = ("R", "I", "A", "S", "E", "C")
 DIMENSION_LABELS: dict[str, str] = {
