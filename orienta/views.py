@@ -20,7 +20,6 @@ from .domain import (
 from .forms import AccountForm, InterestForm, PairForm, PriorityForm, RiasecInterestForm
 from .models import (
     AuditEvent,
-    Campus,
     Comparison,
     InterestResponse,
     Offer,
