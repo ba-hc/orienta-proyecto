@@ -99,4 +99,6 @@ with sync_playwright() as p:
             print(engine, width, "PASS", flush=True)
             context.close()
         browser.close()
-(ROOT / "evidencia/e2e.json").write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+(ROOT / "evidencia/e2e.json").write_text(
+    json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+)

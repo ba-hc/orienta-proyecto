@@ -250,7 +250,9 @@ class WorkflowTests(TestCase):
             with self.subTest(url=url):
                 self.assertEqual(self.client.get(url).status_code, 404)
                 if route == "delete":
-                    self.assertEqual(self.client.post(url, {"confirm": "ELIMINAR"}).status_code, 404)
+                    self.assertEqual(
+                        self.client.post(url, {"confirm": "ELIMINAR"}).status_code, 404
+                    )
         self.assertTrue(User.objects.filter(pk=self.other.pk).exists())
         self.assertEqual(
             self.client.get(reverse("snapshot", args=[self.process.pk])).status_code, 200
@@ -435,9 +437,7 @@ class WorkflowTests(TestCase):
         self.assertIn(b"Sin ganador global", pdf_resp.content)
 
         # 6. Supresi?n: eliminar proceso y cuenta con confirmaci?n expl?cita
-        del_resp = self.client.post(
-            reverse("delete", args=[proc.pk]), {"confirm": "ELIMINAR"}
-        )
+        del_resp = self.client.post(reverse("delete", args=[proc.pk]), {"confirm": "ELIMINAR"})
         self.assertEqual(del_resp.status_code, 302)
         self.assertFalse(User.objects.filter(pk=user.pk).exists())
         self.assertFalse(Process.objects.filter(pk=proc.pk).exists())

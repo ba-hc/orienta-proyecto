@@ -22,7 +22,9 @@ def build_report_lines(process: Process, answered_items: set[int] | None = None)
         if answered_items is not None
         else set(process.responses.values_list("item", flat=True))
     )
-    is_riasec = process.instrument_version == RIASEC_INSTRUMENT_VERSION or answered_items is not None
+    is_riasec = (
+        process.instrument_version == RIASEC_INSTRUMENT_VERSION or answered_items is not None
+    )
     expected_total = len(EXPECTED_ITEMS) if is_riasec else 12
     missing_ids = (
         sorted(set(range(1, expected_total + 1)) - answered)

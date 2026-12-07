@@ -104,7 +104,10 @@ def account(request):
     return render(
         request,
         "orienta/account.html",
-        {"form": form, "mode": request.POST.get("mode", "login") if request.method == "POST" else "login"},
+        {
+            "form": form,
+            "mode": request.POST.get("mode", "login") if request.method == "POST" else "login",
+        },
         status=400 if request.method == "POST" else 200,
     )
 
@@ -139,17 +142,16 @@ def _build_riasec_profile_context(process: Process, values: dict[int, int]):
         else scored.ties
     )
     profile = {
-        "instrument_version": result_obj.instrument_version if result_obj else scored.instrument_version,
+        "instrument_version": result_obj.instrument_version
+        if result_obj
+        else scored.instrument_version,
         "scoring_version": result_obj.scoring_version if result_obj else scored.scoring_version,
         "scores": scored.scores,
         "ordered_scales": [
             {"dimension": dim, "label": DIMENSION_LABELS[dim], "score": score}
             for dim, score in scored.ordered_scales
         ],
-        "ties": [
-            [f"{DIMENSION_LABELS.get(d, d)} ({d})" for d in group]
-            for group in ties_tuple
-        ],
+        "ties": [[f"{DIMENSION_LABELS.get(d, d)} ({d})" for d in group] for group in ties_tuple],
     }
     return True, profile, result_obj
 
