@@ -65,6 +65,7 @@ class Process(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     owner = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     instrument_version = models.CharField(max_length=45, default="ORIENTA-EXPLORA-1")
+    scoring_version = models.CharField(max_length=45, default="LEGACY-12-V1")
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -78,6 +79,43 @@ class InterestResponse(models.Model):
         constraints = [
             models.UniqueConstraint(fields=["process", "item"], name="response_process_item_unique")
         ]
+
+
+class RiasecResult(models.Model):
+    """Perfil RIASEC materializado únicamente al completar los 30 ítems válidos."""
+
+    process = models.OneToOneField(Process, related_name="riasec_result", on_delete=models.CASCADE)
+    instrument_version = models.CharField(max_length=45)
+    scoring_version = models.CharField(max_length=45)
+    idempotency_key = models.CharField(max_length=64, unique=True)
+    score_r = models.PositiveSmallIntegerField()
+    score_i = models.PositiveSmallIntegerField()
+    score_a = models.PositiveSmallIntegerField()
+    score_s = models.PositiveSmallIntegerField()
+    score_e = models.PositiveSmallIntegerField()
+    score_c = models.PositiveSmallIntegerField()
+    ties = models.JSONField(default=list)
+    computed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(condition=models.Q(score_r__lte=20), name="riasec_r_range"),
+            models.CheckConstraint(condition=models.Q(score_i__lte=20), name="riasec_i_range"),
+            models.CheckConstraint(condition=models.Q(score_a__lte=20), name="riasec_a_range"),
+            models.CheckConstraint(condition=models.Q(score_s__lte=20), name="riasec_s_range"),
+            models.CheckConstraint(condition=models.Q(score_e__lte=20), name="riasec_e_range"),
+            models.CheckConstraint(condition=models.Q(score_c__lte=20), name="riasec_c_range"),
+        ]
+
+    def as_dict(self) -> dict[str, int]:
+        return {
+            "R": self.score_r,
+            "I": self.score_i,
+            "A": self.score_a,
+            "S": self.score_s,
+            "E": self.score_e,
+            "C": self.score_c,
+        }
 
 
 class Priority(models.Model):
