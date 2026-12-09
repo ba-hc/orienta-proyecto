@@ -8,6 +8,27 @@ urlpatterns = [
     path("intereses/", views.interests, name="interests"),
     path("prioridades/", views.priorities, name="priorities"),
     path("catalogo/", views.catalog, name="catalog"),
+    path("ocupaciones/", views.occupation_catalog, name="occupation_catalog"),
+    path(
+        "ocupaciones/<int:occupation_id>/",
+        views.occupation_detail,
+        name="occupation_detail",
+    ),
+    path(
+        "ocupaciones/cobertura-regional/",
+        views.regional_coverage,
+        name="regional_coverage",
+    ),
+    path(
+        "ocupaciones/revisiones/",
+        views.mapping_review_queue,
+        name="mapping_review_queue",
+    ),
+    path(
+        "ocupaciones/revisiones/<int:mapping_id>/",
+        views.review_mapping,
+        name="review_mapping",
+    ),
     path("catalogo/<int:offer_id>/", views.detail, name="detail"),
     path("catalogo/<int:offer_id>/guardar/", views.save_offer, name="save_offer"),
     path("catalogo/<int:offer_id>/retirar/", views.remove_offer, name="remove_offer"),

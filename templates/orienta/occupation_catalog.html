@@ -1,0 +1,46 @@
+{% extends "orienta/base.html" %}
+{% block title %}Ocupaciones · Orienta{% endblock %}
+{% block content %}
+<h1>Explora ocupaciones</h1>
+<p class="lead">Catálogo ocupacional de O*NET. Las relaciones con carreras se muestran solo cuando tienen evidencia y revisión registrada.</p>
+{% if release %}
+  <p class="hint">Fuente: {{ release.provider }} {{ release.version }} · Consultado {{ release.retrieved_on|date:"d/m/Y" }} · Licencia: {{ release.license_name }}.</p>
+  <form method="get" class="filters">
+    <div>
+      <label for="q">Buscar ocupación o código</label>
+      <input id="q" name="q" type="search" maxlength="120" value="{{ query }}" placeholder="Por ejemplo, software">
+    </div>
+    <div>
+      <label for="family">Familia ocupacional</label>
+      <select id="family" name="family">
+        <option value="">Todas las familias</option>
+        {% for family in families %}
+          <option value="{{ family.pk }}" {% if selected_family == family.pk|stringformat:"s" %}selected{% endif %}>{{ family.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit">Filtrar</button>
+    <a href="{% url 'occupation_catalog' %}">Limpiar</a>
+  </form>
+  <p class="hint">{{ occupations|length }} ocupaciones encontradas.</p>
+  <div class="offer-list">
+    {% for occupation in occupations %}
+      <article class="offer">
+        <div>
+          <h2><a href="{% url 'occupation_detail' occupation.pk %}">{{ occupation.title }}</a></h2>
+          <p>Código {{ occupation.code }}</p>
+          <p class="hint">{% for family in occupation.families.all %}{{ family.title }}{% if not forloop.last %} · {% endif %}{% empty %}Sin familia asociada{% endfor %}</p>
+        </div>
+        <a class="button secondary" href="{% url 'occupation_detail' occupation.pk %}">Ver detalle</a>
+      </article>
+    {% empty %}
+      <div class="note"><p>No hay ocupaciones para esos filtros.</p></div>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="note">
+    <h2>Catálogo aún no importado</h2>
+    <p>No se han cargado datos O*NET en este entorno. No se muestran ocupaciones ni correspondencias inventadas.</p>
+  </div>
+{% endif %}
+{% endblock %}

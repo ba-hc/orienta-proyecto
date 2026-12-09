@@ -56,3 +56,8 @@ La respuesta docente, tres iteraciones, ciencias, costos/riesgos, plan, bitácor
 La cobertura documental de los siete criterios no garantiza el 100 % de nota: la validación de uso con personas externas, contribución distribuida auténtica, instalación por otro integrante, ensayo y exposición requieren evidencia humana real. No se generaron respuestas, firmas, HH o commits ficticios. El reanálisis de 192 registros de E1 es evidencia de necesidades, no de usabilidad de E3.
 
 Antes de un piloto real faltan TLS, cifrado integral, protocolo efectivo, responsables y controles operativos. La demo local y el cifrado de respuestas no equivalen a un despliegue autorizado con datos de menores.
+
+
+## DATA-02 · Ocupaciones y correspondencias
+
+La infraestructura local de O*NET, mappings carrera–ocupación, doble revisión y cobertura regional está descrita en [docs/DATA-02-implementation.md](docs/DATA-02-implementation.md). No se incluyen datos O*NET ni mappings reales: deben importarse desde una versión licenciada y curarse con evidencia. El cuestionario ORIENTA-EXPLORA-1 sigue separado de RIASEC.

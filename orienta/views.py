@@ -330,3 +330,119 @@ def health(request):
         cursor.execute("SELECT 1")
         cursor.fetchone()
     return JsonResponse({"status": "ok", "mode": "academic-local"})
+
+
+@login_required
+@require_GET
+def occupation_catalog(request):
+    from .models import Occupation, OccupationFamily, OccupationDatasetRelease
+
+    current_release = OccupationDatasetRelease.objects.filter(
+        provider="O*NET", is_current=True
+    ).first()
+    occupations = Occupation.objects.none()
+    families = OccupationFamily.objects.none()
+    query = request.GET.get("q", "")[:120].strip()
+    family_id = request.GET.get("family", "")[:20]
+
+    if current_release:
+        occupations = Occupation.objects.filter(release=current_release).prefetch_related(
+            "families"
+        )
+        families = OccupationFamily.objects.filter(release=current_release).order_by("title")
+        if query:
+            occupations = occupations.filter(
+                Q(title__icontains=query)
+                | Q(code__icontains=query)
+                | Q(description__icontains=query)
+            )
+        if family_id.isdigit():
+            occupations = occupations.filter(families__pk=int(family_id))
+        occupations = occupations.distinct()
+
+    return render(
+        request,
+        "orienta/occupation_catalog.html",
+        {
+            "release": current_release,
+            "occupations": occupations,
+            "families": families,
+            "query": query,
+            "selected_family": family_id,
+        },
+    )
+
+
+@login_required
+@require_GET
+def occupation_detail(request, occupation_id):
+    from .models import Occupation, OccupationDatasetRelease, CareerOccupationMapping
+
+    current_release = OccupationDatasetRelease.objects.filter(
+        provider="O*NET", is_current=True
+    ).first()
+    occupation = get_object_or_404(
+        Occupation.objects.filter(release=current_release).prefetch_related("families"),
+        pk=occupation_id,
+    )
+    mappings = (
+        CareerOccupationMapping.objects.filter(
+            occupation=occupation, status="approved"
+        )
+        .select_related("career")
+        .prefetch_related("offer_links__offer__campus")
+    )
+    return render(
+        request,
+        "orienta/occupation_detail.html",
+        {"occupation": occupation, "mappings": mappings},
+    )
+
+
+@login_required
+@require_GET
+def regional_coverage(request):
+    from .occupations import regional_mapping_coverage
+
+    return render(
+        request,
+        "orienta/regional_coverage.html",
+        {"regions": regional_mapping_coverage()},
+    )
+
+
+@login_required
+@require_GET
+def mapping_review_queue(request):
+    from .models import CareerOccupationMapping
+
+    if not request.user.is_staff:
+        return HttpResponse("No autorizado", status=403)
+    pending = (
+        CareerOccupationMapping.objects.filter(
+            status="pending", occupation__release__is_current=True
+        )
+        .select_related("career", "occupation", "occupation__release", "created_by")
+        .prefetch_related("reviews__reviewer")
+    )
+    return render(request, "orienta/mapping_review_queue.html", {"mappings": pending})
+
+
+@login_required
+@require_POST
+def review_mapping(request, mapping_id):
+    from django.core.exceptions import ObjectDoesNotExist
+    from .occupations import record_mapping_review
+
+    if not request.user.is_staff:
+        return HttpResponse("No autorizado", status=403)
+    try:
+        record_mapping_review(
+            mapping_id=mapping_id,
+            reviewer=request.user,
+            decision=request.POST.get("decision", ""),
+            comment=request.POST.get("comment", ""),
+        )
+    except (ValueError, ObjectDoesNotExist) as error:
+        return HttpResponse(str(error), status=400)
+    return redirect("mapping_review_queue")
