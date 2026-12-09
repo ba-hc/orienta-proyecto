@@ -1,0 +1,52 @@
+{% extends "orienta/base.html" %}
+{% block title %}Sugerencias por perfil RIASEC · Orienta{% endblock %}
+{% block content %}
+<h1>Ocupaciones afines a un perfil RIASEC</h1>
+<div class="note">
+  <strong>Esto no usa tus respuestas de Orienta Explora ni tus prioridades.</strong>
+  La ficha de intereses de Orienta no es RIASEC y no se convierte a RIASEC. Aquí solo se calcula
+  la correlación de Pearson entre un perfil RIASEC que ingreses tú (de un instrumento externo
+  válido) y los perfiles O*NET de ocupaciones con correspondencia aprobada y de confianza alta.
+  Es un punto de partida para explorar, no una recomendación ni un diagnóstico.
+</div>
+<form method="get" class="readable">
+  {% for key, label, value in fields %}
+    <div class="field">
+      <label for="riasec-{{ key }}">{{ label }} ({{ key }})</label>
+      <input id="riasec-{{ key }}" name="{{ key }}" type="text" inputmode="decimal" maxlength="20" value="{{ value }}" required>
+    </div>
+  {% endfor %}
+  <button type="submit">Calcular afinidad</button>
+</form>
+{% if error %}<div class="error-summary" role="alert"><strong>{{ error }}</strong></div>{% endif %}
+{% if result %}
+  {% if result.reason %}
+    <div class="note" role="status">
+      <h2>No hay sugerencias</h2>
+      <p>{{ result.reason }}</p>
+      <p><a href="{% url 'occupation_catalog' %}">Explorar el catálogo de ocupaciones manualmente</a> ·
+         <a href="{% url 'catalog' %}">Ver el catálogo de carreras</a></p>
+    </div>
+  {% else %}
+    <h2>Resultados</h2>
+    {% if result.has_ties %}<p class="hint" role="status">Hay resultados con la misma afinidad; el orden entre ellos es solo por código y no indica preferencia.</p>{% endif %}
+    <div class="offer-list">
+      {% for item in result.suggestions %}
+        <article class="offer">
+          <div>
+            <h3>{{ item.career.name }} → <a href="{% url 'occupation_detail' item.occupation.pk %}">{{ item.occupation.title }}</a></h3>
+            <p>Correlación de Pearson: {{ item.score|floatformat:2 }}{% if item.tied %} (empate){% endif %}</p>
+            <p class="hint">Familia: {% for family in item.families %}{{ family.title }}{% if not forloop.last %} · {% endif %}{% empty %}sin familia{% endfor %}</p>
+            <p class="hint">Fuente O*NET {{ item.occupation.release.version }} · Correspondencia de confianza {{ item.mapping.get_confidence_display|lower }} con doble revisión:
+              <a href="{{ item.mapping.evidence_url }}" rel="noopener noreferrer">{{ item.mapping.evidence_title }}</a> ({{ item.mapping.evidence_reference }}).</p>
+            <p class="hint">Justificación: {{ item.mapping.rationale }}</p>
+            {% for link in item.mapping.offer_links.all %}
+              {% if forloop.first %}<p class="hint">Ofertas:{% endif %} {{ link.offer.campus.name }} ({{ link.offer.cycle }}){% if forloop.last %}.</p>{% endif %}
+            {% endfor %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endif %}
+{% endblock %}

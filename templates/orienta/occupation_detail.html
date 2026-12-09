@@ -1,0 +1,31 @@
+{% extends "orienta/base.html" %}
+{% block title %}{{ occupation.title }} · Orienta{% endblock %}
+{% block content %}
+<p><a href="{% url 'occupation_catalog' %}">← Volver al catálogo</a></p>
+<h1>{{ occupation.title }}</h1>
+<p class="lead">Código {{ occupation.code }} · {{ occupation.release.provider }} {{ occupation.release.version }}</p>
+{% if occupation.description %}<p>{{ occupation.description }}</p>{% endif %}
+<h2>Familias ocupacionales</h2>
+<ul>{% for family in occupation.families.all %}<li>{{ family.title }} ({{ family.code }})</li>{% empty %}<li>Sin familia asociada en esta versión.</li>{% endfor %}</ul>
+<h2>Carreras relacionadas</h2>
+<p>Solo se muestran correspondencias aprobadas por dos revisores independientes.</p>
+{% for mapping in mappings %}
+  <article class="offer">
+    <div>
+      <h2>{{ mapping.career.name }}</h2>
+      <p>{{ mapping.rationale }}</p>
+      <p class="hint">Confianza: {{ mapping.get_confidence_display }} · Evidencia:
+        <a href="{{ mapping.evidence_url }}" rel="noopener noreferrer">{{ mapping.evidence_title }}</a>
+        ({{ mapping.evidence_reference }}).
+      </p>
+      {% for link in mapping.offer_links.all %}
+        <p class="hint">Oferta {{ link.offer.code }} · {{ link.offer.campus.name }} · Admisión {{ link.offer.cycle }}</p>
+      {% empty %}
+        <p class="hint">Sin oferta específica asociada.</p>
+      {% endfor %}
+    </div>
+  </article>
+{% empty %}
+  <div class="note"><p>No hay correspondencias aprobadas para esta ocupación. Esto no significa que no existan carreras relacionadas.</p></div>
+{% endfor %}
+{% endblock %}

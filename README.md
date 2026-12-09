@@ -42,7 +42,7 @@ python3 -m venv .venv
 
 Abrir http://127.0.0.1:19039/acceso/ y crear un alias de prueba. Las claves del servicio se generan fuera de Git y no se sobrescriben. La base y el runtime se ignoran en Git. Sin las claves originales las respuestas cifradas no se recuperan: conservarlas con respaldo privado, sin compartirlas ni versionarlas. Para una verificación descartable, exportar `ORIENTA_RUNTIME_DIR="$(mktemp -d /tmp/orienta.XXXXXX)"` antes de inicializar y usar solo datos sintéticos.
 
-Recorrido: acceso → intereses → prioridades → catálogo → guardados → comparación → salir/retomar → supresión. Catálogo: 91 ofertas oficiales 2027; 3 duraciones de páginas UdeC con vigencia a confirmar. Arancel y empleabilidad sin período comprobable permanecen ausentes. La ficha de 12 ítems es original y no psicométrica.
+Recorrido: acceso → intereses → prioridades → catálogo → guardados → comparación → salir/retomar → supresión. Catálogo: 91 ofertas oficiales UdeC 2027 (73 Concepción, 7 Chillán y 11 Los Ángeles); 3 duraciones de páginas UdeC con vigencia a confirmar. Arancel y empleabilidad sin período comprobable permanecen ausentes. La ficha de 12 ítems es original y no psicométrica.
 
 ## Verificación reproducible
 
@@ -74,6 +74,10 @@ La cobertura documental de los siete criterios no garantiza el 100 % de nota: la
 
 Antes de un piloto real faltan TLS, cifrado integral, protocolo efectivo, responsables y controles operativos. La demo local y el cifrado de respuestas no equivalen a un despliegue autorizado con datos de menores.
 
-## Documentaci?n del estudiante y cierre PROD-01
-- Gu?a del estudiante: `docs/E3/Guia_Estudiante.md`
+## Documentación del estudiante y cierre PROD-01
+- Guía del estudiante: `docs/E3/Guia_Estudiante.md`
 - Evidencia y cierre de PROD-01: `docs/E3/PROD01_Cierre.md`
+
+## DATA-02 · Ocupaciones y correspondencias
+
+La infraestructura local de O*NET, mappings carrera–ocupación, doble revisión y cobertura regional está descrita en [docs/DATA-02-implementation.md](docs/DATA-02-implementation.md). No se incluyen datos O*NET ni mappings reales: deben importarse desde una versión licenciada y curarse con evidencia. El cuestionario ORIENTA-EXPLORA-1 sigue separado de RIASEC.

@@ -86,7 +86,7 @@ def import_catalogue(payload):
                     "source": source,
                 },
             )
-    Offer.objects.filter(cycle=2027).exclude(code__in=[r["code"] for r in rows]).update(
-        active=False
-    )
+    Offer.objects.filter(
+        cycle=2027, campus__name__in={"Concepción", "Chillán", "Los Ángeles"}
+    ).exclude(code__in=[r["code"] for r in rows]).update(active=False)
     return len(rows)

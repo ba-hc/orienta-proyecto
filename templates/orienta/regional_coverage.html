@@ -1,0 +1,27 @@
+{% extends "orienta/base.html" %}
+{% block title %}Cobertura regional · Orienta{% endblock %}
+{% block content %}
+<h1>Cobertura regional de correspondencias</h1>
+<p class="lead">Se considera cubierta una oferta activa que tiene al menos una correspondencia carrera–ocupación aprobada y vinculada explícitamente a esa oferta.</p>
+<div class="table-wrap" tabindex="0" aria-label="Tabla de cobertura regional">
+<table>
+  <caption>Ofertas activas y correspondencias aprobadas por región</caption>
+  <thead><tr><th>Región</th><th>Ofertas activas</th><th>Con correspondencia</th><th>Sin correspondencia</th><th>Cobertura</th><th>Ocupaciones</th></tr></thead>
+  <tbody>
+  {% for row in regions %}
+    <tr>
+      <th>{{ row.region }}</th>
+      <td>{{ row.total_offers }}</td>
+      <td>{{ row.mapped_offers }}</td>
+      <td>{{ row.unmapped_offers }}</td>
+      <td>{% if row.coverage_percent is not None %}{{ row.coverage_percent }}%{% else %}—{% endif %}</td>
+      <td>{{ row.distinct_occupations }}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="6">No hay ofertas activas para calcular cobertura.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+<p class="hint">Los campus sin región verificada se agrupan como “Sin región”; no se les asigna una región por inferencia.</p>
+{% endblock %}
