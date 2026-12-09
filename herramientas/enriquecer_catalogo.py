@@ -5,7 +5,6 @@ el lote dentro de una transacción; cualquier error revierte todas las filas.
 """
 import argparse
 import datetime
-import hashlib
 import json
 import os
 import sys
