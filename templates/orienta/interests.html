@@ -1,13 +1,13 @@
 {% extends 'orienta/base.html' %}
-{% block title %}Intereses ? Orienta{% endblock %}
+{% block title %}Intereses · Orienta{% endblock %}
 {% block content %}
-<h1>?Qu? actividades te interesa explorar?</h1>
-<p class="lead">Responde en escala de 0 a 4. Puedes guardar tu avance parcial y retomar cuando quieras; el perfil completo se genera solo al completar los 30 ?tems.</p>
+<h1>¿Qué actividades te interesa explorar?</h1>
+<p class="lead">Responde en escala de 0 a 4. Puedes guardar tu avance parcial y retomar cuando quieras; el perfil completo se genera solo al completar los 30 ítems.</p>
 
 <div class="note">
   <strong>Instrumento {{ instrument_version }} ({{ scoring_version }}).</strong>
-  Los puntajes por dimensi?n van de 0 a 20 y los empates se muestran de forma expl?cita.
-  No declara un ganador ?nico ni calcula probabilidades de ?xito.
+  Los puntajes por dimensión van de 0 a 20 y los empates se muestran de forma explícita.
+  No declara un ganador único ni calcula probabilidades de éxito.
   {% if not is_riasec %}
     Este proceso conserva registros del instrumento previo {{ process.instrument_version }}.
   {% endif %}
@@ -15,14 +15,14 @@
 
 <section aria-labelledby="estado-avance">
   <h2 id="estado-avance">Estado de avance y faltantes</h2>
-  <p>?tems respondidos: <strong>{{ answered_count }} de {{ expected_total }}</strong> ? Faltantes: <strong>{{ missing_count }}</strong></p>
+  <p>Ítems respondidos: <strong>{{ answered_count }} de {{ expected_total }}</strong> · Faltantes: <strong>{{ missing_count }}</strong></p>
   {% if missing_items %}
     <p class="hint" role="status">
-      Perfil no emitido a?n porque faltan {{ missing_count }} ?tems:
-      {% for m in missing_items %}?tem {{ m.id }} ({{ m.dimension_label }}){% if not forloop.last %}, {% endif %}{% endfor %}.
+      Perfil no emitido aún porque faltan {{ missing_count }} ítems:
+      {% for m in missing_items %}Ítem {{ m.id }} ({{ m.dimension_label }}){% if not forloop.last %}, {% endif %}{% endfor %}.
     </p>
   {% else %}
-    <p class="hint" role="status">Cuestionario completo: se han registrado los 30 ?tems v?lidos.</p>
+    <p class="hint" role="status">Cuestionario completo: se han registrado los 30 ítems válidos.</p>
   {% endif %}
 </section>
 
@@ -30,8 +30,8 @@
   <section aria-labelledby="perfil-riasec">
     <h2 id="perfil-riasec">Perfil RIASEC registrado</h2>
     <p class="hint">
-      Versi?n instrumento: <strong>{{ riasec_profile.instrument_version }}</strong> ?
-      Versi?n c?lculo: <strong>{{ riasec_profile.scoring_version }}</strong>.
+      Versión instrumento: <strong>{{ riasec_profile.instrument_version }}</strong> ·
+      Versión cálculo: <strong>{{ riasec_profile.scoring_version }}</strong>.
       Las escalas se ordenan de mayor a menor puntaje (0 a 20); en caso de empate, se conserva el orden R-I-A-S-E-C.
     </p>
     <dl class="interest-summary">

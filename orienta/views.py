@@ -59,7 +59,7 @@ def account(request):
                 {
                     "form": form,
                     "mode": request.POST.get("mode", "login"),
-                    "notice": "Demasiados intentos en esta sesi?n. Espera o abre una nueva ventana.",
+                    "notice": "Demasiados intentos en esta sesión. Espera o abre una nueva ventana.",
                 },
                 status=429,
             )
@@ -98,7 +98,7 @@ def account(request):
             return render(
                 request,
                 "orienta/account.html",
-                {"form": form, "mode": mode, "notice": "Alias o contrase?a incorrectos."},
+                {"form": form, "mode": mode, "notice": "Alias o contraseña incorrectos."},
                 status=400,
             )
         request.session["login_attempts"] = attempts + 1
@@ -173,7 +173,7 @@ def interests(request):
                 request,
                 "orienta/error.html",
                 {
-                    "notice": "No se pudo verificar la integridad de tus respuestas. No se mostrar? un resultado. Contacta al responsable de la demo."
+                    "notice": "No se pudo verificar la integridad de tus respuestas. No se mostrará un resultado. Contacta al responsable de la demo."
                 },
                 status=503,
             )
@@ -231,7 +231,7 @@ def interests(request):
             request,
             "orienta/error.html",
             {
-                "notice": "No se pudo verificar la integridad de tus respuestas. No se mostrar? un resultado. Contacta al responsable de la demo."
+                "notice": "No se pudo verificar la integridad de tus respuestas. No se mostrará un resultado. Contacta al responsable de la demo."
             },
             status=503,
         )
@@ -274,7 +274,7 @@ def interests(request):
             return render(
                 request,
                 "orienta/error.html",
-                {"notice": "Completa los 30 ?tems v?lidos para generar el perfil RIASEC."},
+                {"notice": "Completa los 30 ítems válidos para generar el perfil RIASEC."},
                 status=400,
             )
         AuditEvent.objects.create(kind="interests_completed")
@@ -447,7 +447,7 @@ def delete_process(request, process_id):
             return render(
                 request,
                 "orienta/delete.html",
-                {"process": process, "notice": "Escribe ELIMINAR para confirmar la supresi?n."},
+                {"process": process, "notice": "Escribe ELIMINAR para confirmar la supresión."},
                 status=400,
             )
         user = request.user

@@ -1,4 +1,4 @@
-"""Contratos observables de RF/RB y E2E; fixtures exclusivamente sint?ticas."""
+"""Contratos observables de RF/RB y E2E; fixtures exclusivamente sintéticas."""
 
 import copy
 from decimal import Decimal
@@ -29,7 +29,7 @@ def sample_catalogue():
         "schema": 1,
         "source": {
             "url": "https://admision.udec.cl/fixture-e3/",
-            "title": "Fixture sint?tica de contrato",
+            "title": "Fixture sintética de contrato",
             "retrieved": "2026-11-16",
             "sha256": "a" * 64,
         },
@@ -156,7 +156,7 @@ class WorkflowTests(TestCase):
         self.assertEqual(page.status_code, 200)
         self.assertContains(page, "10 de 30")
         self.assertContains(page, "Faltantes: <strong>20</strong>", html=False)
-        self.assertContains(page, "Perfil no emitido a?n porque faltan 20 ?tems")
+        self.assertContains(page, "Perfil no emitido aún porque faltan 20 ítems")
         self.assertNotContains(page, "Perfil RIASEC registrado")
 
     def test_CI2_random_nonces_tamper_and_binding(self):
@@ -238,7 +238,7 @@ class WorkflowTests(TestCase):
             d.save()
         rows = compare(self.a, self.b, {})
         self.assertIn("2.00 semestres", rows[0]["reason"])
-        b.period = "Plan hist?rico"
+        b.period = "Plan histórico"
         b.save()
         self.assertIn("no son homologables", compare(self.a, self.b, {})[0]["reason"])
         with self.assertRaises(ValueError):
@@ -335,7 +335,7 @@ class WorkflowTests(TestCase):
         previous = Source.objects.get(url=sample_catalogue()["source"]["url"])
         payload = sample_catalogue()
         payload["source"]["sha256"] = "b" * 64
-        payload["source"]["title"] = "Nueva revisi?n sint?tica"
+        payload["source"]["title"] = "Nueva revisión sintética"
         import_catalogue(payload)
         previous.refresh_from_db()
         self.assertEqual(previous.sha256, "a" * 64)
@@ -397,7 +397,7 @@ class WorkflowTests(TestCase):
         user = User.objects.get(username=alias)
         proc = Process.objects.get(owner=user)
 
-        # 2. Resultado: completar los 30 ?tems RIASEC y verificar perfil persistido
+        # 2. Resultado: completar los 30 ítems RIASEC y verificar perfil persistido
         answers = _full_riasec_payload(base_value=2, action="complete")
         answers["item_1"] = 4
         answers["item_7"] = 4
@@ -406,7 +406,7 @@ class WorkflowTests(TestCase):
         self.assertEqual(res_page.status_code, 200)
         self.assertContains(res_page, "Perfil RIASEC registrado")
 
-        # 3. Comparaci?n: registrar prioridades y par de ofertas sin ganador global
+        # 3. Comparación: registrar prioridades y par de ofertas sin ganador global
         self.assertEqual(
             self.client.post(reverse("priorities"), {"duracion": 3, "arancel": 2}).status_code,
             302,
@@ -418,7 +418,7 @@ class WorkflowTests(TestCase):
             302,
         )
 
-        # 4. Reingreso: cerrar sesi?n, volver a entrar y comprobar persistencia
+        # 4. Reingreso: cerrar sesión, volver a entrar y comprobar persistencia
         self.client.post(reverse("logout"))
         login_resp = self.client.post(
             reverse("account"), {"alias": alias, "password": pwd, "mode": "login"}
@@ -436,7 +436,7 @@ class WorkflowTests(TestCase):
         self.assertIn(b"RIASEC-SUM-V1", pdf_resp.content)
         self.assertIn(b"Sin ganador global", pdf_resp.content)
 
-        # 6. Supresi?n: eliminar proceso y cuenta con confirmaci?n expl?cita
+        # 6. Supresión: eliminar proceso y cuenta con confirmación explícita
         del_resp = self.client.post(reverse("delete", args=[proc.pk]), {"confirm": "ELIMINAR"})
         self.assertEqual(del_resp.status_code, 302)
         self.assertFalse(User.objects.filter(pk=user.pk).exists())

@@ -1,4 +1,4 @@
-"""Recorrido real Chromium/Firefox, escritorio/m?vil, persistencia, PDF y supresi?n."""
+"""Recorrido real Chromium/Firefox, escritorio/móvil, persistencia, PDF y supresión."""
 
 import json
 import re
@@ -26,7 +26,7 @@ with sync_playwright() as p:
             page.goto(BASE + "/acceso/")
             page.screenshot(path=str(out / f"{engine}-{width}-acceso.png"), full_page=True)
             page.get_by_label("Alias", exact=False).fill(alias)
-            page.get_by_label("Contrase?a", exact=False).fill(password)
+            page.get_by_label("Contraseña", exact=False).fill(password)
             page.get_by_role("button", name="Crear mi proceso", exact=True).click()
             page.wait_for_url(BASE + "/")
             page.goto(BASE + "/intereses/")
@@ -36,12 +36,12 @@ with sync_playwright() as p:
             page.get_by_role("heading", name="Perfil RIASEC registrado").wait_for()
             page.screenshot(path=str(out / f"{engine}-{width}-intereses.png"), full_page=True)
             page.goto(BASE + "/prioridades/")
-            page.get_by_label("Duraci?n", exact=False).select_option("3")
+            page.get_by_label("Duración", exact=False).select_option("3")
             page.get_by_label("Arancel anual", exact=False).select_option("2")
             page.get_by_role("button", name="Guardar prioridades").click()
             page.goto(BASE + "/catalogo/")
             assert page.locator("article.offer").count() == 91
-            page.get_by_label("Carrera o c?digo").fill("13073")
+            page.get_by_label("Carrera o código").fill("13073")
             page.get_by_role("button", name="Filtrar", exact=True).click()
             page.locator("article.offer form button").click()
             page.goto(BASE + "/catalogo/?q=13086")
@@ -56,15 +56,15 @@ with sync_playwright() as p:
             page.locator("#id_offer_a").select_option(a)
             page.locator("#id_offer_b").select_option(b)
             page.get_by_role("button", name="Guardar y comparar").click()
-            page.get_by_role("heading", name="Tu comparaci?n guardada").wait_for()
+            page.get_by_role("heading", name="Tu comparación guardada").wait_for()
             assert "Prioridad alta" in page.locator("main").inner_text()
-            assert "Informaci?n no disponible" in page.locator("main").inner_text()
+            assert "Información no disponible" in page.locator("main").inner_text()
             page.screenshot(path=str(out / f"{engine}-{width}-comparacion.png"), full_page=True)
             overflow = page.evaluate("document.documentElement.scrollWidth > innerWidth")
-            assert not overflow, "Desborde de p?gina fuera de la tabla desplazable"
+            assert not overflow, "Desborde de página fuera de la tabla desplazable"
             page.get_by_role("button", name="Salir", exact=True).click()
             page.get_by_label("Alias", exact=False).fill(alias)
-            page.get_by_label("Contrase?a", exact=False).fill(password)
+            page.get_by_label("Contraseña", exact=False).fill(password)
             page.get_by_role("button", name="Retomar proceso", exact=True).click()
             page.goto(BASE + "/comparar/")
             assert page.locator("#id_offer_b").input_value() == b
