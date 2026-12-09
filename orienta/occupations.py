@@ -5,15 +5,15 @@ un perfil RIASEC explícito y no se conectan al cuestionario existente.
 """
 
 from collections import defaultdict
-from .riasec import RIASEC, pearson_affinity
+
+from django.db import transaction
+
 from .models import CareerOccupationMapping, MappingReview
+from .riasec import RIASEC, pearson_affinity
 
 
 def _occupation_profile(occupation):
-    values = {
-        row.dimension: row.value
-        for row in occupation.profile_scores.all()
-    }
+    values = {row.dimension: row.value for row in occupation.profile_scores.all()}
     if set(values) != set(RIASEC):
         return None
     return values
@@ -26,7 +26,7 @@ def build_suggestions(profile, limit=8):
 
     _, reason = pearson_affinity(profile, profile)
     if reason:
-        return {"suggestions": [], "reason": reason}
+        return {"suggestions": [], "has_ties": False, "reason": reason}
 
     mappings = (
         CareerOccupationMapping.objects.filter(
@@ -68,6 +68,14 @@ def build_suggestions(profile, limit=8):
         )
     )
 
+    # Empates: puntajes idénticos a 9 decimales. El orden sigue siendo determinista
+    # (código de ocupación, luego nombre de carrera) pero se informa explícitamente.
+    score_counts = defaultdict(int)
+    for item in candidates:
+        score_counts[round(item["score"], 9)] += 1
+    for item in candidates:
+        item["tied"] = score_counts[round(item["score"], 9)] > 1
+
     selected, used_families, selected_ids = [], set(), set()
     for item in candidates:
         family_codes = {family.code for family in item["families"]}
@@ -87,9 +95,10 @@ def build_suggestions(profile, limit=8):
 
     return {
         "suggestions": selected,
-        "reason": None if selected else (
-            "No hay correspondencias aprobadas de confianza alta con perfiles completos."
-        ),
+        "has_ties": any(item["tied"] for item in selected),
+        "reason": None
+        if selected
+        else ("No hay correspondencias aprobadas de confianza alta con perfiles completos."),
     }
 
 

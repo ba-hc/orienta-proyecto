@@ -9,12 +9,20 @@
 - Revisión en dos etapas por usuarios `is_staff` distintos del autor. Una sola revisión no publica; cualquier rechazo impide la aprobación.
 - Catálogo navegable, detalle de ocupación, cola de revisión y cobertura regional.
 - Pearson implementado como utilidad aislada para perfiles RIASEC completos. No se conecta al cuestionario existente.
+- Vista `/ocupaciones/sugerencias/`: el usuario ingresa explícitamente un perfil RIASEC de seis valores (de un instrumento externo) y recibe ocupaciones afines con correlación de Pearson, familia, versión O*NET, evidencia, justificación, doble revisión y ofertas asociadas. Si el perfil es plano, incompleto o no numérico, o no hay mappings aprobados de confianza alta con perfil completo, no se muestra ranking: se explica el motivo y se ofrece la navegación manual.
+- Empates: los puntajes idénticos se marcan como empate (`tied`, `has_ties`) y el orden entre ellos es determinista por código de ocupación, sin implicar preferencia.
+- Diversidad: se prioriza una opción por familia ocupacional; las repetidas de familia solo completan los cupos restantes.
+- Catálogo de ocupaciones paginado (50 por página) para que el catálogo completo sea accesible, con filtros por texto y familia.
 
 ## Compatibilidad con el cuestionario actual
 
 `ORIENTA-EXPLORA-1` contiene seis dimensiones propias (`Investigar`, `Construir`, `Crear`, `Acompañar`, `Organizar` y `Participar`) y el README del proyecto indica que la ficha actual es original y no psicométrica. Por tanto, **no se interpreta como RIASEC** y no se usa para calcular correlaciones ni sugerencias automáticas.
 
 La función `orienta.riasec.pearson_affinity` solo admite un perfil RIASEC explícito de seis dimensiones. Rechaza dimensiones faltantes, valores no numéricos/no finitos y perfiles planos. `build_suggestions` exige mapping aprobado, versión O*NET vigente, perfil ocupacional completo y confianza alta. Los mappings de confianza media/baja siguen disponibles para navegación manual, pero no se fuerzan a un ranking.
+
+## Separación entre perfil psicométrico y prioridades académicas
+
+La vista de sugerencias solo recibe el perfil RIASEC ingresado en el formulario. No lee `InterestResponse` (ficha ORIENTA-EXPLORA-1) ni `Priority` (duración, arancel, empleabilidad); un test lo verifica sobre el código de la vista. Las prioridades académicas siguen operando únicamente en el comparador de ofertas. Ningún modelo ni regla de DATA-02 usa género ni nivel de ingresos.
 
 ## Archivos integrados
 
@@ -27,9 +35,8 @@ La función `orienta.riasec.pearson_affinity` solo admite un perfil RIASEC expl�
 - `orienta/management/commands/import_career_occupation_mappings.py`: importador de mappings.
 - `orienta/views.py`, `orienta/urls.py`: catálogo, detalle, revisión staff y cobertura.
 - `templates/orienta/occupation_*.html`, `mapping_review_queue.html`, `regional_coverage.html`.
-- `tests/test_data02.py`: fixtures sintéticas para las nuevas reglas.
-
-También corregí un defecto previo en `orienta/domain.py`: `encrypt_response` usaba `os.urandom` sin importar `os`, lo que producía `NameError` al guardar respuestas.
+- `tests/test_data02.py`: fixtures sintéticas para reglas de importación, doble revisión, cobertura regional, sugerencias (diversidad, empates, determinismo, trazabilidad, perfil plano/incompleto), vista de sugerencias, paginación, comandos de importación y validación de entradas inválidas.
+- `templates/orienta/occupation_suggestions.html`: vista de sugerencias.
 
 ## Importar O*NET
 
@@ -121,12 +128,15 @@ La migración `0003` ya está incluida. Revisar sus operaciones antes de aplicar
 
 ## Pendientes para cerrar el issue
 
+Estos puntos requieren datos o trabajo humano real y no se resuelven con código:
+
 1. Descargar y registrar una versión O*NET real, revisar su licencia y conservar el archivo original.
 2. Normalizar e importar el catálogo completo, comprobando cantidades y códigos contra la fuente.
-3. Curar las relaciones carrera–ocupación con evidencia específica y doble revisión independiente.
-4. Asociar ofertas UdeC concretas y completar regiones de campus con fuente verificable.
+3. Curar las relaciones carrera–ocupación con evidencia específica y doble revisión independiente de dos personas distintas del autor.
+4. Asociar ofertas UdeC concretas y completar `Campus.region` con fuente verificable; mientras tanto el informe regional agrupa todo como "Sin región".
 5. Importar perfiles ocupacionales solo si la fuente/licencia entrega dimensiones comparables; no inferirlos desde los nombres de ocupación.
-6. Acordar con SCI-01/02 si existirá un instrumento RIASEC compatible. Hasta entonces, Pearson queda desacoplado del cuestionario actual.
-7. Ejecutar las pruebas Django y revisión de seguridad en el entorno del proyecto. Esta copia local no ejecuta GitHub Actions ni publica cambios.
+6. Acordar con SCI-01/02 un instrumento RIASEC válido. La vista de sugerencias acepta un perfil ingresado a mano, pero Orienta aún no tiene instrumento propio ni se conecta ORIENTA-EXPLORA-1 a RIASEC.
+7. Abrir el PR y registrar su SHA, la revisión independiente, las horas-hombre reales y las limitaciones. No se registró ninguna en este repositorio.
+8. Ejecutar las pruebas y la revisión de seguridad en GitHub Actions. Esta copia local no publica cambios.
 
 Este código prepara la infraestructura técnica, pero no constituye por sí solo una validación académica de los mappings ni evidencia de revisión humana real.

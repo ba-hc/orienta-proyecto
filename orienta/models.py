@@ -262,9 +262,7 @@ class CareerOccupationMapping(models.Model):
         ("approved", "Aprobada"),
         ("rejected", "Rechazada"),
     ]
-    career = models.ForeignKey(
-        Career, related_name="occupation_mappings", on_delete=models.PROTECT
-    )
+    career = models.ForeignKey(Career, related_name="occupation_mappings", on_delete=models.PROTECT)
     occupation = models.ForeignKey(
         Occupation, related_name="career_mappings", on_delete=models.PROTECT
     )
@@ -329,9 +327,7 @@ class MappingOffer(models.Model):
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(
-                fields=["mapping", "offer"], name="mapping_offer_unique"
-            )
+            models.UniqueConstraint(fields=["mapping", "offer"], name="mapping_offer_unique")
         ]
 
     def clean(self):
@@ -360,8 +356,6 @@ class MappingReview(models.Model):
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(
-                fields=["mapping", "reviewer"], name="mapping_reviewer_unique"
-            )
+            models.UniqueConstraint(fields=["mapping", "reviewer"], name="mapping_reviewer_unique")
         ]
         ordering = ["reviewed_at"]

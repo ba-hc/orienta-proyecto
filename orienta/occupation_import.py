@@ -59,10 +59,7 @@ def validate_occupation_snapshot(payload, source_bytes):
     )
     if any(not release.get(key) for key in required):
         raise ValidationError("La versión requiere fuente, licencia, fecha y SHA-256.")
-    if any(
-        not isinstance(release.get(key), str)
-        for key in required
-    ):
+    if any(not isinstance(release.get(key), str) for key in required):
         raise ValidationError("Los metadatos de versión deben ser texto.")
     if (
         len(release["license_name"]) > 180
@@ -204,9 +201,7 @@ def import_occupation_snapshot(payload, source_bytes):
             raise ValidationError("Relación ocupación-familia inválida.")
         occupation = Occupation.objects.get(release=release, code=str(row["occupation_code"]))
         family = OccupationFamily.objects.get(release=release, code=str(row["family_code"]))
-        OccupationFamilyMembership.objects.get_or_create(
-            occupation=occupation, family=family
-        )
+        OccupationFamilyMembership.objects.get_or_create(occupation=occupation, family=family)
 
     seen_scores = set()
     for row in payload.get("profiles", []):
@@ -268,9 +263,7 @@ def import_mapping_proposals(payload, created_by=None):
     if not isinstance(rows, list) or not rows:
         raise ValidationError("El archivo debe contener propuestas de correspondencia.")
 
-    release = OccupationDatasetRelease.objects.filter(
-        provider="O*NET", is_current=True
-    ).first()
+    release = OccupationDatasetRelease.objects.filter(provider="O*NET", is_current=True).first()
     if release is None:
         raise ValidationError("Primero debe importarse y activar una versión O*NET.")
 
@@ -309,8 +302,16 @@ def import_mapping_proposals(payload, created_by=None):
         if row["confidence"] not in {"high", "medium", "low"}:
             raise ValidationError("Nivel de confianza inválido.")
 
-        career = Career.objects.get(name=row["career"])
-        occupation = Occupation.objects.get(release=release, code=str(row["occupation_code"]))
+        try:
+            career = Career.objects.get(name=row["career"])
+        except Career.DoesNotExist as error:
+            raise ValidationError(f"No existe la carrera '{row['career']}'.") from error
+        try:
+            occupation = Occupation.objects.get(release=release, code=row["occupation_code"])
+        except Occupation.DoesNotExist as error:
+            raise ValidationError(
+                f"El código {row['occupation_code']} no existe en la versión O*NET vigente."
+            ) from error
         offer_codes = row.get("offer_codes", [])
         if not isinstance(offer_codes, list) or any(
             not isinstance(item, dict)
@@ -320,12 +321,8 @@ def import_mapping_proposals(payload, created_by=None):
             or type(item.get("cycle")) is not int
             for item in offer_codes
         ):
-            raise ValidationError(
-                "'offer_codes' debe contener objetos con código y ciclo."
-            )
-        requested_offers = {
-            (item["code"], item["cycle"]) for item in offer_codes
-        }
+            raise ValidationError("'offer_codes' debe contener objetos con código y ciclo.")
+        requested_offers = {(item["code"], item["cycle"]) for item in offer_codes}
         if len(requested_offers) != len(offer_codes):
             raise ValidationError("La lista de ofertas contiene duplicados.")
 
@@ -358,9 +355,7 @@ def import_mapping_proposals(payload, created_by=None):
                 row["confidence"],
             )
             if expected != supplied:
-                raise ValidationError(
-                    "La propuesta ya existe con otros datos; no se sobrescribe."
-                )
+                raise ValidationError("La propuesta ya existe con otros datos; no se sobrescribe.")
             if mapping.status != "pending":
                 existing_offers = set(
                     mapping.offer_links.values_list("offer__code", "offer__cycle")
@@ -372,11 +367,17 @@ def import_mapping_proposals(payload, created_by=None):
                 continue
 
         for offer_data in offer_codes:
-            offer = Offer.objects.get(
-                code=offer_data["code"],
-                cycle=offer_data["cycle"],
-                career=career,
-            )
+            try:
+                offer = Offer.objects.get(
+                    code=offer_data["code"],
+                    cycle=offer_data["cycle"],
+                    career=career,
+                )
+            except Offer.DoesNotExist as error:
+                raise ValidationError(
+                    f"La oferta {offer_data['code']} ({offer_data['cycle']}) no existe "
+                    f"para la carrera '{career.name}'."
+                ) from error
             MappingOffer.objects.get_or_create(mapping=mapping, offer=offer)
         created += int(was_created)
     return created

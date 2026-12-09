@@ -10,6 +10,11 @@ urlpatterns = [
     path("catalogo/", views.catalog, name="catalog"),
     path("ocupaciones/", views.occupation_catalog, name="occupation_catalog"),
     path(
+        "ocupaciones/sugerencias/",
+        views.occupation_suggestions,
+        name="occupation_suggestions",
+    ),
+    path(
         "ocupaciones/<int:occupation_id>/",
         views.occupation_detail,
         name="occupation_detail",

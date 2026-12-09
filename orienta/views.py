@@ -4,6 +4,7 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.db import IntegrityError, transaction
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import HttpResponse, HttpResponseNotAllowed, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -360,12 +361,15 @@ def occupation_catalog(request):
             occupations = occupations.filter(families__pk=int(family_id))
         occupations = occupations.distinct()
 
+    paginator = Paginator(occupations.order_by("title", "pk"), 50)
+    page_obj = paginator.get_page(request.GET.get("page"))
     return render(
         request,
         "orienta/occupation_catalog.html",
         {
             "release": current_release,
-            "occupations": occupations,
+            "page_obj": page_obj,
+            "total": paginator.count,
             "families": families,
             "query": query,
             "selected_family": family_id,
@@ -386,9 +390,7 @@ def occupation_detail(request, occupation_id):
         pk=occupation_id,
     )
     mappings = (
-        CareerOccupationMapping.objects.filter(
-            occupation=occupation, status="approved"
-        )
+        CareerOccupationMapping.objects.filter(occupation=occupation, status="approved")
         .select_related("career")
         .prefetch_related("offer_links__offer__campus")
     )
@@ -446,3 +448,45 @@ def review_mapping(request, mapping_id):
     except (ValueError, ObjectDoesNotExist) as error:
         return HttpResponse(str(error), status=400)
     return redirect("mapping_review_queue")
+
+
+RIASEC_FIELDS = [
+    ("R", "Realista"),
+    ("I", "Investigador"),
+    ("A", "Artístico"),
+    ("S", "Social"),
+    ("E", "Emprendedor"),
+    ("C", "Convencional"),
+]
+
+
+@login_required
+@require_GET
+def occupation_suggestions(request):
+    """Sugerencias por Pearson a partir de un perfil RIASEC ingresado explícitamente.
+
+    No usa ORIENTA-EXPLORA-1 ni las prioridades académicas: esos datos no son RIASEC.
+    """
+    from .occupations import build_suggestions
+
+    submitted = any(key in request.GET for key, _ in RIASEC_FIELDS)
+    values = {key: request.GET.get(key, "").strip()[:20] for key, _ in RIASEC_FIELDS}
+    context = {
+        "fields": [(key, label, values[key]) for key, label in RIASEC_FIELDS],
+        "submitted": submitted,
+        "result": None,
+        "error": None,
+    }
+    if submitted:
+        profile, error = {}, None
+        for key, _ in RIASEC_FIELDS:
+            try:
+                profile[key] = float(values[key].replace(",", "."))
+            except ValueError:
+                error = "Completa las seis dimensiones con valores numéricos."
+                break
+        if error is None:
+            context["result"] = build_suggestions(profile)
+        else:
+            context["error"] = error
+    return render(request, "orienta/occupation_suggestions.html", context)

@@ -1,4 +1,3 @@
-import os
 """Reglas del dominio: sin ranking ni inferencias psicométricas."""
 
 import os
