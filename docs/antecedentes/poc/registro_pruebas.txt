@@ -1,0 +1,24 @@
+Creating test database for alias 'default'...
+test_01_save_logout_login_and_recover (orienta_poc.tests.TechnicalContracts.test_01_save_logout_login_and_recover) ... ok
+test_02_invalid_or_incomplete_responses_do_not_overwrite (orienta_poc.tests.TechnicalContracts.test_02_invalid_or_incomplete_responses_do_not_overwrite) ... ok
+test_03_requires_exactly_two_distinct_existing_offers (orienta_poc.tests.TechnicalContracts.test_03_requires_exactly_two_distinct_existing_offers) ... ok
+test_04_missing_data_are_explicit_with_source_and_cycle (orienta_poc.tests.TechnicalContracts.test_04_missing_data_are_explicit_with_source_and_cycle) ... ok
+test_05_incompatible_units_do_not_generate_difference (orienta_poc.tests.TechnicalContracts.test_05_incompatible_units_do_not_generate_difference) ... ok
+test_06_anonymous_user_cannot_read_or_write_process (orienta_poc.tests.TechnicalContracts.test_06_anonymous_user_cannot_read_or_write_process) ... ok
+test_07_other_owner_cannot_read_or_modify_process (orienta_poc.tests.TechnicalContracts.test_07_other_owner_cannot_read_or_modify_process) ... ok
+test_08_expired_session_is_rejected (orienta_poc.tests.TechnicalContracts.test_08_expired_session_is_rejected) ... ok
+test_09_modified_session_cookie_does_not_restore_access (orienta_poc.tests.TechnicalContracts.test_09_modified_session_cookie_does_not_restore_access) ... ok
+test_10_csrf_required_for_authenticated_write (orienta_poc.tests.TechnicalContracts.test_10_csrf_required_for_authenticated_write) ... ok
+test_11_wrong_password_cannot_recover_process (orienta_poc.tests.TechnicalContracts.test_11_wrong_password_cannot_recover_process) ... ok
+test_12_modified_ciphertext_fails_closed (orienta_poc.tests.TechnicalContracts.test_12_modified_ciphertext_fails_closed) ... ok
+test_13_payload_encrypted_and_bound_to_process (orienta_poc.tests.TechnicalContracts.test_13_payload_encrypted_and_bound_to_process) ... ok
+test_14_new_synthetic_account_has_an_isolated_process (orienta_poc.tests.TechnicalContracts.test_14_new_synthetic_account_has_an_isolated_process) ... ok
+test_15_escaped_alias_input_does_not_create_an_account (orienta_poc.tests.TechnicalContracts.test_15_escaped_alias_input_does_not_create_an_account) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.697s
+
+OK
+Destroying test database for alias 'default'...
+Found 15 test(s).
+System check identified no issues (0 silenced).

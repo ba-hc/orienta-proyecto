@@ -27,7 +27,8 @@ Auditoría documental mínima, no un dictamen legal. No se copian nombres, token
 | PDF DEMRE | [oferta_definitiva_2027.pdf](../fuentes/oferta_definitiva_2027.pdf) | 577 páginas, 3,9 MB; fuente oficial; SHA-256 `ca161a…98067` | Documento público; la licencia de redistribución no está verificada | Confirmar condiciones de publicación; citar fuente y hash |
 | Documentos del curso | Enunciado (12 pp.), rúbricas (13 pp.), plantilla DOCX | Material aportado para el curso | No hay licencia de redistribución verificada | Confirmar con el curso antes de publicar fuera del contexto académico |
 | Fuentes OFL | `docs/identidad/fuentes/Poppins_OFL.txt`, `Roboto_OFL.txt` | Textos de licencia conservados junto a las fuentes | Licencia de fuentes cubierta; no cubre la marca | Mantener los textos; no confundir OFL con licencia del logo |
-| Historia y duplicados | Dossier E2, Cobertura R2, Dossier E3 y formatos PDF/DOCX/MD | Enlaces E2 rotos y documentos duplicados en tres formatos | Un lector puede confundir antecedente con producto o citar un activo ausente | Ver [inventario](Inventario_Antecedentes.md); no reparar originales en H1 |
+| Historia y duplicados | Dossier E2, Cobertura R2, Dossier E3 y formatos PDF/DOCX/MD | Enlaces E2 corregidos en ACA-01; los duplicados PDF/DOCX de E2 no se copiaron | Un lector puede confundir antecedente con producto o citar un activo ausente | Ver [inventario](Inventario_Antecedentes.md); el paquete recuperado está en [docs/antecedentes](../antecedentes/README.md) |
+| Paquete E2 recuperado | [docs/antecedentes](../antecedentes/README.md) | 79 activos; 76 coinciden byte a byte con el origen y 3 Markdown solo corrigieron enlaces | Marca UdeC, metadatos y material histórico | Recuperado en ACA-01 sin diapositivas ni duplicados; permisos D2/D7 siguen pendientes |
 
 En la revisión acotada no se encontraron credenciales, bases de ejecución ni microdatos de estudiantes; sí se identificó una exposición de una tercera persona en los comentarios docentes. Esa afirmación no es una auditoría exhaustiva de cada PDF, DOCX o imagen. La búsqueda de secretos de E3 cubrió 80 archivos y no halló patrones; no sustituye una revisión de seguridad.
 
@@ -57,7 +58,7 @@ La declaración de IA de E3 es histórica. H1 no la reescribe ni le atribuye aut
 | D5 | Nombre/calificaciones de tercero en comentarios docentes | Exposición concreta en archivo público | Pendiente | Riesgo de privacidad y de tratamiento no autorizado |
 | D6 | Sanitizar metadatos de PDF/DOCX/PPTX | Pueden identificar a autores/exportadores | Pendiente | Exposición de nombres en metadatos |
 | D7 | Permisos UdeC, DEMRE y documentos del curso | No hay licencia de redistribución verificada | Pendiente | Publicación sin base verificada |
-| D8 | Recuperar o aceptar ausencia de activos E2 | Faltan diagramas, mockups y evidencias de la PoC | Pendiente | E2 no es autosuficiente; E4 debe declararlo |
+| D8 | Recuperar o aceptar ausencia de activos E2 | Faltaban diagramas, mockups y evidencias de la PoC | Recuperación completada en ACA-01; derechos pendientes (D2/D7) | E4 debe declarar que E2 es antecedente y que los reportes son históricos |
 | D9 | Datos reales y validación con personas | No hay protocolo ejecutado ni consentimientos | Pendiente | El piloto real sigue bloqueado; encuestas E1 no sustituyen |
 | D10 | Fuente canónica de documentos E3 | Hay Markdown, DOCX y PDF duplicados | Pendiente | Correcciones divergentes o citas a versiones distintas |
 
@@ -65,4 +66,4 @@ Estas decisiones no las puede tomar la implementación automatizada. H1 solo las
 
 ## 5. Qué no se hizo
 
-No se cambió la visibilidad ni la licencia; no se redactaron ni eliminaron datos; no se copiaron nombres, notas, tokens o microdatos; no se repararon los originales E2; no se regeneró el ZIP ni el manifiesto; no se publicó una conclusión legal. Si el propietario decide sanitizar o retirar material, será un cambio posterior y trazable.
+No se cambió la visibilidad ni la licencia; no se redactaron ni eliminaron datos; no se copiaron nombres, notas, tokens o microdatos; H1 no reparó los originales E2; ACA-01 recuperó un subconjunto y corrigió solo enlaces locales de las copias; no se regeneró el ZIP ni el manifiesto; no se publicó una conclusión legal. Si el propietario decide sanitizar o retirar material, será un cambio posterior y trazable.

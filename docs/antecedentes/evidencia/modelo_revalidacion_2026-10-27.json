@@ -1,0 +1,148 @@
+{
+  "fecha": "2026-10-27T10:56:36.307109-03:00",
+  "motor": "SQLite en memoria",
+  "alcance": "Modelo lógico y restricciones; no prueba de PostgreSQL ni del MVP completo",
+  "checks": [
+    {
+      "id": "M01_respuesta_valida",
+      "esperado": "aceptar",
+      "observado": "aceptado",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M02_respuesta_otra_version",
+      "esperado": "rechazar",
+      "observado": "item/version/escala incompatibles",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M03_actualizacion_fuera_escala",
+      "esperado": "rechazar",
+      "observado": "item/version/escala incompatibles",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M04_proceso_sin_titular",
+      "esperado": "rechazar",
+      "observado": "FOREIGN KEY constraint failed",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M05_guardado_valido",
+      "esperado": "aceptar",
+      "observado": "aceptado",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M06_guardado_duplicado",
+      "esperado": "rechazar",
+      "observado": "UNIQUE constraint failed: guardado.proceso_id, guardado.oferta_id",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M07_comparar_misma_revision",
+      "esperado": "rechazar",
+      "observado": "comparacion requiere ofertas distintas",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M08_misma_oferta_distinta_revision",
+      "esperado": "rechazar",
+      "observado": "comparacion requiere ofertas distintas",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M10_dato_ausente_null",
+      "esperado": "aceptar",
+      "observado": "aceptado",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M11_faltante_como_cero",
+      "esperado": "rechazar",
+      "observado": "CHECK constraint failed: (estado='disponible' AND valor IS NOT NULL AND fuente_id IS NOT NULL) OR (estado IN ('ausente','incompatible') AND valor IS NULL)",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M12_cambio_version_aplicacion",
+      "esperado": "rechazar",
+      "observado": "aplicacion con respuestas: version inmutable",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M13_cambio_version_item",
+      "esperado": "rechazar",
+      "observado": "item utilizado: crear nueva version",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M14_dato_sin_procedencia",
+      "esperado": "rechazar",
+      "observado": "CHECK constraint failed: (estado='disponible' AND valor IS NOT NULL AND fuente_id IS NOT NULL) OR (estado IN ('ausente','incompatible') AND valor IS NULL)",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M09_par_distinto_valido",
+      "esperado": "aceptar",
+      "observado": "aceptado",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M15_modificar_snapshot",
+      "esperado": "rechazar",
+      "observado": "dato publicado inmutable: crear revision",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M16_prioridad_valida",
+      "esperado": "aceptar",
+      "observado": "aceptado",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M17_prioridad_fuera_escala",
+      "esperado": "rechazar",
+      "observado": "CHECK constraint failed: nivel BETWEEN 1 AND 3",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M18_cambiar_revision_referenciada",
+      "esperado": "rechazar",
+      "observado": "crear nueva revision",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M19_borrar_dato_comparado",
+      "esperado": "rechazar",
+      "observado": "snapshot comparado no se elimina",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M20_ampliar_snapshot_comparado",
+      "esperado": "rechazar",
+      "observado": "snapshot comparado cerrado: crear revision",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M21_cambiar_procedencia_utilizada",
+      "esperado": "rechazar",
+      "observado": "fuente utilizada: crear nueva referencia",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M22_cambiar_identidad_oferta",
+      "esperado": "rechazar",
+      "observado": "oferta versionada: no cambiar identidad",
+      "resultado": "PASS"
+    },
+    {
+      "id": "M23_reinterpretar_definicion",
+      "esperado": "rechazar",
+      "observado": "definicion utilizada: crear nuevo codigo",
+      "resultado": "PASS"
+    }
+  ],
+  "passed": 23,
+  "count": 23,
+  "foreign_key_check": "OK"
+}

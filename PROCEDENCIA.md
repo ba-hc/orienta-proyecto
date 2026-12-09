@@ -6,16 +6,19 @@
 
 ## Antecedente E1/E2
 
-Antecedente histórico: `https://github.com/ba-hc/orienta-grupo9`, rama `main`, SHA `a92f1fd3cfea061543cf14557320120793b32eb1`. El registro de E3 indica que el pull del 16/11/2026 confirmó el checkout actualizado, sin cambios remotos. Los archivos previos permanecen en ese checkout histórico; no se clonaron, movieron ni editaron en este repositorio.
+Antecedente histórico: `https://github.com/ba-hc/orienta-grupo9`, rama `main`, SHA `a92f1fd3cfea061543cf14557320120793b32eb1`, commit del 27/10/2026. Hasta H1 los archivos previos permanecían solo en ese checkout y no se clonaron ni editaron en este repositorio.
 
-La consulta no autenticada a la API de GitHub devuelve `404` para ese repositorio; con acceso autenticado de solo lectura al árbol del SHA se comprobó la presencia y los blob IDs de tres archivos: SRS E1 (`13a36d07c9069aac4872cf41daaa0b289fd723a1`), dossier E2 (`fc96a0e7e0911377bfb2d2af1702509f93fe559c`) y matriz (`ec059bad1399631669fadfb20084f9c18060b154`), coincidentes con las copias locales. No se descargaron contenidos ni se clonó el antecedente; no se enlaza el árbol privado como dependencia de evaluación.
+En ACA-01 (03/12/2026) se recuperó el paquete de diseño E2. Se clonó el repositorio privado en modo superficial y disperso, y se copiaron diagramas, modelos, mockups, la PoC y su evidencia. No se copiaron las diapositivas de entrega ni los duplicados PDF/DOCX; el detalle y las exclusiones están en [docs/antecedentes/PROCEDENCIA_E2.md](docs/antecedentes/PROCEDENCIA_E2.md). Los 79 activos inventariados, sus hashes y sus permisos están en [docs/antecedentes/INVENTARIO.csv](docs/antecedentes/INVENTARIO.csv). La copia no concede licencia de redistribución ni permiso sobre la marca UdeC.
+
+La consulta no autenticada a la API de GitHub devuelve `404` para ese repositorio. Con acceso autenticado se comprobó el commit y se verificó que 76 de los 79 activos coinciden byte a byte con el origen; los tres Markdown restantes solo corrigieron enlaces locales. No se enlaza el árbol privado como dependencia de evaluación.
 
 ## Material local
 
 - SRS E1 original: [docs/fuentes/SRS_E1_original.pdf](docs/fuentes/SRS_E1_original.pdf), 49 páginas, v1.8 del 08/10/2026; SHA-256 `b5ec2294…cab766f`. Conserva 17 RF, 21 RNF, 7 restricciones y 10 reglas de negocio.
 - Inventario E1: [docs/fuentes/Inventario_SRS_E1.md](docs/fuentes/Inventario_SRS_E1.md). Es un análisis del antecedente, no una prueba de ejecución.
-- Dossier E2: [docs/antecedentes/Dossier_E2_Completo.md](docs/antecedentes/Dossier_E2_Completo.md), copia local de 456 líneas; SHA-256 `7f61c8d5…eff62e19`.
+- Dossier E2: [docs/antecedentes/Dossier_E2_Completo.md](docs/antecedentes/Dossier_E2_Completo.md), copia local de 456 líneas; SHA-256 actual `9d62a3db…` (el enlace local se corrigió en ACA-01; el hash histórico era `7f61c8d5…`).
 - Matriz E2: [docs/antecedentes/Matriz_Decision_E2.csv](docs/antecedentes/Matriz_Decision_E2.csv); SHA-256 `4dfbc6c0…61d2e35`. Sus totales son 3,95 / 3,60 / 2,20.
+- Paquete de antecedentes: [docs/antecedentes/README.md](docs/antecedentes/README.md); 79 activos, 5,3 MB, con [inventario](docs/antecedentes/INVENTARIO.csv) y [procedencia](docs/antecedentes/PROCEDENCIA_E2.md).
 - Identidad y fuentes: [docs/identidad](docs/identidad/README.md); incluye marca UdeC, tipografías y textos OFL. No se impone una licencia abierta a la marca.
 - Enunciado, rúbricas y plantilla del curso: [docs/fuentes](docs/fuentes/). Son documentos aportados para el curso; su licencia de redistribución no está verificada.
 
@@ -25,7 +28,7 @@ El SRS E1 y el enunciado se conservan sin modificación. La rúbrica y la planti
 
 El producto actual es el corte `e04eb2d252ba7a9e047cdc40723191b4cd0ea9f4`. El [manifiesto](entrega/manifest.json) lista 189 archivos; en ese corte los 189 coinciden en bytes y SHA-256. El [ZIP](entrega/Orienta_E3_Completo.zip) tiene 190 entradas —los 189 archivos más el manifiesto—, con las mismas huellas y sin el directorio `.git/`, `.venv`, `.runtime`, `node_modules`; no se listan bases, claves ni `.env` (comprobación por nombres). El manifiesto no incluye el ZIP ni se incluye a sí mismo.
 
-El campo `application_commit` del manifiesto es `a845244…`, no `e04eb2d…`. El manifiesto certifica integridad de contenido en el corte, no autoría, aprobación ni el commit de aplicación. La regularización H1 modifica `README.md`, `PRODUCT.md` y `PROCEDENCIA.md` y agrega `docs/H1/`; por eso el manifiesto y el ZIP **no validan el checkout H1** y no se regeneran en este hito.
+El campo `application_commit` del manifiesto es `a845244…`, no `e04eb2d…`. El manifiesto certifica integridad de contenido en el corte, no autoría, aprobación ni el commit de aplicación. La regularización H1 modifica `README.md`, `PRODUCT.md` y `PROCEDENCIA.md` y agrega `docs/H1/`; ACA-01 agrega el paquete de antecedentes. Por eso el manifiesto y el ZIP **no validan el checkout H1 ni el paquete ACA-01** y no se regeneran en este trabajo.
 
 ## Reproducibilidad
 

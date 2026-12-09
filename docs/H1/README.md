@@ -1,5 +1,7 @@
 # Orienta · Hito 1: regularización documental y procedencia
 
+> **Actualización ACA-01 (03/12/2026).** Se recuperó el paquete E2 desde `ba-hc/orienta-grupo9@a92f1fd` y se corrigieron los enlaces locales. El estado vigente del paquete está en [docs/antecedentes/README.md](../antecedentes/README.md) y [PROCEDENCIA_E2.md](../antecedentes/PROCEDENCIA_E2.md). Las afirmaciones de H1 sobre activos E2 faltantes o 31 enlaces rotos describen el corte del 23/11/2026 y quedan superadas por esa recuperación; las decisiones de licencia y marca siguen abiertas.
+
 Corte de referencia: `e04eb2d252ba7a9e047cdc40723191b4cd0ea9f4` (E3). Fecha de trabajo: 23/11/2026. Este hito solo modifica documentación Markdown actual de la raíz y agrega este directorio; no cambia código, pruebas, datos, configuración, CI ni el paquete E3.
 
 ## 1. Qué es actual y qué es antecedente
@@ -53,7 +55,7 @@ Verificación local ejecutada en H1:
 | Importación en runtime descartable | pasa | secado: 91 ofertas; aplicación: 91; enriquecimiento: 3 duraciones; 91 ofertas, 3 campus, 273 datos; reaplicación: 91 ofertas, sin duplicados |
 | `git diff --check` | pasa | sin errores; exit 0 |
 | `git diff --name-only` / `git status --porcelain` | acotado | solo `README.md`, `PRODUCT.md`, `PROCEDENCIA.md` y `docs/H1/`; código, pruebas y E3 sin cambios |
-| Verificador de enlaces Markdown | sin enlaces nuevos rotos | 31 rotos preexistentes en 3 documentos E2; se resuelven rutas relativas, anclas `.md` y `#page=N` de PDF |
+| Verificador de enlaces Markdown | sin enlaces nuevos rotos en H1 | 31 rotos preexistentes en 3 documentos E2, corregidos en ACA-01; se resuelven rutas relativas, anclas `.md` y `#page=N` de PDF |
 
 Los resultados crudos se conservan fuera del repositorio, en un archivo privado del responsable; no se versionan. **No se ejecutó una CI nueva de H1**: la CI pública del SHA base `e04eb2d` existe y pasó (run [45168123412](https://github.com/ba-hc/orienta-proyecto/actions/runs/45168123412), job `verificar`), pero no cubre la rama/diff de H1. Tampoco se repitieron el E2E de Playwright, axe, la carga de 600 s ni la restauración: siguen siendo evidencias históricas de E3 y no se presentan como ejecuciones de H1.
 
@@ -71,7 +73,7 @@ Comprobaciones realizadas en el corte `e04eb2d`:
 
 H1 deja el repositorio mejor documentado, pero no cierra estas condiciones:
 
-- La copia local de E2 no contiene todos los activos que su dossier referencia; el árbol antecedente los conserva, pero no se descargaron ni se incorporaron, y no se declara autosuficiencia de E2.
+- Hasta ACA-01, la copia local de E2 no contenía todos los activos que su dossier referencia; el paquete recuperado y su inventario están en [docs/antecedentes](../antecedentes/README.md).
 - La consulta no autenticada al antecedente devuelve `404`; con acceso autenticado de solo lectura se cotejaron los blob IDs de SRS E1, dossier E2 y matriz. No se descargaron contenidos ni se enlaza el árbol como dependencia de evaluación.
 - No hay licencia de repositorio ni permisos verificados para material de terceros.
 - Hay decisiones humanas pendientes sobre visibilidad, RF-02 ([SRS E1 p. 11](../fuentes/SRS_E1_original.pdf#page=11)), metadatos y una exposición concreta de terceros.

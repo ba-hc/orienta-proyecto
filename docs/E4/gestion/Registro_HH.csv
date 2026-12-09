@@ -1,0 +1,7 @@
+integrante_github,rol,horas_planificadas,reserva_hh,horas_declaradas,periodo,evidencia,validado_por,estado,nota
+JorshSlimming,Jefe de proyecto / Product Owner,80,,88,2026-09-10/2026-12-09,Registro_HH_Jorge.csv,Jorge,registrado,"Total personal; +8 h sobre el plan de 80 HH"
+Falling-Bridge,Producto y ciencias,,,,"",,,"pendiente","Completar con registro propio; no inferir de commits"
+mauromg18,Ingeniería y QA,,,,"",,,"pendiente","Completar con registro propio; no inferir de commits"
+ElPerroGuaton,Datos y validación,,,,"",,,"pendiente","Completar con registro propio; no inferir de commits"
+ba-hc,Requisitos y coordinación,,,,"",,,"pendiente","Completar con registro propio; no inferir de commits"
+TOTAL,Línea base E1,400,100,,2026,,,pendiente,"No es tiempo ejecutado; falta el desglose por integrante"
