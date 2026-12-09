@@ -7,3 +7,4 @@
 *.zip binary
 docs/identidad/** -text -diff
 *.json eol=lf
+docs/antecedentes/** -text
