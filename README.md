@@ -4,9 +4,10 @@ Aplicación Django ejecutable y paquete de revisión crítica E3. Proyecto Infor
 
 ## Estado y alcance
 
-- **Actual:** producto Django de E3 en el corte `e04eb2d` y documentación H1 que lo describe; demo local con datos sintéticos.
+- **Actual:** producto Django de E3 en el corte `e04eb2d`, documentación H1 y paquete E2 recuperado con inventario y hashes; demo local con datos sintéticos.
+- **E4/E5:** informe consolidado en [docs/E4](docs/E4/README.md) y preparación de defensa en [docs/E5](docs/E5/README.md). La entrega oficial y el ensayo corresponden al cierre del equipo.
 - **Antecedentes:** E1 (SRS y problema) y E2 (diseño, mockups y PoC) se conservan como historia; no son el producto actual ni una validación de uso.
-- **No realizado:** no hay piloto con estudiantes, validación de usabilidad, aprobación docente, licencia de reutilización ni entrega E4. H1 no inicia H2 ni redacta E4.
+- **No realizado:** no hay piloto con estudiantes, validación de usabilidad, aprobación docente, licencia de reutilización ni entrega E4. La defensa E5 no está ensayada.
 
 El índice de la regularización, el mapa de evidencias E1/E2/E3, la matriz RF/RNF y las decisiones pendientes están en [docs/H1](docs/H1/README.md).
 
@@ -21,6 +22,8 @@ El ZIP es un corte E3 (`e04eb2d`); no incluye `docs/H1` y no se regenera en H1.
 - [SRS actualizado](docs/E3/SRS_IEEE830_E3.pdf) · [DOCX](docs/E3/SRS_IEEE830_E3.docx) · [Markdown](docs/E3/SRS_IEEE830_E3.md), con las 14 secciones de la plantilla.
 - [Dossier E3](docs/E3/Dossier_E3.pdf), [guion de cinco voces](docs/E3/Guion_Oral_10_Minutos.pdf), [demo](docs/E3/Guion_Demo.pdf) y [preguntas de defensa](docs/E3/Preguntas_Defensa.pdf).
 - [Cobertura R3](docs/E3/Cobertura_R3.md), [mediciones RNF](docs/E3/RNF_Mediciones.pdf), [trazabilidad](docs/E3/Trazabilidad_RF_RB.pdf) y [evidencia](evidencia/).
+- [Informe final E4 (borrador)](docs/E4/Informe_Final.md), [matriz R4](docs/E4/Matriz_R4.md), [manifiesto](docs/E4/Manifiesto_Paquete.md) y [gestión](docs/E4/gestion/README.md).
+- [Preparación E5](docs/E5/README.md): [guion de cinco voces](docs/E5/Guion_Defensa.md), [diapositivas](docs/E5/Defensa_Final.pdf), [checklist](docs/E5/Checklist_Ensayo.md) y [contingencia](docs/E5/Contingencia_Demo.md).
 
 ## Ejecutar en localhost
 
@@ -65,7 +68,7 @@ En H1 se ejecutaron Ruff, `manage.py check`, migraciones, 24 tests con coverage 
 
 ## Documentos y alcance real
 
-La respuesta docente, tres iteraciones, ciencias, costos/riesgos, plan, bitácora, uso de IA y fuentes están en [docs/E3](docs/E3/). Los originales están en [docs/fuentes](docs/fuentes/). E2 y su matriz se conservan como antecedentes, sin atribuir una nueva aprobación grupal. La documentación H1 ordena procedencia, requisitos, exposición y pendientes en [docs/H1](docs/H1/README.md); no reescribe los documentos E3 que aún declaran el repositorio como privado.
+La respuesta docente, tres iteraciones, ciencias, costos/riesgos, plan, bitácora, uso de IA y fuentes están en [docs/E3](docs/E3/). Los originales están en [docs/fuentes](docs/fuentes/). E2 y su matriz se conservan como antecedentes, con el paquete recuperado en [docs/antecedentes](docs/antecedentes/README.md), sin atribuir una nueva aprobación grupal. La documentación H1 ordena procedencia, requisitos, exposición y pendientes en [docs/H1](docs/H1/README.md); no reescribe los documentos E3 que aún declaran el repositorio como privado. El informe E4 y la preparación E5 están en [docs/E4](docs/E4/README.md) y [docs/E5](docs/E5/README.md); sus brechas humanas siguen declaradas.
 
 La cobertura documental de los siete criterios no garantiza el 100 % de nota: la validación de uso con personas externas, contribución distribuida auténtica, instalación por otro integrante, ensayo y exposición requieren evidencia humana real. No se generaron respuestas, firmas, HH o commits ficticios. El reanálisis de 192 registros de E1 es evidencia de necesidades, no de usabilidad de E3.
 

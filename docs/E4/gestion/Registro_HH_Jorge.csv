@@ -1,0 +1,10 @@
+fecha,inicio,fin,horas,actividad,issue,evidencia,modalidad,nota
+2026-09-10,19:00,19:45,0.75,Reunión C-01: problema y perfiles prioritarios,E1,docs/fuentes/SRS_E1_original.pdf,remoto,Reunión de seguimiento E1
+2026-09-17,19:00,19:50,0.83,Reunión C-02: alcance y factibilidad,E1,docs/fuentes/SRS_E1_original.pdf,remoto,Reunión de seguimiento E1
+2026-09-24,19:00,19:50,0.83,"Reunión C-03: pauta E1, datos y privacidad",E1,docs/fuentes/SRS_E1_original.pdf,remoto,Reunión de seguimiento E1
+2026-10-01,19:00,20:00,1.00,Reunión C-04: requisitos y aceptación,E1,docs/fuentes/SRS_E1_original.pdf,remoto,Reunión de seguimiento E1
+2026-10-07,20:00,21:00,1.00,Reunión C-05: consolidación de E1,E1,docs/fuentes/SRS_E1_original.pdf,remoto,Reunión de seguimiento E1
+2026-10-08,,,13.59,"Trabajo adicional E1: alcance, SRS y consolidación",E1,docs/fuentes/SRS_E1_original.pdf,mixto,Trabajo adicional de E1
+2026-10-27,,,12.00,"Preparación E2: guion, revisión y exposición",E2,docs/antecedentes/Guion_E2_Equipo.md,mixto,Incluye preparación y exposición
+2026-11-16,,,8.00,Reuniones y revisión E3,E3,docs/E3/Bitacora.md,mixto,Incluye reuniones y revisión
+2026-12-09,,,50.00,Cierre documental E4/E5 y preparación de defensa,ACA-01/04/05/06,https://github.com/ba-hc/orienta-proyecto/pull/22,mixto,"Incluye coordinación, revisión y preparación de defensa"

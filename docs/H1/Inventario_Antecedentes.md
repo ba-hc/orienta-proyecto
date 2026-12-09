@@ -2,17 +2,21 @@
 
 Este documento ordena qué material de E1, E2 y E3 está en el repositorio oficial, qué se puede usar para evaluar y qué falta. No redacta E4 ni convierte un enlace en evidencia. Los capítulos y artefactos son destinos previstos, no texto ya escrito.
 
+> **Actualización ACA-01 (03/12/2026).** Se recuperó el paquete de diseño E2 desde el checkout privado. Las secciones 1, 3 y 7 conservan el diagnóstico de H1 y añaden el estado posterior. El inventario con hashes y permisos está en [docs/antecedentes/INVENTARIO.csv](../antecedentes/INVENTARIO.csv); la procedencia, en [PROCEDENCIA_E2.md](../antecedentes/PROCEDENCIA_E2.md).
+
 ## 1. Método y límites de acceso
 
-Se revisaron los archivos versionados del corte `e04eb2d`, el manifiesto y el ZIP de E3. Se cotejaron el SRS E1 original (49 páginas), el inventario E1 y el dossier E2 local. No se clonó, movió ni editó el checkout histórico `orienta-grupo9`. La consulta no autenticada a la API devuelve `404`; con acceso autenticado de solo lectura al árbol del SHA se cotejaron los blob IDs de SRS E1, dossier E2 y matriz, y se confirmó la presencia de diagramas, DDL, mockups y archivos de evidencia de la PoC. No se descargaron contenidos. El cotejo se limita a lo declarado en [PROCEDENCIA](../../PROCEDENCIA.md) y a los archivos locales.
+En H1 se revisaron los archivos versionados del corte `e04eb2d`, el manifiesto y el ZIP de E3. Se cotejaron el SRS E1 original (49 páginas), el inventario E1 y el dossier E2 local. No se clonó, movió ni editó el checkout histórico `orienta-grupo9`. La consulta no autenticada a la API devuelve `404`; con acceso autenticado de solo lectura al árbol del SHA se cotejaron los blob IDs de SRS E1, dossier E2 y matriz, y se confirmó la presencia de diagramas, DDL, mockups y archivos de evidencia de la PoC. En H1 no se descargaron contenidos.
+
+ACA-01 clonó el repositorio privado en modo superficial y disperso, y copió un subconjunto autorizado: diagramas, modelos, mockups, PoC y evidencia. No copió diapositivas ni duplicados PDF/DOCX. La copia se verificó por SHA-256: 76 de 79 activos coinciden byte a byte; los tres Markdown restantes solo corrigieron enlaces. El detalle está en [PROCEDENCIA_E2.md](../antecedentes/PROCEDENCIA_E2.md).
 
 ### Cotejo de procedencia
 
 | Objeto | Registro / archivo | Resultado | Límite |
 | --- | --- | --- | --- |
 | E1 | SRS E1 v1.8 y [inventario E1](../fuentes/Inventario_SRS_E1.md) | 49 páginas; 17 RF, 21 RNF, 7 restricciones y 10 reglas; coincide con el inventario; blob Git `13a36d07c9069aac4872cf41daaa0b289fd723a1` | Sin descarga de contenido remoto; solo copia local y blob ID del árbol |
-| E2 | [Dossier E2](../antecedentes/Dossier_E2_Completo.md) y [matriz](../antecedentes/Matriz_Decision_E2.csv) | 456 líneas; pesos 100; totales 3,95 / 3,60 / 2,20; blobs `fc96a0e7e0911377bfb2d2af1702509f93fe559c` y `ec059bad1399631669fadfb20084f9c18060b154` | Los activos están en el árbol antecedente, no en el checkout oficial; no se descargaron |
-| E3 | [Manifiesto](../../entrega/manifest.json) y ZIP | 189/189 blobs coinciden en `e04eb2d`; ZIP de 190 entradas con las mismas huellas | El manifiesto no cubre H1 ni certifica autoría; `application_commit` es `a845244…` |
+| E2 | [Dossier E2](../antecedentes/Dossier_E2_Completo.md) y [matriz](../antecedentes/Matriz_Decision_E2.csv) | 456 líneas; pesos 100; totales 3,95 / 3,60 / 2,20; blobs `fc96a0e7e0911377bfb2d2af1702509f93fe559c` y `ec059bad1399631669fadfb20084f9c18060b154` | Recuperado en ACA-01 desde `a92f1fd…`; 79 activos inventariados; derechos de redistribución sin resolver |
+| E3 | [Manifiesto](../../entrega/manifest.json) y ZIP | 189/189 blobs coinciden en `e04eb2d`; ZIP de 190 entradas con las mismas huellas | El manifiesto no cubre H1 ni ACA-01; `application_commit` es `a845244…` |
 
 ## 2. E1 · problema, requisitos y encuesta
 
@@ -32,10 +36,10 @@ E1 aporta la línea base, no el estado de implementación. El SRS E3 conserva lo
 | --- | --- | --- |
 | Dossier de diseño E2 | [Dossier_E2_Completo.md](../antecedentes/Dossier_E2_Completo.md) | Copia local de 456 líneas; problemas, dominio, CI1/CI2, tres alternativas, matriz, arquitectura, PoC, costos y riesgos. No es MVP. |
 | Matriz ponderada | [Matriz_Decision_E2.csv](../antecedentes/Matriz_Decision_E2.csv) | Siete criterios, pesos que suman 100; totales 3,95 / 3,60 / 2,20. Son juicios de ingeniería, no mediciones. |
-| Cobertura y revisión R2 | [Cobertura_Rubrica_R2.md](../antecedentes/Cobertura_Rubrica_R2.md), [Revisión_R2](../antecedentes/Revision_Rubrica_R2_2026-10-27.md) | Material histórico; contiene enlaces a archivos que no están en este repositorio. |
-| Diagramas y modelos | [docs/modelos](../modelos/Modelo_Datos.png) | Diagramas E3 en DOT/SVG/PNG; no son los archivos E2 originales y no cubren todo lo que el dossier E2 promete. |
+| Cobertura y revisión R2 | [Cobertura_Rubrica_R2.md](../antecedentes/Cobertura_Rubrica_R2.md), [Revisión_R2](../antecedentes/Revision_Rubrica_R2_2026-10-27.md) | Material histórico; desde ACA-01 sus enlaces locales resuelven al paquete recuperado. |
+| Diagramas y modelos | [Modelos E2](../antecedentes/modelos/), [docs/modelos](../modelos/Modelo_Datos.png) | E2 recuperado en DOT/SVG/PNG y DDL; los diagramas E3 son del producto y no sustituyen al dominio E2. |
 | Identidad y tipografías | [docs/identidad](../identidad/README.md) | Marca UdeC y fuentes OFL; uso académico, no patrocinio. La marca no tiene licencia abierta verificada. |
-| Mockups y PoC E2 | No están en el checkout oficial | El árbol antecedente conserva diagramas, DDL, mockups y archivos de evidencia de su PoC; no se descargaron ni copiaron. No se verificó el contenido de los 15/23 contratos. |
+| Mockups y PoC E2 | [Mockups](../antecedentes/mockups/index.html), [PoC](../antecedentes/poc/README.txt), [evidencia](../antecedentes/evidencia/) | Recuperados en ACA-01. La PoC es sintética y sus reportes son históricos: 15 contratos HTTP/criptográficos y 23 contratos SQLite; no se reejecutaron ni prueban PostgreSQL. |
 
 E2 sigue siendo el antecedente de las tres alternativas y de la matriz. La implementación E3 se aparta de la PoC en persistencia y controles, por lo que no se debe presentar la PoC como el producto.
 
@@ -87,28 +91,28 @@ Los capítulos se refieren a la estructura oficial de E4 (1 introducción; 2 pro
 | 6. Riesgos | Costos_Riesgos_Plan; Dossier §8.3 | 10 riesgos con disparador y residual | Sin frecuencias ni materializaciones completas |
 | 7. Trade-offs | Respuesta §Tres intercambios; Dossier §8.1 | Tres formulaciones X→Y→Z | Efecto verificado solo en algunos |
 
-## 7. Enlaces E2 rotos y equivalencias E3
+## 7. Enlaces E2: diagnóstico H1 y recuperación ACA-01
 
-El verificador local encontró **31 enlaces locales rotos en 3 archivos de antecedentes** (14 en Cobertura R2, 9 en Dossier E2 y 8 en Revisión R2). No se reparan los originales: se indexan aquí para no confundir una referencia muerta con evidencia disponible.
+En H1 el verificador local encontró **31 enlaces locales rotos en 3 archivos de antecedentes** (14 en Cobertura R2, 9 en Dossier E2 y 8 en Revisión R2). La tabla conserva ese diagnóstico y la equivalencia que se usó entonces; la columna «Estado en H1» no describe el estado actual.
 
-| Referencia E2 | Estado local | Equivalente E3 | Nivel de sustitución |
+| Referencia E2 | Estado en H1 | Equivalente E3 | Nivel de sustitución |
 | --- | --- | --- | --- |
-| `modelos/Dominio.png` | falta | [Modelo_Datos.png](../modelos/Modelo_Datos.png) | Parcial: modelo lógico/ER, no el dominio E2 |
-| `modelos/Modelo_Logico.png` | falta | Modelo_Datos + [Ciencias](../E3/Ciencias_Ingenieria.md) | Parcial: esquema implementado, no DDL E2 |
-| `modelos/esquema_logico.sql` | falta | `orienta/migrations/0001_initial.py` | Implementación, no el DDL histórico |
-| `modelos/C4_L2.png` | falta | [C4_Contenedores.png](../modelos/C4_Contenedores.png) | Equivalente de propósito |
-| `modelos/C4_L3.png` | falta | ninguno exacto | Brecha: no hay C4 L3 E3 localizado |
-| `modelos/Secuencia_Comparacion.png` | falta en esa ruta | [Secuencia_Comparacion.png](../modelos/Secuencia_Comparacion.png) | Diagrama E3 del mismo nombre; no se probó identidad |
-| `integrantes/…/C4_L1_Contexto.png` | falta | [C4_Contexto.png](../modelos/C4_Contexto.png) | Equivalente de propósito |
-| `mockups/capturas/*.jpg` | falta | [evidencia/navegador](../../evidencia/navegador/) | Distinto: capturas reales de E3, no mockups |
-| `evidencia/modelo_integridad.json`, `poc_*` | falta | [tests/test_workflow.py](../../tests/test_workflow.py); [pruebas.log](../../evidencia/pruebas.log) | Distinto: suite E3, no los 15/23 contratos E2 |
-| Paquete E2 (PPT/PDF/XLSX) | falta | [entrega](../../entrega/LEEME.md) | Distinto: entrega E3 |
+| `modelos/Dominio.png` | faltaba | [Modelo_Datos.png](../modelos/Modelo_Datos.png) | Parcial: modelo lógico/ER, no el dominio E2 |
+| `modelos/Modelo_Logico.png` | faltaba | Modelo_Datos + [Ciencias](../E3/Ciencias_Ingenieria.md) | Parcial: esquema implementado, no DDL E2 |
+| `modelos/esquema_logico.sql` | faltaba | `orienta/migrations/0001_initial.py` | Implementación, no el DDL histórico |
+| `modelos/C4_L2.png` | faltaba | [C4_Contenedores.png](../modelos/C4_Contenedores.png) | Equivalente de propósito |
+| `modelos/C4_L3.png` | faltaba | ninguno exacto | Brecha: no hay C4 L3 E3 localizado |
+| `modelos/Secuencia_Comparacion.png` | faltaba en esa ruta | [Secuencia_Comparacion.png](../modelos/Secuencia_Comparacion.png) | Diagrama E3 del mismo nombre; no se probó identidad |
+| `integrantes/…/C4_L1_Contexto.png` | faltaba | [C4_Contexto.png](../modelos/C4_Contexto.png) | Equivalente de propósito |
+| `mockups/capturas/*.jpg` | faltaba | [evidencia/navegador](../../evidencia/navegador/) | Distinto: capturas reales de E3, no mockups |
+| `evidencia/modelo_integridad.json`, `poc_*` | faltaba | [tests/test_workflow.py](../../tests/test_workflow.py); [pruebas.log](../../evidencia/pruebas.log) | Distinto: suite E3, no los 15/23 contratos E2 |
+| Paquete E2 (PPT/PDF/XLSX) | faltaba | [entrega](../../entrega/LEEME.md) | Distinto: entrega E3 |
 
-Consecuencia: el repositorio **no es autosuficiente para reconstruir todo E2**. La evaluación puede usar E2 como antecedente y E3 como producto, pero debe declarar que los diagramas y evidencias E2 originales no están en el checkout oficial. Recuperarlos exige una decisión humana y acceso al checkout histórico; no se copian aquí.
+### Estado ACA-01
 
-### Recuperación mínima propuesta
+ACA-01 recuperó 79 activos: documentos, matriz, 18 modelos, 25 mockups y capturas, 18 archivos de la PoC y 10 reportes de evidencia. El paquete incluye el [inventario con hashes y permisos](../antecedentes/INVENTARIO.csv) y la [procedencia](../antecedentes/PROCEDENCIA_E2.md). El verificador del paquete revisa 51 enlaces locales y no encuentra rotos; la revisión global de los Markdown del repositorio tampoco.
 
-Con permiso humano previo, el mínimo sería: (1) conservar los tres blobs ya cotejados —SRS E1, dossier E2 y matriz— con sus IDs; (2) incorporar los diagramas de dominio/lógico/C4 y el DDL necesarios para entender el diseño; (3) decidir por separado si se incorporan mockups y evidencia de la PoC; (4) no usar el árbol privado como dependencia de evaluación. H1 no ejecuta esta recuperación ni copia activos.
+La recuperación no resuelve los derechos: el repositorio sigue sin licencia y la marca UdeC no tiene permiso verificado. Tampoco se copiaron las diapositivas ni los duplicados PDF/DOCX. La evaluación puede usar E2 como antecedente y E3 como producto; debe declarar que los reportes E2 son históricos y que la PoC no es el MVP.
 
 ## 8. Obsolescencias y duplicados
 
@@ -121,4 +125,4 @@ Con permiso humano previo, el mínimo sería: (1) conservar los tres blobs ya co
 
 ## 9. Vías locales sustantivas para evaluación
 
-Sin `orienta-grupo9`, un evaluador puede: leer el SRS E3 y la trazabilidad; instalar y ejecutar la app con el runtime descartable; correr los 24 tests y coverage; importar y enriquecer el catálogo; revisar las mediciones y límites en `evidencia/`; y contrastar el paquete E3 contra su manifiesto. No puede reconstruir los activos E2 faltantes ni acreditar uso real con estudiantes. Esa diferencia debe quedar visible en E4.
+Sin `orienta-grupo9`, un evaluador puede: leer el SRS E3 y la trazabilidad; instalar y ejecutar la app con el runtime descartable; correr los 24 tests y coverage; importar y enriquecer el catálogo; revisar las mediciones y límites en `evidencia/`; contrastar el paquete E3 contra su manifiesto; y leer el paquete E2 recuperado con su inventario. No puede acreditar uso real con estudiantes ni reejecutar los reportes E2 sin volver a correr la PoC. Esa diferencia debe quedar visible en E4.

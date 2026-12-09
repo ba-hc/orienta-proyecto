@@ -1,0 +1,19 @@
+digraph G {
+graph [bgcolor="white",pad="0.3",nodesep="0.4",ranksep="0.65",fontname="Noto Sans",fontsize=13];
+node [shape=box,style="rounded,filled",fillcolor="#EDF6F5",color="#087F7C",penwidth=1.3,fontname="Noto Sans",fontsize=12,margin="0.18,0.12"];
+edge [fontname="Noto Sans",fontsize=10,color="#53677B",fontcolor="#142840",arrowsize=0.7];
+rankdir=LR;
+subgraph cluster_personal {label="Proceso personal";color="#CEDDE5";
+t [label="Titular lógico"];p [label="Proceso"];a [label="Aplicación"];r [label="Respuesta"];pr [label="Prioridad"];g [label="Guardado"];c [label="Comparación"];
+t -> p [label="1 posee 0..*"];p -> a [label="1 agrupa 0..*"];a -> r [label="1 contiene 0..*"];p -> pr [label="1 declara 0..*"];p -> g [label="1 conserva 0..*"];p -> c [label="1 registra 0..*"];}
+subgraph cluster_instrument {label="Intereses versionados";color="#CEDDE5";v [label="Versión de instrumento"];i [label="Ítem"];v -> i [label="1 define 1..*"];}
+a -> v [label="0..* usa 1"];r -> i [label="0..* responde 1"];
+subgraph cluster_catalog {label="Catálogo con procedencia";color="#CEDDE5";ca [label="Carrera"];o [label="Oferta
+campus + código + ciclo"];rev [label="Revisión de oferta"];d [label="Dato contextualizado"];f [label="Fuente + definición
+período + unidad"];ca -> o [label="1 tiene 0..*"];o -> rev [label="1 conserva 0..*"];rev -> d [label="1 reúne 0..*"];d -> f [label="valor disponible requiere origen"];}
+g -> o [label="0..* refiere a 1"];c -> rev [label="dos extremos obligatorios
+de ofertas distintas"];
+label="Modelo del dominio E2 · flecha: relación nombrada, no flujo temporal
+Multiplicidades junto al texto · oferta ≠ carrera · proceso puede iniciar vacío";labelloc=b;
+
+}
