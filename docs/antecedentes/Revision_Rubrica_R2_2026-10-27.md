@@ -1,6 +1,6 @@
 # Revisión de la rúbrica R2 · Orienta E2
 
-**Fecha:** 27 de octubre de 2026. **Fuentes:** [rúbrica R2, páginas 4–5](../../docs/curso/Rubricas_Proyecto_Semestral.pdf), [enunciado E2, páginas 7–8](../../docs/curso/Enunciado_Proyecto_Semestral.pdf) y [SRS E1](../E1/Orienta_E1_Grupo9_Informe_SRS.pdf). Se revisaron el PPT de entrega de 22 láminas, el PPT de exposición de 15 y los guiones de los cinco integrantes.
+**Fecha:** 27 de octubre de 2026. **Fuentes:** [rúbrica R2, páginas 4–5](../fuentes/Rubricas_Proyecto_Semestral.pdf), [enunciado E2, páginas 7–8](../fuentes/Enunciado_Proyecto_Semestral.pdf) y [SRS E1](../fuentes/SRS_E1_original.pdf). Se revisaron el PPT de entrega de 22 láminas, el PPT de exposición de 15 y los guiones de los cinco integrantes.
 
 | Criterio | Peso | Evidencia y localización | Resultado de la revisión |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@
 | C4 · Evaluación y decisión | 20 % | Láminas 6–7 y respaldos 16–18; CSV/XLSX y dossier, sección 4. | Cubierto en el material: requisitos, pesos y su fundamento, 21 notas justificadas, descartes y sensibilidad. Totales 3,95 / 3,60 / 2,20 y cuatro escenarios recalculados. |
 | C5 · Arquitectura y rigor de modelos | 12 % | Láminas 8–9; dossier, sección 5. | Cubierto en el material y en la exposición: C4 L1/L2/L3, fronteras y tecnologías, UML de secuencia y vínculo con RNF. El UML muestra el diseño previsto, no una traza medida. |
 | C6 · Riesgos e intercambios | 10 % | Láminas 11–13 y respaldo 21; dossier, secciones 7–8. | Cubierto en el material: tres sacrificios con beneficio y restricción; cinco riesgos priorizados con disparadores y mitigaciones; PoC local revalidada 15/15. |
-| C7 · Exposición y preguntas | 12 % | Láminas 1–14 de exposición, referencias, [guion del equipo](Guion_E2_Equipo.pdf) y [preguntas](Preguntas_Defensa_E2.pdf). | Material preparado para cinco integrantes y 600 segundos planificados. **Falta demostrarlo en un ensayo y en la defensa:** fluidez, tiempo efectivo, dominio y respuestas no pueden acreditarse solo con archivos. |
+| C7 · Exposición y preguntas | 12 % | Láminas 1–14 de exposición, referencias, [guion del equipo](Guion_E2_Equipo.md) y [preguntas](Preguntas_Defensa_E2.md). | Material preparado para cinco integrantes y 600 segundos planificados. **Falta demostrarlo en un ensayo y en la defensa:** fluidez, tiempo efectivo, dominio y respuestas no pueden acreditarse solo con archivos. |
 
 ## Comprobaciones realizadas
 

@@ -1,0 +1,80 @@
+ruta,bytes,sha256,origen,estado,categoria,permiso,coincide_origen,nota
+Cobertura_Rubrica_R2.md,3424,af1b56b54057ce10937414434535f41a56cea58392e5759f4839fa499249001e,entregas/E2/Cobertura_Rubrica_R2.md,previo,documento,equipo,no,Markdown editado en ACA-01 para corregir enlaces; texto histórico sin cambios.
+Dossier_E2_Completo.md,45324,9d62a3db7aaedb3bca552f407fe2e24ab7b54822a69285e4a5aad3f42e078cec,entregas/E2/Dossier_E2_Completo.md,previo,documento,equipo,no,Markdown editado en ACA-01 para corregir enlaces; texto histórico sin cambios.
+Guion_E2_Equipo.md,14194,7d35a3f53bea3c8e8fff404982bddef16cd96d3a8287a052afd8c6bdeab6549a,entregas/E2/Guion_E2_Equipo.md,recuperado,documento,equipo,si,
+Matriz_Decision_E2.csv,2920,4dfbc6c0d5f2d42fe97cc8abe5c30d8b3e312c781a1dafa50a6e0d32561d2e35,integrantes/diego-gutierrez/Matriz_Decision_E2.csv,previo,matriz,equipo,si,Juicios de ingeniería E2; no son un benchmark.
+Matriz_Decision_E2.xlsx,14810,402d077cc2ed7a381a11390bb15d39669ec6e426e3f8690a1edb1582c158a0fb,integrantes/diego-gutierrez/Matriz_Decision_E2.xlsx,recuperado,matriz,equipo,si,Libro con fórmulas; juicios de ingeniería E2.
+Preguntas_Defensa_E2.md,9545,e14a3f3e88816539273d26ba4e24442ffd6295d7ffafcaef24d01288f80fc669,entregas/E2/Preguntas_Defensa_E2.md,recuperado,documento,equipo,si,
+Revision_Rubrica_R2_2026-10-27.md,4191,f98fbacba3e60c98dc1823f0623f0f164d5fd9fb597b32092f2be2890c0c646b,entregas/E2/Revision_Rubrica_R2_2026-10-27.md,previo,documento,equipo,no,Markdown editado en ACA-01 para corregir enlaces; texto histórico sin cambios.
+diseno_e2.json,16123,633fc8f149d47fe40041234326d649caf3bc4520a393d798aa32cd636b36b326,entregas/E2/diseno_e2.json,recuperado,decision,equipo,si,Pesos y decisiones E2; no son mediciones.
+evidencia/Capturas_Academicas.json,1916,ee815a9ed970264ff9390e3762cb4f5b54066e4a7965354e152787ca1510e8f0,entregas/E2/evidencia/Capturas_Academicas.json,recuperado,evidencia,sintetico,si,
+evidencia/QA_Paquete_E2.json,8915,a6aedc96fd408b85fe6c23d22c3789b31fdc5ef22baa20d6e51041aa0eb5043e,entregas/E2/evidencia/QA_Paquete_E2.json,recuperado,evidencia,sintetico,si,51/51 comprobaciones históricas; no reejecutadas en ACA-01.
+evidencia/Revision_Academica.json,1404,6ad0de3fee3c66aabaae0c1b57d6171886a988ba5524d5d211888a6cccac8bcc,entregas/E2/evidencia/Revision_Academica.json,recuperado,evidencia,sintetico,si,
+evidencia/Revision_Secretos.json,251,2912433e6ccf9aa13398424d5dceda400ee110bfe916c20b0e1c7835f9d7b4d2,entregas/E2/evidencia/Revision_Secretos.json,recuperado,evidencia,sintetico,si,Búsqueda histórica de secretos; no es auditoría exhaustiva.
+evidencia/mockups_estilo.json,261,3a9bacca4f8c5a8aa2668ed14e320d0ce0b242b61e7afce53d6c1a963d560bf5,entregas/E2/evidencia/mockups_estilo.json,recuperado,evidencia,sintetico,si,
+evidencia/mockups_navegador.json,2152,19270147ef22148410b24cb31c82820f498c3fc58a1bab2f6c4973d1d81cc327,entregas/E2/evidencia/mockups_navegador.json,recuperado,evidencia,sintetico,si,
+evidencia/modelo_integridad.json,4281,120009465b0bb636026d298c646d415cb136f281bff092816fe1ce60dee85e6b,entregas/E2/evidencia/modelo_integridad.json,recuperado,evidencia,sintetico,si,Reporte histórico de integridad; misma base que la revalidación.
+evidencia/modelo_revalidacion_2026-10-27.json,4281,2cb6274cd0c23ef2b8931227e4ea405441b1e7328b70e50017f878c382e134e6,entregas/E2/evidencia/modelo_revalidacion_2026-10-27.json,recuperado,evidencia,sintetico,si,23/23 contratos SQLite; no PostgreSQL.
+evidencia/poc_contracts.json,2966,0e8e16e4e3736b2395ee0df4f08a85514d90d00fca498851705ef2f851c9e6af,entregas/E2/evidencia/poc_contracts.json,recuperado,evidencia,sintetico,si,
+evidencia/poc_revalidacion_2026-10-27.json,2964,8c30f5b9f53501fce003d0b3af008d2e497aeb6b2e09ff31437126dfa8a46783,entregas/E2/evidencia/poc_revalidacion_2026-10-27.json,recuperado,evidencia,sintetico,si,15/15 contratos históricos; datos sintéticos.
+mockups/app.js,13452,44a6ca5ef49f7b4957075cc88d3f3ee91fd7b50a437f7981fcf1154ca98c55c4,entregas/E2/mockups/app.js,recuperado,mockup,equipo,si,
+mockups/capturas/01_inicio.jpg,121538,3fa23e4b94d7cf8e79ab4c63537e591dd53d32ef905cf468c2da1df61cdeaa55,entregas/E2/mockups/capturas/01_inicio.jpg,recuperado,mockup,marca,si,
+mockups/capturas/02_error_incompleto.jpg,109131,7cc20baded56150554155b97a5d7438727f94e8cc7d598db6a543a983ee581f6,entregas/E2/mockups/capturas/02_error_incompleto.jpg,recuperado,mockup,marca,si,
+mockups/capturas/03_intereses.jpg,110056,8e3bd35e83831f8ae8f6924c2a6ffc03675dc7ef1960170c3edb15c16043af39,entregas/E2/mockups/capturas/03_intereses.jpg,recuperado,mockup,marca,si,
+mockups/capturas/04_prioridades.jpg,94098,573d91e2ca79a04a57c26c2a010caaa4bf9e6002553b4d5d09a5516552211338,entregas/E2/mockups/capturas/04_prioridades.jpg,recuperado,mockup,marca,si,
+mockups/capturas/05_busqueda_vacia.jpg,85459,84739e17f9baa562661cd3a4c4f84794e87cfc78db5b7594d6824c2ba2aa3248,entregas/E2/mockups/capturas/05_busqueda_vacia.jpg,recuperado,mockup,marca,si,
+mockups/capturas/06_catalogo.jpg,112709,d6712c8139835786ec78e6994de1f49f60b166e6b9384f24f989380ebd235f53,entregas/E2/mockups/capturas/06_catalogo.jpg,recuperado,mockup,marca,si,
+mockups/capturas/07_comparacion.jpg,146415,9555323ea37832152edb2f341c143b2c5e0dc3ad51e304a3f432cf0b5fb995b1,entregas/E2/mockups/capturas/07_comparacion.jpg,recuperado,mockup,marca,si,
+mockups/capturas/07_par_invalido.jpg,144782,610db70fe5fb26b38503602a26f2e8701176f5afd439aa2c55d9a1d2360df8bd,entregas/E2/mockups/capturas/07_par_invalido.jpg,recuperado,mockup,marca,si,
+mockups/capturas/08_progreso.jpg,37556,46cf82d1909e80cc47eadfd653e98e56b8548739cfd772f98489357f9207048d,entregas/E2/mockups/capturas/08_progreso.jpg,recuperado,mockup,marca,si,
+mockups/capturas/09_privacidad.jpg,93944,aef93d3b33592163571020f4e845977b70114c47c62fb3316d3367364a00df56,entregas/E2/mockups/capturas/09_privacidad.jpg,recuperado,mockup,marca,si,
+mockups/capturas/10_movil_comparacion.jpg,99713,df776553ac61a7bf11c69b5b3d83fd2b7d4d9ccf210508ad09b0d51e321849a1,entregas/E2/mockups/capturas/10_movil_comparacion.jpg,recuperado,mockup,marca,si,
+mockups/capturas/11_movil_360.jpg,98155,a02e86862d1557aaaa975c8de7cd7c681ffdf7340afe748a0c94e0d94b58107a,entregas/E2/mockups/capturas/11_movil_360.jpg,recuperado,mockup,marca,si,
+mockups/capturas/academicas/Catalogo.png,214621,91d2d9586c8ba07aa469e0ca3c3c50fdedb657f95defbd756a8c0d69df1eee68,entregas/E2/mockups/capturas/academicas/Catalogo.png,recuperado,mockup,marca,si,
+mockups/capturas/academicas/Catalogo_Vacio.png,118561,da7598fbac24fbe441022af9f7086e6a8c7951aaebed54e1d578eb46f081f947,entregas/E2/mockups/capturas/academicas/Catalogo_Vacio.png,recuperado,mockup,marca,si,
+mockups/capturas/academicas/Comparacion.png,271385,267fe0937ac58e6fe3e2c7ed44ce15cc0a628014f34beaa980533667f89409d5,entregas/E2/mockups/capturas/academicas/Comparacion.png,recuperado,mockup,marca,si,
+mockups/capturas/academicas/Comparacion_Movil.png,329433,f1d988176822e63eb6c19cbe954fd354b7546ebc283467fc4933d857062a9780,entregas/E2/mockups/capturas/academicas/Comparacion_Movil.png,recuperado,mockup,marca,si,
+mockups/capturas/academicas/Error_Incompleto.png,193289,15efbc1060c4d340945fdc55a9ed8c3ee789d764b0b4f6417a366677bba1b1c4,entregas/E2/mockups/capturas/academicas/Error_Incompleto.png,recuperado,mockup,marca,si,
+mockups/capturas/academicas/Inicio.png,260844,93305d70af5854aca3eda085c5f0e1b01ef6eee640334848cc9c573504840787,entregas/E2/mockups/capturas/academicas/Inicio.png,recuperado,mockup,marca,si,
+mockups/capturas/academicas/Intereses.png,177471,5b1d18287b02e8be64242c7ed52fb21d2993c5d9daad7ba76cdc0acfa4271931,entregas/E2/mockups/capturas/academicas/Intereses.png,recuperado,mockup,marca,si,
+mockups/capturas/academicas/Prioridades.png,134281,60577741b739803c04eea3cafec397d39838e0470c9094a7381bd417876a6eb7,entregas/E2/mockups/capturas/academicas/Prioridades.png,recuperado,mockup,marca,si,
+mockups/capturas/academicas/Privacidad.png,153322,1d8961e9b6158a230cb13ca0101e46cd8436d1e38516c19d1dab3e32fe0fc70d,entregas/E2/mockups/capturas/academicas/Privacidad.png,recuperado,mockup,marca,si,
+mockups/capturas/academicas/Progreso.png,188038,4db327b724dc3402c2cda3f309aa21a8f1d83ebf34fc545839f717a295fdb94f,entregas/E2/mockups/capturas/academicas/Progreso.png,recuperado,mockup,marca,si,
+mockups/index.html,1596,bf225dc2393ca827c4a9464795ef5302a7a20edf6cfebd4826126dd0f7456e61,entregas/E2/mockups/index.html,recuperado,mockup,equipo,si,
+mockups/styles.css,8348,4d4ee3df992055d586fa2f7b6e70d53a0bc26597b14fd8e0a71639f24a6aacf8,entregas/E2/mockups/styles.css,recuperado,mockup,equipo,si,
+modelos/C4_L1_Contexto.dot,1687,5fcaf8f2d150b7b66eab4a5f027df30d6fb3871539a6788062bdf798c7dab793,integrantes/benjamin-henriquez/03_Diagramas/C4_L1_Contexto.dot,recuperado,modelo,equipo,si,
+modelos/C4_L1_Contexto.png,204459,11e13b319171992ac28ee260a04ecf2260b2ac94f2e3dec48ccf3ae7570eb84b,integrantes/benjamin-henriquez/03_Diagramas/C4_L1_Contexto.png,recuperado,modelo,marca,si,
+modelos/C4_L1_Contexto.svg,9888,1d54fe5076a667427a2305c7aea1842dfad4964414075df5d00b052cd25da4ec,integrantes/benjamin-henriquez/03_Diagramas/C4_L1_Contexto.svg,recuperado,modelo,marca,si,
+modelos/C4_L2.dot,1979,52d8c69a4c134c4f1b70339bad6047dcf68c67679afdb36f087e5ca53ccdc0e3,entregas/E2/modelos/C4_L2.dot,recuperado,modelo,equipo,si,
+modelos/C4_L2.png,231653,d39958d8240b800bf6147a116a6e034dbc635ca61306547595edeba522f2fc4d,entregas/E2/modelos/C4_L2.png,recuperado,modelo,marca,si,
+modelos/C4_L2.svg,12223,6723940fc781fe260e2b5ce9548855dd161abf6a81c6a02fc1abe6f6b0b0b1d5,entregas/E2/modelos/C4_L2.svg,recuperado,modelo,marca,si,
+modelos/C4_L3.dot,2208,5bb3d212bf08c3149a6eed4d7f4e6fe1a6c7229a436498fa7adc743e3bd9eaf8,entregas/E2/modelos/C4_L3.dot,recuperado,modelo,equipo,si,
+modelos/C4_L3.png,311026,7a14a6345a47fc824d6cb38c2abe24407c4e1e2fb06ac297c518e9654558a4a3,entregas/E2/modelos/C4_L3.png,recuperado,modelo,marca,si,
+modelos/C4_L3.svg,13786,083be95a1dd59728459c78ed2e610d21ae52485ccc6cdbe031ac2bf9a28b2780,entregas/E2/modelos/C4_L3.svg,recuperado,modelo,marca,si,
+modelos/Dominio.dot,1696,cd4a78caaef19965e47b4f1d78c101ec832eaa26df5a1d309dc213e8f778d692,entregas/E2/modelos/Dominio.dot,recuperado,modelo,equipo,si,
+modelos/Dominio.png,258384,b03f3acc85c24c2f3914296b93164e04862be25210c06ab22dd0f97b736af2db,entregas/E2/modelos/Dominio.png,recuperado,modelo,marca,si,
+modelos/Dominio.svg,18062,26ebae0f7b611e68ef3baa954ba21fd87d0dfc70c0c8353cdcecbd4b2435aac8,entregas/E2/modelos/Dominio.svg,recuperado,modelo,marca,si,
+modelos/Modelo_Logico.dot,3830,1a9e25f0ba5a107ea02141db2d38b16b73fb772737b08f047aa8235dd49526e0,entregas/E2/modelos/Modelo_Logico.dot,recuperado,modelo,equipo,si,
+modelos/Modelo_Logico.png,474371,9fd9c36690da47b46c2831e9ed5943b390a45daf6f1ba15475dca0fbe5da8264,entregas/E2/modelos/Modelo_Logico.png,recuperado,modelo,marca,si,
+modelos/Modelo_Logico.svg,31803,4c426751d5327444bda3b6cf5f62285dee95188b1a6c54b38749ff4ac947f70a,entregas/E2/modelos/Modelo_Logico.svg,recuperado,modelo,marca,si,
+modelos/Secuencia_Comparacion.png,112751,7de0dd3c6a79c045403322fb51705a1d2dedeb1d411278eba02e5420b31bec2b,entregas/E2/modelos/Secuencia_Comparacion.png,recuperado,modelo,marca,si,
+modelos/Secuencia_Comparacion.svg,3321,60400ac8276f0e7401f1858689e67bee078d3b09cb7ab809403fe37246d0ed8f,entregas/E2/modelos/Secuencia_Comparacion.svg,recuperado,modelo,marca,si,
+modelos/esquema_logico.sql,7296,88da51a1ef343230eeb8832a5675d423ae9614c0336ad6b99cb1d2c68bac1ae4,entregas/E2/modelos/esquema_logico.sql,recuperado,modelo,equipo,si,
+poc/.gitignore,36,b58dbb7569abadcf741f3939c736a225a74817a83640e3785f9e87400bc2432b,integrantes/benjamin-henriquez/04_PoC/.gitignore,recuperado,poc,equipo,si,
+poc/README.txt,4700,7e0dfb62397c24d362b683c2a5a664e175625c0d1873ad41e6cbf8e261383144,integrantes/benjamin-henriquez/04_PoC/README.txt,recuperado,poc,sintetico,si,
+poc/evidencia_navegador.jpg,143369,db68f142b2b06683393c2317e091742403ce21aa10dfa4f2b5349acf817a2465,integrantes/benjamin-henriquez/04_PoC/evidencia_navegador.jpg,recuperado,poc,marca,si,Captura de la PoC con datos sintéticos.
+poc/fixture.json,840,8965624b31976c0a25bced12c4be596bcd2a28da783884a7d257f3793931130d,integrantes/benjamin-henriquez/04_PoC/fixture.json,recuperado,poc,sintetico,si,Datos sintéticos; no son participantes.
+poc/init_demo.py,1166,856984c976cef08f9e7096e19dff3ad7a85287f25209cb904488b375c1d866a3,integrantes/benjamin-henriquez/04_PoC/init_demo.py,recuperado,poc,equipo,si,
+poc/manage.py,318,55e64cc70951be8de3d857a4c26fbae01bdc7e5faec7703efed1dc7156b76158,integrantes/benjamin-henriquez/04_PoC/manage.py,recuperado,poc,equipo,si,
+poc/orienta_poc/__init__.py,1,01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b,integrantes/benjamin-henriquez/04_PoC/orienta_poc/__init__.py,recuperado,poc,equipo,si,
+poc/orienta_poc/domain.py,2087,097c1373de829cb952b7e687d173e377bf9c533af313c09a19bdb1f29954aafa,integrantes/benjamin-henriquez/04_PoC/orienta_poc/domain.py,recuperado,poc,equipo,si,
+poc/orienta_poc/models.py,835,426f0e670f3584b85409d492cb4fd52abe4b88ffce2522007b2d226a24ef5fa8,integrantes/benjamin-henriquez/04_PoC/orienta_poc/models.py,recuperado,poc,equipo,si,
+poc/orienta_poc/settings.py,1804,a5996c8578d48259523c3b2687d2d4ace434eb71a62f4a16ace724f6a2800146,integrantes/benjamin-henriquez/04_PoC/orienta_poc/settings.py,recuperado,poc,equipo,si,
+poc/orienta_poc/tests.py,8361,5cdcd8f1881e40326cdfeb7256b6ede35d36d2d047bd0f77a22e108863f914fc,integrantes/benjamin-henriquez/04_PoC/orienta_poc/tests.py,recuperado,poc,equipo,si,
+poc/orienta_poc/urls.py,253,cbacf0bb51f11315900e1fd9787fee44bdfd52aefa913160fa80ed97ec59b4c0,integrantes/benjamin-henriquez/04_PoC/orienta_poc/urls.py,recuperado,poc,equipo,si,
+poc/orienta_poc/views.py,5600,cf1cacf325fd731e09ed7a1ef267920716f99812984e72e0a8c75e89da0e25e1,integrantes/benjamin-henriquez/04_PoC/orienta_poc/views.py,recuperado,poc,equipo,si,
+poc/registro_pruebas.txt,2433,2aaf224a17bb1a5c2fbdb13fbaf1641e6c959ec3248e1402455f6a017c667e37,integrantes/benjamin-henriquez/04_PoC/registro_pruebas.txt,recuperado,poc,sintetico,si,Registro histórico de la PoC; no reejecutado.
+poc/requirements.txt,36,84b9fd44602bb4afc69614ed2c07036b01c78c6329099c2d312fbb9c3cd97d90,integrantes/benjamin-henriquez/04_PoC/requirements.txt,recuperado,poc,sintetico,si,
+poc/resultados_poc.json,2966,0e8e16e4e3736b2395ee0df4f08a85514d90d00fca498851705ef2f851c9e6af,integrantes/benjamin-henriquez/04_PoC/resultados_poc.json,recuperado,poc,sintetico,si,15 contratos históricos; no reejecutados en ACA-01.
+poc/run_checks.py,2246,bf4a55e8bf4400abe4bcf291c470647dbac895963eb219c4b16719f365bf6dea,integrantes/benjamin-henriquez/04_PoC/run_checks.py,recuperado,poc,equipo,si,
+poc/templates/page.html,5098,72b54d79662965eb1e668c6b26bde2d9dafd29f772bea343262469b7cd0ff5d4,integrantes/benjamin-henriquez/04_PoC/templates/page.html,recuperado,poc,equipo,si,

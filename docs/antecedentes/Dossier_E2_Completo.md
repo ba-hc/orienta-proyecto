@@ -269,7 +269,7 @@ El CSV contiene cada fundamento. El libro Matriz_Decision_E2.xlsx permite editar
 
 ### C4 L1: contexto
 
-![C4 L1: actores, sistema y fuentes externas](../../integrantes/benjamin-henriquez/03_Diagramas/C4_L1_Contexto.png)
+![C4 L1: actores, sistema y fuentes externas](modelos/C4_L1_Contexto.png)
 
 ### C4 L2: contenedores
 

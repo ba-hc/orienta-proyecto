@@ -1,0 +1,111 @@
+{
+  "fecha": "2026-10-27T11:57:31.083Z",
+  "origen": "Render local del HTML existente con Chromium; sin datos personales ni red",
+  "escala": 2,
+  "capturas": [
+    {
+      "ruta": "inicio",
+      "archivo": "Inicio.png",
+      "viewport": [
+        1140,
+        900
+      ],
+      "caja": {
+        "x": 236,
+        "y": 61,
+        "width": 904,
+        "height": 839.390625
+      }
+    },
+    {
+      "ruta": "intereses",
+      "archivo": "Intereses.png",
+      "viewport": [
+        1140,
+        900
+      ],
+      "caja": {
+        "x": 236,
+        "y": 0,
+        "width": 904,
+        "height": 905.296875
+      }
+    },
+    {
+      "ruta": "prioridades",
+      "archivo": "Prioridades.png",
+      "viewport": [
+        1140,
+        900
+      ],
+      "caja": {
+        "x": 236,
+        "y": 137,
+        "width": 904,
+        "height": 710
+      }
+    },
+    {
+      "ruta": "catalogo",
+      "archivo": "Catalogo.png",
+      "viewport": [
+        1140,
+        900
+      ],
+      "caja": {
+        "x": 236,
+        "y": 44,
+        "width": 904,
+        "height": 855.984375
+      }
+    },
+    {
+      "ruta": "comparacion",
+      "archivo": "Comparacion.png",
+      "viewport": [
+        1140,
+        900
+      ],
+      "caja": {
+        "x": 236,
+        "y": 0,
+        "width": 904,
+        "height": 995.09375
+      }
+    },
+    {
+      "ruta": "progreso",
+      "archivo": "Progreso.png",
+      "viewport": [
+        1140,
+        900
+      ],
+      "caja": {
+        "x": 236,
+        "y": 137,
+        "width": 904,
+        "height": 710
+      }
+    },
+    {
+      "ruta": "privacidad",
+      "archivo": "Privacidad.png",
+      "viewport": [
+        1140,
+        900
+      ],
+      "caja": {
+        "x": 236,
+        "y": 137,
+        "width": 904,
+        "height": 710
+      }
+    }
+  ],
+  "movil": {
+    "viewport": 390,
+    "pagina": 390,
+    "tabla": 550,
+    "contenedor": 354
+  }
+}

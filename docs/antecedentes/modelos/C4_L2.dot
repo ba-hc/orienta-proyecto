@@ -1,0 +1,49 @@
+digraph G {
+graph [bgcolor="white",pad="0.3",nodesep="0.4",ranksep="0.65",fontname="Noto Sans",fontsize=13];
+node [shape=box,style="rounded,filled",fillcolor="#EDF6F5",color="#087F7C",penwidth=1.3,fontname="Noto Sans",fontsize=12,margin="0.18,0.12"];
+edge [fontname="Noto Sans",fontsize=10,color="#53677B",fontcolor="#142840",arrowsize=0.7];
+rankdir=TB;newrank=true;
+s [label="Estudiante
+[Persona]",fillcolor="#142840",fontcolor="white"];
+m [label="Mantenedor
+[Persona / equipo]",fillcolor="#142840",fontcolor="white"];
+f [label="Fuentes oficiales
+[Sistemas externos]
+Publicaciones UdeC/Acceso/SIES",fillcolor="#F3F6F9",color="#94A3B8"];
+subgraph cluster_client {label="Dispositivo del titular";color="#CEDDE5";b [label="Navegador
+[Contenedor: HTML/CSS + JS mínimo]
+Interfaz del proceso"];}
+subgraph cluster_system {label="Orienta · límite del sistema ALT-1 seleccionado para E2";color="#087F7C";style=dashed;
+w [label="Aplicación integrada
+[Contenedor: Django]
+Sesión, dominio, pantallas
+Importación interna revisada"];
+db [label="Base relacional
+[Contenedor: PostgreSQL objetivo]
+Titular/proceso/instrumento
+Oferta/revisión/dato/fuente"];
+backup [label="Respaldo privado
+[Almacén cifrado]
+BD + configuración
+Claves en resguardo separado",fillcolor="#F3F6F9"];
+}
+{rank=same;s;m;f;}
+{rank=same;b;w;db;}
+s -> b [label="Usa / interacción local"];
+b -> w [constraint=false,label="HTTPS / HTML
+RNF-S03, U03"];
+w -> db [constraint=false,label="ORM / SQL
+TLS o socket local
+Autorización previa: S02"];
+f -> m [constraint=false,label="Consulta HTTPS
+fuente/ciclo/fecha"];
+m -> w [label="CLI interna / importación
+validada y versionada
+RNF-C02"];
+db -> backup [label="Copia diaria + cifrado
+RNF-D02 (objetivo)"];
+label="C4 L2 · contenedor = aplicación o almacén; no implica Docker
+Oscuro: personas · Verde: contenedores propios · Gris: externo/respaldo
+Flecha = intercambio nombrado; tecnología indicada · TLS/backup son diseño, no despliegue probado";labelloc=b;
+
+}

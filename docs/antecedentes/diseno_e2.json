@@ -1,0 +1,518 @@
+{
+  "revision": "E2-completo-2026-10-26",
+  "criterios": [
+    {
+      "id": "COV",
+      "nombre": "Cobertura del recorrido Must",
+      "peso": 25,
+      "origen": "RF-01…11",
+      "notas": [
+        4,
+        4,
+        2
+      ],
+      "razon_peso": "El recorrido coherente es el propósito del MVP.",
+      "fundamentos": [
+        "Flujo propio y PoC sintética ejecutada; instrumento real y catálogo completo no acreditados.",
+        "Mismo dominio implementable con cliente/API; no hay prueba E2E equivalente.",
+        "Capa propia viable, pero exportación/API y cobertura del proveedor no verificadas."
+      ],
+      "fuentes": [
+        "P01",
+        "W-DJ",
+        "W-EDU"
+      ]
+    },
+    {
+      "id": "CAL",
+      "nombre": "Calendario y constructibilidad",
+      "peso": 20,
+      "origen": "RC-02/06; 400 HH plan",
+      "notas": [
+        4,
+        3,
+        2
+      ],
+      "razon_peso": "Cinco personas y plazo semestral; se necesita holgura para verificar.",
+      "fundamentos": [
+        "400 HH: conserva 100 HH sobre capacidad500. La PoC reduce incertidumbre sobre el flujo sintético.",
+        "460 HH centrales (rango440–480): consume60 HH de holgura; más integración/contratos.",
+        "400 HH centrales (360–440), con acceso/licencia/plazo del tercero aún inciertos."
+      ],
+      "fuentes": [
+        "E1-23",
+        "E1-21",
+        "W-EDU",
+        "P01"
+      ]
+    },
+    {
+      "id": "CST",
+      "nombre": "Costo y control de caja",
+      "peso": 15,
+      "origen": "RC-01; ≤CLP100.000",
+      "notas": [
+        4,
+        3,
+        1
+      ],
+      "razon_peso": "No se autoriza gasto que exceda el techo; considerar costo futuro.",
+      "fundamentos": [
+        "Provisión E1:100.000. Licencia libre candidata sujeta a condiciones; sin contratación.",
+        "100.000–130.000 según compartir o separar infraestructura; extremo alto excede techo.",
+        "100.000+L con reserva íntegra; L y condiciones no cotizados. Nota1 significa no verificable."
+      ],
+      "fuentes": [
+        "E1-23",
+        "E1-23",
+        "W-EDU"
+      ]
+    },
+    {
+      "id": "PRI",
+      "nombre": "Privacidad y control de datos",
+      "peso": 15,
+      "origen": "RC-03; RNF-S01…05",
+      "notas": [
+        4,
+        4,
+        2
+      ],
+      "razon_peso": "Historial personal de potenciales menores exige control proporcional.",
+      "fundamentos": [
+        "Propietario, sesión, CSRF y payload cifrado probados; TLS/cifrado integral pendientes de operación real.",
+        "Propiedad controlable con API propia; diseño separa sesión/permisos. No garantiza más seguridad por estar separado.",
+        "Tratamiento, región, contrato y exportación del tercero no verificados."
+      ],
+      "fuentes": [
+        "P01",
+        "W-DJ",
+        "W-EDU"
+      ]
+    },
+    {
+      "id": "EXP",
+      "nombre": "Explicabilidad y procedencia",
+      "peso": 10,
+      "origen": "RF-06/09/10; RB-01/04/09",
+      "notas": [
+        4,
+        4,
+        3
+      ],
+      "razon_peso": "Toda diferencia debe ser interpretable y rastreable, sin ranking.",
+      "fundamentos": [
+        "Reglas locales y fuentes de fixture verificadas; modelo incorpora definición, período, unidad y versión.",
+        "Mismas reglas posibles como paquete de dominio; contrato debe preservar procedencia.",
+        "Comparador propio conserva explicaciones; razones de resultados del servicio dependen del acceso permitido."
+      ],
+      "fuentes": [
+        "P01",
+        "D01",
+        "W-EDU"
+      ]
+    },
+    {
+      "id": "OPS",
+      "nombre": "Operación inicial",
+      "peso": 10,
+      "origen": "RNF-P01/P02; D02",
+      "notas": [
+        4,
+        3,
+        4
+      ],
+      "razon_peso": "La defensa y el traspaso necesitan una operación reproducible.",
+      "fundamentos": [
+        "Una aplicación+BD; inicialización y pruebas locales reproducidas. Restauración y TLS del MVP aún no acreditados.",
+        "Dos artefactos propios+BD; versiones cliente/API y contratos coordinados.",
+        "Capa propia+BD y servicio administrado; reduce mantención del test pero agrega disponibilidad externa."
+      ],
+      "fuentes": [
+        "P01",
+        "W-FAST",
+        "W-EDU"
+      ]
+    },
+    {
+      "id": "EVO",
+      "nombre": "Evolución independiente",
+      "peso": 5,
+      "origen": "RC-06; RNF-M",
+      "notas": [
+        3,
+        5,
+        3
+      ],
+      "razon_peso": "Beneficio futuro real, menor prioridad que entregar el piloto acotado.",
+      "fundamentos": [
+        "Módulos separados internamente, pero liberación conjunta.",
+        "Cliente y API pueden liberarse independientemente con contrato compatible; evidencia estructural, no medición.",
+        "Comparador propio evoluciona; el instrumento depende del tercero."
+      ],
+      "fuentes": [
+        "D01",
+        "W-FAST",
+        "W-EDU"
+      ]
+    }
+  ],
+  "totales": [
+    3.95,
+    3.6,
+    2.2
+  ],
+  "seleccion": "ALT-1",
+  "sensibilidad": [
+    {
+      "nombre": "Base",
+      "pesos": [
+        25,
+        20,
+        15,
+        15,
+        10,
+        10,
+        5
+      ],
+      "totales": [
+        3.95,
+        3.6,
+        2.2
+      ],
+      "ganadora": "ALT-1"
+    },
+    {
+      "nombre": "Privacidad prioritaria",
+      "pesos": [
+        20,
+        15,
+        10,
+        30,
+        10,
+        10,
+        5
+      ],
+      "totales": [
+        3.95,
+        3.7,
+        2.25
+      ],
+      "ganadora": "ALT-1"
+    },
+    {
+      "nombre": "Entrega corta",
+      "pesos": [
+        25,
+        30,
+        15,
+        10,
+        10,
+        8,
+        2
+      ],
+      "totales": [
+        3.98,
+        3.49,
+        2.13
+      ],
+      "ganadora": "ALT-1"
+    },
+    {
+      "nombre": "Evolución futura dominante",
+      "pesos": [
+        20,
+        10,
+        10,
+        10,
+        10,
+        10,
+        30
+      ],
+      "totales": [
+        3.7,
+        4.0,
+        2.5
+      ],
+      "ganadora": "ALT-2"
+    }
+  ],
+  "umbral_peso_evolucion_pct": 19.1489,
+  "costos": [
+    {
+      "alternativa": "ALT-1",
+      "hh_centrales": 400,
+      "hh_rango": [
+        400,
+        400
+      ],
+      "holgura_sobre_500": 100,
+      "valorizacion_hh_CLP": 9240000,
+      "caja_min_CLP": 100000,
+      "caja_max_conocida_CLP": 100000,
+      "licencia_externa": "Instrumento propio/lícito: verificar condiciones",
+      "origen": "E1 provisiones y descomposición prospectiva por rol; no horas ejecutadas"
+    },
+    {
+      "alternativa": "ALT-2",
+      "hh_centrales": 460,
+      "hh_rango": [
+        440,
+        480
+      ],
+      "holgura_sobre_500": 40,
+      "valorizacion_hh_CLP": 10585000,
+      "caja_min_CLP": 100000,
+      "caja_max_conocida_CLP": 130000,
+      "licencia_externa": "Instrumento propio/lícito: verificar condiciones",
+      "origen": "E1 provisiones y descomposición prospectiva por rol; no horas ejecutadas"
+    },
+    {
+      "alternativa": "ALT-3",
+      "hh_centrales": 400,
+      "hh_rango": [
+        360,
+        440
+      ],
+      "holgura_sobre_500": 100,
+      "valorizacion_hh_CLP": 9255000,
+      "caja_min_CLP": 100000,
+      "caja_max_conocida_CLP": null,
+      "licencia_externa": "L por cotizar",
+      "origen": "E1 provisiones y descomposición prospectiva por rol; no horas ejecutadas"
+    }
+  ],
+  "roles": [
+    {
+      "nombre": "Jorge",
+      "valor_hora_CLP": 20000,
+      "hh": [
+        80,
+        90,
+        80
+      ]
+    },
+    {
+      "nombre": "Benjamín",
+      "valor_hora_CLP": 20000,
+      "hh": [
+        80,
+        100,
+        75
+      ]
+    },
+    {
+      "nombre": "Diego",
+      "valor_hora_CLP": 23000,
+      "hh": [
+        80,
+        95,
+        85
+      ]
+    },
+    {
+      "nombre": "Mauro",
+      "valor_hora_CLP": 25000,
+      "hh": [
+        80,
+        85,
+        80
+      ]
+    },
+    {
+      "nombre": "Lucas",
+      "valor_hora_CLP": 27500,
+      "hh": [
+        80,
+        90,
+        80
+      ]
+    }
+  ],
+  "riesgos": [
+    {
+      "id": "R03",
+      "tipo": "Datos",
+      "evento": "Valores de años, unidades o definiciones incompatibles inducen una comparación engañosa.",
+      "P": 4,
+      "I": 4,
+      "responsable": "Mauro",
+      "disparador": "Dato sin ciclo/fuente/definición o discrepancia entre fuentes oficiales.",
+      "mitigacion": "Snapshots; fuente por dato; validación previa; NULL explícito; bloquear diferencias incompatibles.",
+      "residual": "Catálogo oficial completo y política de actualización requieren carga/revisión.",
+      "estado": "Abierto; controles sintéticos y esquema comprobados.",
+      "prioridad": 16
+    },
+    {
+      "id": "R04",
+      "tipo": "Licencia/instrumento",
+      "evento": "No hay permiso o adaptación/pertinencia suficiente para el instrumento elegido.",
+      "P": 3,
+      "I": 5,
+      "responsable": "Mauro",
+      "disparador": "No se documentan versión, licencia y condiciones antes de usar ítems reales.",
+      "mitigacion": "Mantener PoC sintética; elegir versión oficialmente autorizada; no traducir/adaptar sin régimen válido.",
+      "residual": "Requiere revisión de pertinencia para adolescentes chilenos; sin validación psicométrica local acreditada.",
+      "estado": "Abierto, ruta pública O*NET documentada; integración no contratada.",
+      "prioridad": 15
+    },
+    {
+      "id": "R05",
+      "tipo": "Usuarios/validación",
+      "evento": "No se consiguen participantes representativos y autorizaciones a tiempo.",
+      "P": 3,
+      "I": 5,
+      "responsable": "Jorge",
+      "disparador": "Menos de3 participantes confirmados una semana antes de la validación.",
+      "mitigacion": "Convocar anticipadamente3–5 personas; ventana alternativa y protocolo de consentimiento/asentimiento.",
+      "residual": "Disponibilidad y autorizaciones externas; no inventar resultados.",
+      "estado": "Abierto; protocolo listo, ejecución sin evidencia.",
+      "prioridad": 15
+    },
+    {
+      "id": "R09",
+      "tipo": "Operación/continuidad",
+      "evento": "Fallo de entorno, pérdida de claves o ausencia de restauración impide mostrar/recuperar el flujo.",
+      "P": 3,
+      "I": 4,
+      "responsable": "Lucas",
+      "disparador": "Falla el ensayo de arranque/restauración o servicio excede provisión de costo.",
+      "mitigacion": "Entorno local alterno, datos sintéticos, claves privadas separadas, copia diaria y ejercicio de restauración antes de uso real.",
+      "residual": "RPO/RTO son objetivos hasta ejecutar el ejercicio completo.",
+      "estado": "Abierto; arranque de PoC reproducido, restauración del MVP no acreditada.",
+      "prioridad": 12
+    },
+    {
+      "id": "R07",
+      "tipo": "Privacidad/acceso",
+      "evento": "Un usuario obtiene o modifica respuestas del proceso de otro.",
+      "P": 2,
+      "I": 5,
+      "responsable": "Mauro",
+      "disparador": "Cualquier prueba de lectura/escritura ajena o credencial vencida permite acceso.",
+      "mitigacion": "Autorización por propietario, sesión caducable, CSRF y suite negativa; datos sintéticos hasta protocolo completo.",
+      "residual": "TLS, cifrado integral, registro/rotación y configuración del piloto por verificar.",
+      "estado": "Reducido localmente por pruebas; permanece abierto para el MVP.",
+      "prioridad": 10
+    }
+  ],
+  "intercambios": [
+    {
+      "sacrificio": "Liberación independiente de interfaz y dominio",
+      "beneficio": "Menos contratos y despliegues que coordinar",
+      "restriccion": "RC-02/06: semestre y5integrantes",
+      "consecuencia": "Módulos internos y revisiones cruzadas; API separada se reabre si surge un cliente independiente."
+    },
+    {
+      "sacrificio": "Actualización automática inmediata de datos",
+      "beneficio": "Revisión humana y procedencia verificable",
+      "restriccion": "RC-07: fuentes/ciclo; sin API oficial impuesta",
+      "consecuencia": "Registrar consulta y fecha de revisión; indicar obsolescencia y bloquear inferencias no homologables."
+    },
+    {
+      "sacrificio": "Escalamiento independiente del comparador",
+      "beneficio": "Operación y costo inicial acotados",
+      "restriccion": "RC-01:≤100.000caja; escenario50concurrentes",
+      "consecuencia": "Medir el objetivo de carga enE3 antes de afirmar capacidad y revisar si cambia el escenario."
+    }
+  ],
+  "fuentes": [
+    {
+      "id": "E1-21",
+      "titulo": "SRS E1 v1.8, p.21: alternativas y protocolo de PoC",
+      "url": "entregas/E1/Orienta_E1_Grupo9_Informe_SRS.pdf",
+      "tipo": "documento aportado; planteamiento previo"
+    },
+    {
+      "id": "E1-23",
+      "titulo": "SRS E1 v1.8, pp.8,21,23–24",
+      "url": "entregas/E1/Orienta_E1_Grupo9_Informe_SRS.pdf",
+      "tipo": "documento aportado"
+    },
+    {
+      "id": "P01",
+      "titulo": "PoC local:15contratos HTTP, SQLite, AESGCM y navegador",
+      "url": "integrantes/benjamin-henriquez/04_PoC/resultados_poc.json",
+      "tipo": "ejecución local"
+    },
+    {
+      "id": "D01",
+      "titulo": "C4 y modelo lógico formal E2",
+      "url": "entregas/E2/modelos/esquema_logico.sql",
+      "tipo": "diseño comprobado en SQLite"
+    },
+    {
+      "id": "W-DJ",
+      "titulo": "Django5.2: seguridad",
+      "url": "https://docs.djangoproject.com/en/5.2/topics/security/",
+      "tipo": "documentación técnica"
+    },
+    {
+      "id": "W-FAST",
+      "titulo": "FastAPI: conceptos de despliegue",
+      "url": "https://fastapi.tiangolo.com/deployment/concepts/",
+      "tipo": "documentación técnica"
+    },
+    {
+      "id": "W-EDU",
+      "titulo": "Edumetrics: descripción comercial del servicio",
+      "url": "https://www.edumetrics.cl/test-vocacional",
+      "tipo": "fuente del proveedor; no cotización/API verificada"
+    },
+    {
+      "id": "W-ONET-L",
+      "titulo": "O*NET: condiciones de copia/adaptación",
+      "url": "https://www.onetcenter.org/license_tools.html",
+      "tipo": "licencia publicada; no dictamen jurídico"
+    },
+    {
+      "id": "W-ONET-IP",
+      "titulo": "O*NET: versiones, idioma e integración",
+      "url": "https://services.onetcenter.org/ip",
+      "tipo": "documentación de integración; registro necesario para API/widget"
+    },
+    {
+      "id": "W-UDEC-I",
+      "titulo": "UdeC:Ingeniería Civil Informática,10semestres yConcepción",
+      "url": "https://admision.udec.cl/ingenieria-civil-informatica/",
+      "tipo": "ficha consultada26/10; año/ciclo de cada dato debe verificarse"
+    },
+    {
+      "id": "W-UDEC-P",
+      "titulo": "UdeC:Psicología,5años yConcepción",
+      "url": "https://admision.udec.cl/psicologia/",
+      "tipo": "ficha consultada26/10; no asumir arancel2027"
+    },
+    {
+      "id": "W-BCN",
+      "titulo": "BCN:Ley21.719 y transición del régimen",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1209272",
+      "tipo": "normativa; revisar régimen al operar"
+    }
+  ],
+  "capacidad": {
+    "usuarios": 360,
+    "origen_usuarios": "8cursos×45:escenarioE1 supuesto",
+    "concurrentes": 50,
+    "origen_concurrencia": "45+5deholgura;E1",
+    "items_por_aplicacion": 60,
+    "origen_items": "Cota de capacidad;O*NET describe30y60ítems;no instrumento seleccionado",
+    "respuestas": 21600,
+    "prioridades": 2880,
+    "guardados": 1800,
+    "comparaciones": 1080,
+    "ofertas_cota": 273,
+    "campos_por_oferta": 10,
+    "think_time_seg": 10,
+    "solicitudes_seg": 5.0,
+    "lecturas_seg": 3.5,
+    "escrituras_seg": 1.5,
+    "little_concurrencia_media_a_1s": 5,
+    "raw_bytes_estimados": 3912960,
+    "indices_overhead_factor": 3,
+    "reserva_MiB": 256,
+    "reserva_justificacion": "Capacidad reservada de256MiB frente a≈3×huella estimada; no cuota contratada ni medición física."
+  },
+  "escala": "1:no verificable/incumple;2:dependencia importante abierta;3:viable con sobrecosto/incertidumbre;4:adecuado al piloto con evidencia/estimación explícita;5:ventaja estructural fuerte en ese criterio. Son juicios multicriterio trazables, no notas docentes ni mediciones psicométricas.",
+  "fecha": "2026-10-26T21:27:56.047364-03:00"
+}
