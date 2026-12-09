@@ -1,4 +1,4 @@
-"""Enriquecimiento trazable del catálogo UdeC, limitado a Concepción.
+"""Enriquecimiento trazable del catálogo UdeC para sus tres campus.
 
 La validación en seco es el comportamiento predeterminado. --aplicar publica
 el lote dentro de una transacción; cualquier error revierte todas las filas.
@@ -17,9 +17,10 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "orienta.settings")
 import django
 
 django.setup()
-from django.core.exceptions import ValidationError
 from django.db import transaction
-from orienta.models import Campus, Datum, Offer, Source
+from orienta.models import Datum, Offer, Source
+
+CAMPUSES = ("Concepción", "Chillán", "Los Ángeles")
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--aplicar", action="store_true", help="Publica el lote validado.")
@@ -51,17 +52,26 @@ for row in rows:
     ):
         raise SystemExit("Atributo fuera del contrato o duplicado.")
     seen.add(key)
-    if not Offer.objects.filter(code=row["code"], cycle=2027, campus__name="Concepción").exists():
-        raise SystemExit(f"Oferta no pertenece al campus Concepción: {row['code']}")
+    if not Offer.objects.filter(
+        code=row["code"], cycle=2027, campus__name__in=CAMPUSES
+    ).exists():
+        raise SystemExit(f"Oferta no pertenece al catálogo UdeC 2027: {row['code']}")
 
-offers = Offer.objects.filter(cycle=2027, campus__name="Concepción", active=True)
-denominator = offers.count()
-duration_count = Datum.objects.filter(offer__in=offers, dimension="duracion", value__isnull=False).count()
-tuition_count = Datum.objects.filter(offer__in=offers, dimension="arancel", value__isnull=False).count()
-print(f"Campus Concepción · ofertas activas: {denominator}")
-print(f"Duración con valor: {duration_count}/{denominator} ({(100*duration_count/denominator if denominator else 0):.1f}%)")
-print(f"Arancel con valor: {tuition_count}/{denominator} ({(100*tuition_count/denominator if denominator else 0):.1f}%)")
-print(f"Filas de duración verificadas a cargar: {len(rows)}")
+for campus_name in CAMPUSES:
+    offers = Offer.objects.filter(cycle=2027, campus__name=campus_name, active=True)
+    denominator = offers.count()
+    duration_count = Datum.objects.filter(
+        offer__in=offers, dimension="duracion", value__isnull=False
+    ).count()
+    tuition_count = Datum.objects.filter(
+        offer__in=offers, dimension="arancel", value__isnull=False
+    ).count()
+    duration_pct = 100 * duration_count / denominator if denominator else 0
+    tuition_pct = 100 * tuition_count / denominator if denominator else 0
+    print(f"{campus_name} · ofertas activas: {denominator}")
+    print(f"  Duración: {duration_count}/{denominator} ({duration_pct:.1f}%)")
+    print(f"  Arancel: {tuition_count}/{denominator} ({tuition_pct:.1f}%)")
+print(f"Filas verificadas a cargar: {len(rows)}")
 
 if args.aplicar:
     with transaction.atomic():
@@ -71,7 +81,7 @@ if args.aplicar:
                 sha256=row["sha256"],
                 defaults={"title": row["title"], "retrieved": row["retrieved"]},
             )
-            offer = Offer.objects.get(code=row["code"], cycle=2027, campus__name="Concepción")
+            offer = Offer.objects.get(code=row["code"], cycle=2027)
             Datum.objects.update_or_create(
                 offer=offer,
                 dimension="duracion",
