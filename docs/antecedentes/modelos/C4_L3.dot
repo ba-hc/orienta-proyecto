@@ -1,0 +1,50 @@
+digraph G {
+graph [bgcolor="white",pad="0.3",nodesep="0.4",ranksep="0.65",fontname="Noto Sans",fontsize=13];
+node [shape=box,style="rounded,filled",fillcolor="#EDF6F5",color="#087F7C",penwidth=1.3,fontname="Noto Sans",fontsize=12,margin="0.18,0.12"];
+edge [fontname="Noto Sans",fontsize=10,color="#53677B",fontcolor="#142840",arrowsize=0.7];
+rankdir=TB;newrank=true;
+browser [label="Navegador
+[Contenedor externo al detalle]",fillcolor="#F3F6F9"];
+subgraph cluster_django {label="Aplicación integrada Django · detalle de componentes C4 L3";color="#087F7C";style=dashed;
+views [label="Presentación / rutas
+[Componente: vistas/templates]
+Validación de formato y escape"];
+auth [label="Acceso y procesos
+[Componente: sesión + autorización]
+Titular antes de leer/escribir"];
+interests [label="Intereses y prioridades
+[Componente: servicios de dominio]
+Versión/escala; criterios declarados"];
+catalog [label="Catálogo e importación
+[Componente: servicio interno]
+Revisión/dato/fuente/ciclo"];
+compare [label="Comparación factual
+[Componente: reglas de dominio]
+Par distinto; compatibilidad
+NULL; razones sin ganador"];
+repo [label="Persistencia
+[Componente: ORM/transacciones]
+Integridad, índices y AEAD
+según clasificación del dato"];
+}
+db [label="PostgreSQL objetivo
+[Contenedor de datos]
+Esquema lógico E2",fillcolor="#F3F6F9"];
+{rank=same;browser;views;auth;}
+{rank=same;interests;catalog;compare;}
+{rank=same;repo;db;}
+browser -> views [constraint=false,label="HTTPS / HTML"];
+views -> auth [constraint=false,label="Sesión + permiso por proceso
+RNF-S01/S02"];
+auth -> interests [label="Operación autorizada"];
+auth -> catalog [label="Consulta permitida"];
+auth -> compare [label="Comparar proceso propio"];
+interests -> repo [label="Aplicación/respuesta/prioridad"];
+catalog -> repo [label="Oferta/revisión/dato/fuente"];
+compare -> repo [label="Leer snapshots / guardar par"];
+repo -> db [constraint=false,label="ORM/SQL; TLS o socket local"];
+label="C4 L3 · diseño objetivo; no declara implementación completa de módulos
+Cada caja indica tipo y responsabilidad; flechas: dependencias/llamadas
+RNF-M01: reglas aisladas y comprobables · RNF-C02: procedencia por campo";labelloc=b;
+
+}

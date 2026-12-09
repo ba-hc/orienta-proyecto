@@ -1,6 +1,7 @@
-"""Recorrido real Chromium/Firefox, escritorio/móvil, persistencia y supresión."""
+"""Recorrido real Chromium/Firefox, escritorio/móvil, persistencia, PDF y supresión."""
 
 import json
+import re
 import secrets
 import time
 from pathlib import Path
@@ -29,10 +30,10 @@ with sync_playwright() as p:
             page.get_by_role("button", name="Crear mi proceso", exact=True).click()
             page.wait_for_url(BASE + "/")
             page.goto(BASE + "/intereses/")
-            for i in range(1, 13):
-                page.locator(f"#id_q{i}").select_option("4" if i % 2 else "2")
-            page.get_by_role("button", name="Guardar respuestas y ver resumen").click()
-            page.get_by_role("heading", name="Lo que expresaste").wait_for()
+            for i in range(1, 31):
+                page.locator(f"#id_item_{i}").select_option("4" if i % 2 else "2")
+            page.get_by_role("button", name="Completar y ver perfil", exact=True).click()
+            page.get_by_role("heading", name="Perfil RIASEC registrado").wait_for()
             page.screenshot(path=str(out / f"{engine}-{width}-intereses.png"), full_page=True)
             page.goto(BASE + "/prioridades/")
             page.get_by_label("Duración", exact=False).select_option("3")
@@ -68,6 +69,16 @@ with sync_playwright() as p:
             page.goto(BASE + "/comparar/")
             assert page.locator("#id_offer_b").input_value() == b
             page.goto(BASE + "/")
+            pdf_href = page.locator('a[href*="/informe.pdf"]').first.get_attribute("href")
+            assert pdf_href and re.search(r"/proceso/[0-9a-f-]+/informe\.pdf$", pdf_href)
+            pdf_resp = context.request.get(BASE + pdf_href)
+            assert pdf_resp.status == 200
+            assert "application/pdf" in pdf_resp.headers.get("content-type", "")
+            pdf_body = pdf_resp.body()
+            assert pdf_body.startswith(b"%PDF-1.4")
+            assert b"ONET-MINI-IP-ES-V1" in pdf_body
+            assert b"RIASEC-SUM-V1" in pdf_body
+            assert b"sin veredicto." in pdf_body
             page.get_by_role("link", name="Eliminar mi proceso y cuenta").click()
             page.get_by_label("Escribe ELIMINAR para confirmar").fill("ELIMINAR")
             page.get_by_role("button", name="Eliminar definitivamente").click()
@@ -82,10 +93,12 @@ with sync_playwright() as p:
                     "seconds": round(time.perf_counter() - began, 2),
                     "page_errors": errors,
                     "horizontal_page_overflow": overflow,
-                    "steps": "alta,12 respuestas,prioridades,91 ofertas,filtro,2 guardados,comparación,logout/login,recuperación,supresión",
+                    "steps": "alta,30_riasec,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,supresion",
                 }
             )
             print(engine, width, "PASS", flush=True)
             context.close()
         browser.close()
-(ROOT / "evidencia/e2e.json").write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n")
+(ROOT / "evidencia/e2e.json").write_text(
+    json.dumps(results, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+)

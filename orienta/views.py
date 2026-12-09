@@ -4,21 +4,41 @@ from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
 from django.db import IntegrityError, transaction
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import HttpResponse, HttpResponseNotAllowed, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_GET, require_POST
-from .domain import compare, decrypt_response, encrypt_response, summarize
-from .forms import AccountForm, InterestForm, PairForm, PriorityForm
+from .domain import (
+    compare,
+    decrypt_response,
+    decrypt_riasec_response,
+    encrypt_response,
+    finalize_riasec_attempt,
+    save_riasec_progress,
+    summarize,
+)
+from .forms import AccountForm, InterestForm, PairForm, PriorityForm, RiasecInterestForm
 from .models import (
     AuditEvent,
-    Campus,
     Comparison,
     InterestResponse,
     Offer,
     Priority,
     Process,
+    RiasecResult,
     SavedOffer,
+)
+from .report_pdf import render_process_pdf
+from .riasec import (
+    DIMENSION_LABELS,
+    EXPECTED_ITEMS,
+    INSTRUMENT_VERSION as RIASEC_INSTRUMENT_VERSION,
+    ITEM_DIMENSIONS,
+    SCORING_VERSION as RIASEC_SCORING_VERSION,
+    RiasecValidationError,
+    load_official_items,
+    score_mini_ip,
 )
 
 logger = logging.getLogger("orienta")
@@ -38,57 +58,82 @@ def account(request):
                 "orienta/account.html",
                 {
                     "form": form,
-                    "notice": "Demasiados intentos en esta sesión. Cierra el navegador y vuelve a intentarlo en el entorno local.",
+                    "mode": request.POST.get("mode", "login"),
+                    "notice": "Demasiados intentos en esta sesión. Espera o abre una nueva ventana.",
                 },
                 status=429,
             )
+        mode = request.POST.get("mode", "login")
         if form.is_valid():
-            alias, password = form.cleaned_data["alias"], form.cleaned_data["password"]
-            mode = request.POST.get("mode")
+            alias = form.cleaned_data["alias"]
+            password = form.cleaned_data["password"]
             if mode == "create":
                 try:
                     with transaction.atomic():
                         user = User.objects.create_user(username=alias, password=password)
                         Process.objects.create(owner=user)
                 except IntegrityError:
-                    form.add_error(
-                        "alias", "Este alias ya está ocupado. Elige otro o retoma tu proceso."
+                    request.session["login_attempts"] = attempts + 1
+                    return render(
+                        request,
+                        "orienta/account.html",
+                        {
+                            "form": form,
+                            "mode": mode,
+                            "notice": "No fue posible crear el proceso con ese alias.",
+                        },
+                        status=400,
                     )
-                else:
-                    login(request, user)
-                    AuditEvent.objects.create(kind="account_created")
-                    return redirect("dashboard")
-            elif mode == "login":
-                user = authenticate(request, username=alias, password=password)
-                if user:
-                    login(request, user)
-                    request.session["login_attempts"] = 0
-                    AuditEvent.objects.create(kind="session_started")
-                    return redirect("dashboard")
-                request.session["login_attempts"] = attempts + 1
-                form.add_error(None, "Alias o contraseña incorrectos. Revisa ambos datos.")
-            else:
-                return HttpResponse("Operación inválida", status=400)
-    return render(request, "orienta/account.html", {"form": form})
+                login(request, user)
+                request.session.pop("login_attempts", None)
+                AuditEvent.objects.create(kind="process_created")
+                return redirect("dashboard")
+            user = authenticate(request, username=alias, password=password)
+            if user is not None:
+                login(request, user)
+                request.session.pop("login_attempts", None)
+                AuditEvent.objects.create(kind="process_resumed")
+                return redirect("dashboard")
+            request.session["login_attempts"] = attempts + 1
+            return render(
+                request,
+                "orienta/account.html",
+                {"form": form, "mode": mode, "notice": "Alias o contraseña incorrectos."},
+                status=400,
+            )
+        request.session["login_attempts"] = attempts + 1
+    return render(
+        request,
+        "orienta/account.html",
+        {
+            "form": form,
+            "mode": request.POST.get("mode", "login") if request.method == "POST" else "login",
+        },
+        status=400 if request.method == "POST" else 200,
+    )
 
 
 def own_process(request, process_id=None):
-    filters = {"owner": request.user}
+    if not request.user.is_authenticated:
+        return None
     if process_id is not None:
-        filters["pk"] = process_id
-    return get_object_or_404(Process, **filters)
+        return get_object_or_404(Process, pk=process_id, owner=request.user)
+    process, _ = Process.objects.get_or_create(owner=request.user)
+    return process
 
 
 @login_required
-@require_GET
 def dashboard(request):
     process = own_process(request)
+    is_legacy = process.instrument_version == "ORIENTA-EXPLORA-1" and process.responses.exists()
     return render(
         request,
         "orienta/dashboard.html",
         {
             "process": process,
+            "is_legacy": is_legacy,
             "answered": process.responses.count(),
+            "expected_total": 12 if is_legacy else len(EXPECTED_ITEMS),
             "priority_count": process.priorities.count(),
             "saved_count": process.saved.count(),
             "comparison": Comparison.objects.filter(process=process).first(),
@@ -96,14 +141,104 @@ def dashboard(request):
     )
 
 
+def _build_riasec_profile_context(process: Process, values: dict[int, int]):
+    result_obj = RiasecResult.objects.filter(process=process).first()
+    if len(values) != len(EXPECTED_ITEMS):
+        return False, None, result_obj
+    scored = score_mini_ip(
+        values,
+        instrument_version=RIASEC_INSTRUMENT_VERSION,
+        scoring_version=RIASEC_SCORING_VERSION,
+    )
+    ties_tuple = (
+        tuple(tuple(group) for group in result_obj.ties if group)
+        if result_obj and result_obj.ties
+        else scored.ties
+    )
+    profile = {
+        "instrument_version": result_obj.instrument_version
+        if result_obj
+        else scored.instrument_version,
+        "scoring_version": result_obj.scoring_version if result_obj else scored.scoring_version,
+        "scores": scored.scores,
+        "ordered_scales": [
+            {"dimension": dim, "label": DIMENSION_LABELS[dim], "score": score}
+            for dim, score in scored.ordered_scales
+        ],
+        "ties": [[f"{DIMENSION_LABELS.get(d, d)} ({d})" for d in group] for group in ties_tuple],
+    }
+    return True, profile, result_obj
+
+
 @login_required
 def interests(request):
     process = own_process(request)
     if request.method not in ("GET", "POST"):
         return HttpResponseNotAllowed(["GET", "POST"])
+
+    is_legacy = process.instrument_version == "ORIENTA-EXPLORA-1" and process.responses.exists()
+    if is_legacy:
+        try:
+            values = {r.item: decrypt_response(r) for r in process.responses.all()}
+        except (InvalidTag, ValueError):
+            logger.error("interest_integrity_failed")
+            return render(
+                request,
+                "orienta/error.html",
+                {
+                    "notice": "No se pudo verificar la integridad de tus respuestas. No se mostrará un resultado. Contacta al responsable de la demo."
+                },
+                status=503,
+            )
+        form = InterestForm(
+            request.POST if request.method == "POST" else None,
+            initial={f"q{k}": v for k, v in values.items()},
+        )
+        if request.method == "POST" and form.is_valid():
+            with transaction.atomic():
+                for i in range(1, 13):
+                    InterestResponse.objects.update_or_create(
+                        process=process,
+                        item=i,
+                        defaults={
+                            "encrypted_value": encrypt_response(
+                                process.pk, i, form.cleaned_data[f"q{i}"]
+                            )
+                        },
+                    )
+                process.save(update_fields=["updated_at"])
+            AuditEvent.objects.create(kind="interests_saved")
+            return redirect("interests")
+        summary = summarize(values) if len(values) == 12 else []
+        return render(
+            request,
+            "orienta/interests.html",
+            {
+                "form": form,
+                "summary": summary,
+                "process": process,
+                "is_riasec": False,
+                "instrument_version": process.instrument_version,
+                "scoring_version": process.scoring_version,
+                "answered_count": len(values),
+                "expected_total": 12,
+                "missing_count": max(0, 12 - len(values)),
+                "missing_items": [],
+                "riasec_complete": False,
+                "riasec_profile": None,
+            },
+            status=400 if request.method == "POST" and form.errors else 200,
+        )
+
     try:
-        values = {r.item: decrypt_response(r) for r in process.responses.all()}
-    except (InvalidTag, ValueError):
+        official_items = load_official_items()
+        responses_qs = list(process.responses.all())
+        values = (
+            {r.item: decrypt_riasec_response(r, process.instrument_version) for r in responses_qs}
+            if responses_qs
+            else {}
+        )
+    except (InvalidTag, ValueError, RiasecValidationError, RuntimeError):
         logger.error("interest_integrity_failed")
         return render(
             request,
@@ -113,30 +248,79 @@ def interests(request):
             },
             status=503,
         )
-    form = InterestForm(
+
+    action = request.POST.get("action", "complete") if request.method == "POST" else "complete"
+    allow_partial = request.method == "POST" and action == "save_partial"
+    form = RiasecInterestForm(
         request.POST if request.method == "POST" else None,
-        initial={f"q{k}": v for k, v in values.items()},
+        items=official_items,
+        allow_partial=allow_partial,
+        initial={f"item_{k}": v for k, v in values.items()},
     )
+
     if request.method == "POST" and form.is_valid():
-        with transaction.atomic():
-            for i in range(1, 13):
-                InterestResponse.objects.update_or_create(
-                    process=process,
-                    item=i,
-                    defaults={
-                        "encrypted_value": encrypt_response(
-                            process.pk, i, form.cleaned_data[f"q{i}"]
-                        )
-                    },
+        if allow_partial:
+            partial_map = {
+                item_id: form.cleaned_data[f"item_{item_id}"]
+                for item_id in sorted(EXPECTED_ITEMS)
+                if form.cleaned_data.get(f"item_{item_id}") is not None
+            }
+            try:
+                save_riasec_progress(process, partial_map)
+            except RiasecValidationError:
+                return render(
+                    request,
+                    "orienta/error.html",
+                    {"notice": "No se pudieron guardar las respuestas parciales."},
+                    status=400,
                 )
-            process.save(update_fields=["updated_at"])
-        AuditEvent.objects.create(kind="interests_saved")
+            AuditEvent.objects.create(kind="interests_partial_saved")
+            return redirect("interests")
+
+        complete_map = {
+            item_id: form.cleaned_data[f"item_{item_id}"] for item_id in sorted(EXPECTED_ITEMS)
+        }
+        try:
+            save_riasec_progress(process, complete_map)
+            finalize_riasec_attempt(process)
+        except RiasecValidationError:
+            return render(
+                request,
+                "orienta/error.html",
+                {"notice": "Completa los 30 ítems válidos para generar el perfil RIASEC."},
+                status=400,
+            )
+        AuditEvent.objects.create(kind="interests_completed")
         return redirect("interests")
-    summary = summarize(values) if len(values) == 12 else []
+
+    missing_ids = sorted(EXPECTED_ITEMS - set(values.keys()))
+    missing_items = [
+        {
+            "id": item_id,
+            "dimension": ITEM_DIMENSIONS[item_id],
+            "dimension_label": DIMENSION_LABELS[ITEM_DIMENSIONS[item_id]],
+        }
+        for item_id in missing_ids
+    ]
+
+    riasec_complete, riasec_profile, _result_obj = _build_riasec_profile_context(process, values)
     return render(
         request,
         "orienta/interests.html",
-        {"form": form, "summary": summary, "process": process},
+        {
+            "form": form,
+            "summary": [],
+            "process": process,
+            "is_riasec": True,
+            "instrument_version": RIASEC_INSTRUMENT_VERSION,
+            "scoring_version": RIASEC_SCORING_VERSION,
+            "answered_count": len(values),
+            "expected_total": len(EXPECTED_ITEMS),
+            "missing_count": len(missing_ids),
+            "missing_items": missing_items,
+            "riasec_complete": riasec_complete,
+            "riasec_profile": riasec_profile,
+        },
         status=400 if request.method == "POST" and form.errors else 200,
     )
 
@@ -146,90 +330,80 @@ def priorities(request):
     process = own_process(request)
     if request.method not in ("GET", "POST"):
         return HttpResponseNotAllowed(["GET", "POST"])
-    form = PriorityForm(
-        request.POST if request.method == "POST" else None,
-        initial=dict(process.priorities.values_list("dimension", "level")),
-    )
+    existing = dict(process.priorities.values_list("dimension", "level"))
+    form = PriorityForm(request.POST if request.method == "POST" else None, initial=existing)
     if request.method == "POST" and form.is_valid():
         with transaction.atomic():
-            for key, level in form.cleaned_data.items():
-                if level is None:
+            for key, value in form.cleaned_data.items():
+                if value is None:
                     Priority.objects.filter(process=process, dimension=key).delete()
                 else:
                     Priority.objects.update_or_create(
-                        process=process, dimension=key, defaults={"level": level}
+                        process=process, dimension=key, defaults={"level": value}
                     )
             process.save(update_fields=["updated_at"])
-        return redirect("dashboard")
+        AuditEvent.objects.create(kind="priorities_saved")
+        return redirect("priorities")
     return render(
         request,
         "orienta/priorities.html",
-        {"form": form},
+        {"form": form, "saved": existing},
         status=400 if request.method == "POST" and form.errors else 200,
     )
 
 
 @login_required
-@require_GET
 def catalog(request):
+    process = own_process(request)
+    q = request.GET.get("q", "").strip()
     offers = Offer.objects.filter(active=True).select_related("career", "campus", "source")
-    query = request.GET.get("q", "")[:120].strip()
-    campus = request.GET.get("campus", "")[:70]
-    if query:
-        offers = offers.filter(Q(career__name__icontains=query) | Q(code__icontains=query))
-    if campus:
-        offers = offers.filter(campus__name=campus)
-    saved = set(own_process(request).saved.values_list("offer_id", flat=True))
+    if q:
+        offers = offers.filter(
+            Q(code__icontains=q) | Q(career__name__icontains=q) | Q(campus__name__icontains=q)
+        )
+    saved_ids = set(process.saved.values_list("offer_id", flat=True))
     return render(
         request,
         "orienta/catalog.html",
-        {
-            "offers": offers,
-            "campuses": Campus.objects.all(),
-            "query": query,
-            "selected_campus": campus,
-            "saved": saved,
-            "count": offers.count(),
-        },
+        {"offers": offers, "q": q, "saved_ids": saved_ids},
     )
 
 
 @login_required
-@require_GET
 def detail(request, offer_id):
+    own_process(request)
     offer = get_object_or_404(
         Offer.objects.select_related("career", "campus", "source").prefetch_related("data__source"),
         pk=offer_id,
         active=True,
     )
-    return render(
-        request,
-        "orienta/detail.html",
-        {"offer": offer, "saved": own_process(request).saved.filter(offer=offer).exists()},
-    )
+    return render(request, "orienta/detail.html", {"offer": offer, "data": offer.data.all()})
 
 
 @login_required
 @require_POST
 def save_offer(request, offer_id):
-    offer = get_object_or_404(Offer, pk=offer_id, active=True)
     process = own_process(request)
+    offer = get_object_or_404(Offer, pk=offer_id, active=True)
     SavedOffer.objects.get_or_create(process=process, offer=offer)
-    return redirect("saved")
+    AuditEvent.objects.create(kind="offer_saved")
+    return redirect(request.POST.get("next") or "catalog")
 
 
 @login_required
 @require_POST
 def remove_offer(request, offer_id):
-    SavedOffer.objects.filter(process=own_process(request), offer_id=offer_id).delete()
-    return redirect("saved")
+    process = own_process(request)
+    SavedOffer.objects.filter(process=process, offer_id=offer_id).delete()
+    AuditEvent.objects.create(kind="offer_removed")
+    return redirect(request.POST.get("next") or "saved")
 
 
 @login_required
-@require_GET
 def saved(request):
-    entries = own_process(request).saved.select_related("offer__career", "offer__campus").all()
-    return render(request, "orienta/saved.html", {"entries": entries})
+    process = own_process(request)
+    items = process.saved.select_related("offer__career", "offer__campus", "offer__source")
+    return render(request, "orienta/saved.html", {"items": items})
 
 
 @login_required
@@ -269,11 +443,8 @@ def comparison(request):
         "orienta/comparison.html",
         {
             "form": form,
-            "comparison": current,
+            "current": current,
             "rows": rows,
-            "location_priority": process.priorities.filter(dimension="ubicacion")
-            .values_list("level", flat=True)
-            .first(),
         },
         status=400 if request.method == "POST" and form.errors else 200,
     )
@@ -316,6 +487,17 @@ def process_snapshot(request, process_id):
     )
 
 
+@login_required
+@require_GET
+def process_report_pdf(request, process_id):
+    process = own_process(request, process_id)
+    answered_ids = set(process.responses.values_list("item", flat=True))
+    pdf_bytes = render_process_pdf(process, answered_items=answered_ids)
+    response = HttpResponse(pdf_bytes, content_type="application/pdf")
+    response["Content-Disposition"] = f'inline; filename="orienta-informe-{process.pk}.pdf"'
+    return response
+
+
 @require_POST
 def end_session(request):
     logout(request)
@@ -330,3 +512,162 @@ def health(request):
         cursor.execute("SELECT 1")
         cursor.fetchone()
     return JsonResponse({"status": "ok", "mode": "academic-local"})
+
+
+@login_required
+@require_GET
+def occupation_catalog(request):
+    from .models import Occupation, OccupationFamily, OccupationDatasetRelease
+
+    current_release = OccupationDatasetRelease.objects.filter(
+        provider="O*NET", is_current=True
+    ).first()
+    occupations = Occupation.objects.none()
+    families = OccupationFamily.objects.none()
+    query = request.GET.get("q", "")[:120].strip()
+    family_id = request.GET.get("family", "")[:20]
+
+    if current_release:
+        occupations = Occupation.objects.filter(release=current_release).prefetch_related(
+            "families"
+        )
+        families = OccupationFamily.objects.filter(release=current_release).order_by("title")
+        if query:
+            occupations = occupations.filter(
+                Q(title__icontains=query)
+                | Q(code__icontains=query)
+                | Q(description__icontains=query)
+            )
+        if family_id.isdigit():
+            occupations = occupations.filter(families__pk=int(family_id))
+        occupations = occupations.distinct()
+
+    paginator = Paginator(occupations.order_by("title", "pk"), 50)
+    page_obj = paginator.get_page(request.GET.get("page"))
+    return render(
+        request,
+        "orienta/occupation_catalog.html",
+        {
+            "release": current_release,
+            "page_obj": page_obj,
+            "total": paginator.count,
+            "families": families,
+            "query": query,
+            "selected_family": family_id,
+        },
+    )
+
+
+@login_required
+@require_GET
+def occupation_detail(request, occupation_id):
+    from .models import Occupation, OccupationDatasetRelease, CareerOccupationMapping
+
+    current_release = OccupationDatasetRelease.objects.filter(
+        provider="O*NET", is_current=True
+    ).first()
+    occupation = get_object_or_404(
+        Occupation.objects.filter(release=current_release).prefetch_related("families"),
+        pk=occupation_id,
+    )
+    mappings = (
+        CareerOccupationMapping.objects.filter(occupation=occupation, status="approved")
+        .select_related("career")
+        .prefetch_related("offer_links__offer__campus")
+    )
+    return render(
+        request,
+        "orienta/occupation_detail.html",
+        {"occupation": occupation, "mappings": mappings},
+    )
+
+
+@login_required
+@require_GET
+def regional_coverage(request):
+    from .occupations import regional_mapping_coverage
+
+    return render(
+        request,
+        "orienta/regional_coverage.html",
+        {"regions": regional_mapping_coverage()},
+    )
+
+
+@login_required
+@require_GET
+def mapping_review_queue(request):
+    from .models import CareerOccupationMapping
+
+    if not request.user.is_staff:
+        return HttpResponse("No autorizado", status=403)
+    pending = (
+        CareerOccupationMapping.objects.filter(
+            status="pending", occupation__release__is_current=True
+        )
+        .select_related("career", "occupation", "occupation__release", "created_by")
+        .prefetch_related("reviews__reviewer")
+    )
+    return render(request, "orienta/mapping_review_queue.html", {"mappings": pending})
+
+
+@login_required
+@require_POST
+def review_mapping(request, mapping_id):
+    from django.core.exceptions import ObjectDoesNotExist
+    from .occupations import record_mapping_review
+
+    if not request.user.is_staff:
+        return HttpResponse("No autorizado", status=403)
+    try:
+        record_mapping_review(
+            mapping_id=mapping_id,
+            reviewer=request.user,
+            decision=request.POST.get("decision", ""),
+            comment=request.POST.get("comment", ""),
+        )
+    except (ValueError, ObjectDoesNotExist) as error:
+        return HttpResponse(str(error), status=400)
+    return redirect("mapping_review_queue")
+
+
+RIASEC_FIELDS = [
+    ("R", "Realista"),
+    ("I", "Investigador"),
+    ("A", "Artístico"),
+    ("S", "Social"),
+    ("E", "Emprendedor"),
+    ("C", "Convencional"),
+]
+
+
+@login_required
+@require_GET
+def occupation_suggestions(request):
+    """Sugerencias por Pearson a partir de un perfil RIASEC ingresado explícitamente.
+
+    No usa ORIENTA-EXPLORA-1 ni las prioridades académicas: esos datos no son RIASEC.
+    """
+    from .occupations import build_suggestions
+
+    submitted = any(key in request.GET for key, _ in RIASEC_FIELDS)
+    values = {key: request.GET.get(key, "").strip()[:20] for key, _ in RIASEC_FIELDS}
+    context = {
+        "fields": [(key, label, values[key]) for key, label in RIASEC_FIELDS],
+        "submitted": submitted,
+        "result": None,
+        "error": None,
+    }
+    if submitted:
+        profile, error = {}, None
+        for key, _ in RIASEC_FIELDS:
+            try:
+                profile[key] = float(values[key].replace(",", "."))
+            except ValueError:
+                error = "Completa las seis dimensiones con valores numéricos."
+                break
+        if error is None:
+            context["result"] = build_suggestions(profile)
+        else:
+            context["error"] = error
+    return render(request, "orienta/occupation_suggestions.html", context)

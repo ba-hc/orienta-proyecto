@@ -1,9 +1,19 @@
 """Reglas del dominio: sin ranking ni inferencias psicométricas."""
 
+import hashlib
 import os
 from decimal import Decimal
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from django.conf import settings
+from django.db import transaction
+from .models import InterestResponse, Process, RiasecResult
+from .riasec import (
+    INSTRUMENT_VERSION as RIASEC_INSTRUMENT_VERSION,
+    SCORING_VERSION as RIASEC_SCORING_VERSION,
+    RiasecValidationError,
+    score_mini_ip,
+    validate_partial_answers,
+)
 
 DIMENSIONS = [
     ("duracion", "Duración"),
@@ -101,3 +111,105 @@ def compare(offer_a, offer_b, priorities):
             {"label": label, "priority": priorities.get(key), "a": a, "b": b, "reason": reason}
         )
     return rows
+
+
+def encrypt_riasec_response(
+    process_id, item: int, value: int, version: str = RIASEC_INSTRUMENT_VERSION
+) -> bytes:
+    if type(value) is not int or not (0 <= value <= 4):
+        raise RiasecValidationError("Respuesta fuera de escala (0..4).")
+    nonce = os.urandom(12)
+    aad = f"{process_id}:{item}:{version}".encode()
+    return nonce + AESGCM(settings.PAYLOAD_KEY).encrypt(nonce, str(value).encode(), aad)
+
+
+def decrypt_riasec_response(
+    response: InterestResponse, version: str = RIASEC_INSTRUMENT_VERSION
+) -> int:
+    blob = bytes(response.encrypted_value)
+    aad = f"{response.process_id}:{response.item}:{version}".encode()
+    value = int(AESGCM(settings.PAYLOAD_KEY).decrypt(blob[:12], blob[12:], aad))
+    if not (0 <= value <= 4):
+        raise RiasecValidationError("Respuesta descifrada fuera de escala (0..4).")
+    return value
+
+
+def _compute_attempt_fingerprint(
+    process_id, answers: dict[int, int], instrument_version: str, scoring_version: str
+) -> str:
+    canonical = "|".join(f"{k}:{answers[k]}" for k in sorted(answers))
+    payload = f"{process_id}:{instrument_version}:{scoring_version}:{canonical}".encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+@transaction.atomic
+def save_riasec_progress(process: Process, partial_answers: dict[int, int]) -> int:
+    """Guarda respuestas parciales (reanudación) sin calcular perfil hasta completar los 30 ítems."""
+    locked = Process.objects.select_for_update().get(pk=process.pk)
+    if locked.instrument_version == "ORIENTA-EXPLORA-1":
+        if locked.responses.exists():
+            raise RiasecValidationError(
+                "El proceso histórico ORIENTA-EXPLORA-1 no puede sobrescribirse con respuestas Mini-IP."
+            )
+        locked.instrument_version = RIASEC_INSTRUMENT_VERSION
+        locked.scoring_version = RIASEC_SCORING_VERSION
+        locked.save(update_fields=["instrument_version", "scoring_version", "updated_at"])
+
+    if locked.instrument_version != RIASEC_INSTRUMENT_VERSION:
+        raise RiasecValidationError(f"Versión incompatible: {locked.instrument_version}")
+
+    cleaned = validate_partial_answers(partial_answers)
+    for item_id, val in cleaned.items():
+        InterestResponse.objects.update_or_create(
+            process=locked,
+            item=item_id,
+            defaults={
+                "encrypted_value": encrypt_riasec_response(
+                    locked.pk, item_id, val, locked.instrument_version
+                )
+            },
+        )
+    locked.save(update_fields=["updated_at"])
+    return locked.responses.count()
+
+
+@transaction.atomic
+def finalize_riasec_attempt(process: Process, idempotency_key: str | None = None) -> RiasecResult:
+    """Calcula y persiste el resultado RIASEC de forma idempotente solo si los 30 ítems están completos."""
+    locked = Process.objects.select_for_update().get(pk=process.pk)
+    if locked.instrument_version != RIASEC_INSTRUMENT_VERSION:
+        raise RiasecValidationError(
+            "Solo los procesos versionados como ONET-MINI-IP-ES-V1 pueden puntuarse con Mini-IP."
+        )
+
+    responses = list(locked.responses.all())
+    answers = {r.item: decrypt_riasec_response(r, locked.instrument_version) for r in responses}
+    scored = score_mini_ip(
+        answers,
+        instrument_version=locked.instrument_version,
+        scoring_version=locked.scoring_version,
+    )
+
+    key = idempotency_key or _compute_attempt_fingerprint(
+        locked.pk, answers, scored.instrument_version, scored.scoring_version
+    )
+
+    existing = RiasecResult.objects.filter(process=locked).first()
+    if existing:
+        if existing.idempotency_key == key:
+            return existing
+        raise RiasecValidationError("El intento ya fue finalizado con otro conjunto de respuestas.")
+
+    return RiasecResult.objects.create(
+        process=locked,
+        instrument_version=scored.instrument_version,
+        scoring_version=scored.scoring_version,
+        idempotency_key=key,
+        score_r=scored.scores["R"],
+        score_i=scored.scores["I"],
+        score_a=scored.scores["A"],
+        score_s=scored.scores["S"],
+        score_e=scored.scores["E"],
+        score_c=scored.scores["C"],
+        ties=[list(group) for group in scored.ties],
+    )

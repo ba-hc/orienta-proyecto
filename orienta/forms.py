@@ -2,6 +2,7 @@ from django import forms
 from django.contrib.auth.password_validation import validate_password
 from .domain import DIMENSIONS, ITEMS
 from .models import Offer
+from .riasec import DIMENSION_LABELS, ITEM_DIMENSIONS, SCALE_LABELS, load_official_items
 
 
 class AccountForm(forms.Form):
@@ -41,6 +42,33 @@ class InterestForm(forms.Form):
                     ],
                 ],
                 coerce=int,
+            )
+
+
+class RiasecInterestForm(forms.Form):
+    def __init__(self, *args, items=None, allow_partial=False, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.allow_partial = allow_partial
+        official_items = items if items is not None else load_official_items()
+        choices = [
+            ("", "Sin responder"),
+            *[(val, f"{val} · {SCALE_LABELS[val]}") for val in range(5)],
+        ]
+        for item in official_items:
+            item_id = int(item["id"])
+            dim_code = item.get("dimension") or ITEM_DIMENSIONS[item_id]
+            dim_name = DIMENSION_LABELS.get(dim_code, dim_code)
+            field_name = f"item_{item_id}"
+            self.fields[field_name] = forms.TypedChoiceField(
+                label=f"{item_id}. {item['text']}",
+                help_text=f"Dimensión {dim_name} ({dim_code}) · Escala 0 a 4",
+                choices=choices,
+                coerce=int,
+                empty_value=None,
+                required=not allow_partial,
+                widget=forms.Select(
+                    attrs={"aria-label": f"Ítem {item_id} ({dim_name}): {item['text']}"}
+                ),
             )
 
 

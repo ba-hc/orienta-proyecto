@@ -1,0 +1,53 @@
+{% extends "orienta/base.html" %}
+{% block title %}Ocupaciones · Orienta{% endblock %}
+{% block content %}
+<h1>Explora ocupaciones</h1>
+<p class="lead"><a href="{% url 'occupation_suggestions' %}">Ya tengo un perfil RIASEC</a> · Catálogo ocupacional de O*NET. Las relaciones con carreras se muestran solo cuando tienen evidencia y revisión registrada.</p>
+{% if release %}
+  <p class="hint">Fuente: {{ release.provider }} {{ release.version }} · Consultado {{ release.retrieved_on|date:"d/m/Y" }} · Licencia: {{ release.license_name }}.</p>
+  <form method="get" class="filters">
+    <div>
+      <label for="q">Buscar ocupación o código</label>
+      <input id="q" name="q" type="search" maxlength="120" value="{{ query }}" placeholder="Por ejemplo, software">
+    </div>
+    <div>
+      <label for="family">Familia ocupacional</label>
+      <select id="family" name="family">
+        <option value="">Todas las familias</option>
+        {% for family in families %}
+          <option value="{{ family.pk }}" {% if selected_family == family.pk|stringformat:"s" %}selected{% endif %}>{{ family.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit">Filtrar</button>
+    <a href="{% url 'occupation_catalog' %}">Limpiar</a>
+  </form>
+  <p class="hint">{{ total }} ocupaciones encontradas. Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}.</p>
+  <div class="offer-list">
+    {% for occupation in page_obj %}
+      <article class="offer">
+        <div>
+          <h2><a href="{% url 'occupation_detail' occupation.pk %}">{{ occupation.title }}</a></h2>
+          <p>Código {{ occupation.code }}</p>
+          <p class="hint">{% for family in occupation.families.all %}{{ family.title }}{% if not forloop.last %} · {% endif %}{% empty %}Sin familia asociada{% endfor %}</p>
+        </div>
+        <a class="button secondary" href="{% url 'occupation_detail' occupation.pk %}">Ver detalle</a>
+      </article>
+    {% empty %}
+      <div class="note"><p>No hay ocupaciones para esos filtros.</p></div>
+    {% endfor %}
+  </div>
+  {% if page_obj.has_other_pages %}
+    <nav class="pagination" aria-label="Paginación del catálogo">
+      {% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&amp;family={{ selected_family|urlencode }}&amp;page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+      <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&amp;family={{ selected_family|urlencode }}&amp;page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <div class="note">
+    <h2>Catálogo aún no importado</h2>
+    <p>No se han cargado datos O*NET en este entorno. No se muestran ocupaciones ni correspondencias inventadas.</p>
+  </div>
+{% endif %}
+{% endblock %}

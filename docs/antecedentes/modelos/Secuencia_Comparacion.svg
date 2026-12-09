@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="none" stroke="#53677b"/></marker></defs>
+<rect width="1500" height="1000" fill="white"/>
+<style>text{font-family:"Noto Sans",sans-serif;fill:#142840;font-size:19px}.life{stroke:#98aab8;stroke-dasharray:8 6}.msg{stroke:#53677b;stroke-width:2;marker-end:url(#a)}.ret{stroke-dasharray:7 5}</style>
+<rect x="15" y="25" width="230" height="65" rx="6" fill="#edf6f5" stroke="#087f7c"/><text x="130" y="65" text-anchor="middle">Estudiante</text><line class="life" x1="130" y1="90" x2="130" y2="905"/>
+<rect x="305" y="25" width="230" height="65" rx="6" fill="#edf6f5" stroke="#087f7c"/><text x="420" y="65" text-anchor="middle">:Interfaz</text><line class="life" x1="420" y1="90" x2="420" y2="905"/>
+<rect x="615" y="25" width="230" height="65" rx="6" fill="#edf6f5" stroke="#087f7c"/><text x="730" y="65" text-anchor="middle">:Acceso/Proceso</text><line class="life" x1="730" y1="90" x2="730" y2="905"/>
+<rect x="915" y="25" width="230" height="65" rx="6" fill="#edf6f5" stroke="#087f7c"/><text x="1030" y="65" text-anchor="middle">:Comparación</text><line class="life" x1="1030" y1="90" x2="1030" y2="905"/>
+<rect x="1235" y="25" width="230" height="65" rx="6" fill="#edf6f5" stroke="#087f7c"/><text x="1350" y="65" text-anchor="middle">:Repositorio</text><line class="life" x1="1350" y1="90" x2="1350" y2="905"/>
+<line class="msg " x1="130" y1="155" x2="420" y2="155"/><text x="142" y="143">1. Retomar y comparar</text>
+<line class="msg " x1="420" y1="225" x2="730" y2="225"/><text x="432" y="213">2. Validar sesión + titular</text>
+<rect x="255" y="265" width="1190" height="620" fill="none" stroke="#53677b"/><path d="M255 265H320V300H255" fill="#edf6f5" stroke="#53677b"/><text x="270" y="289">alt</text><text x="345" y="300">[sin autorización]</text>
+<line class="msg ret" x1="730" y1="355" x2="420" y2="355"/><text x="432" y="343">3a. Rechazar / 401 o 404</text>
+<line class="msg ret" x1="420" y1="415" x2="130" y2="415"/><text x="142" y="403">4a. Pedir acceso sin revelar estado</text>
+<line x1="255" y1="445" x2="1445" y2="445" stroke="#53677b" stroke-dasharray="7 5"/><text x="345" y="480">[proceso propio autorizado]</text>
+<line class="msg " x1="730" y1="530" x2="1030" y2="530"/><text x="742" y="518">3b. Par de revisiones distintas</text>
+<line class="msg " x1="1030" y1="600" x2="1350" y2="600"/><text x="1042" y="588">4b. Leer datos + procedencia</text>
+<line class="msg ret" x1="1350" y1="670" x2="1030" y2="670"/><text x="1042" y="658">5b. Valores, unidades, período, ciclo</text>
+<rect x="820" y="705" width="600" height="62" fill="#fff4dc" stroke="#c6ad79"/><text x="835" y="730">Compatible: diferencia factual por campo.</text><text x="835" y="755">Ausente/incompatible: indicar límite; sin ranking.</text>
+<line class="msg ret" x1="1030" y1="810" x2="420" y2="810"/><text x="432" y="798">6b. Tabla + razones trazables</text>
+<line class="msg ret" x1="420" y1="865" x2="130" y2="865"/><text x="142" y="853">7b. Presentar comparación</text>
+<text x="35" y="955" font-size="17">UML de secuencia E2 · diseño propuesto · línea discontinua: vida/retorno · alt: caminos excluyentes</text></svg>

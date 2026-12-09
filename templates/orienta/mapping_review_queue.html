@@ -1,0 +1,42 @@
+{% extends "orienta/base.html" %}
+{% block title %}Revisión de correspondencias · Orienta{% endblock %}
+{% block content %}
+<h1>Revisión de correspondencias</h1>
+<p class="lead">Cada propuesta requiere dos revisores distintos del autor. Un rechazo impide su publicación.</p>
+{% for mapping in mappings %}
+  <article class="offer">
+    <div>
+      <h2>{{ mapping.career.name }} → {{ mapping.occupation.title }}</h2>
+      <p>{{ mapping.rationale }}</p>
+      <p class="hint">Confianza declarada: {{ mapping.get_confidence_display }} · Fuente:
+        <a href="{{ mapping.evidence_url }}" rel="noopener noreferrer">{{ mapping.evidence_title }}</a>
+        ({{ mapping.evidence_reference }}).
+      </p>
+      <p class="hint">Propuesto por: {% if mapping.created_by %}{{ mapping.created_by.username }}{% else %}Importación sin autor individual{% endif %}</p>
+      {% for review in mapping.reviews.all %}
+        <p class="hint">Revisión de {{ review.reviewer.username }}: {{ review.get_decision_display }} · {{ review.comment }}</p>
+      {% empty %}
+        <p class="hint">Aún no tiene revisiones.</p>
+      {% endfor %}
+    </div>
+    <form method="post" action="{% url 'review_mapping' mapping.pk %}" class="readable">
+      {% csrf_token %}
+      <div class="field">
+        <label for="decision-{{ mapping.pk }}">Decisión</label>
+        <select id="decision-{{ mapping.pk }}" name="decision" required>
+          <option value="">Selecciona</option>
+          <option value="approve">Aprobar</option>
+          <option value="reject">Rechazar</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="comment-{{ mapping.pk }}">Comentario de revisión</label>
+        <input id="comment-{{ mapping.pk }}" name="comment" required maxlength="2000">
+      </div>
+      <button type="submit">Registrar revisión</button>
+    </form>
+  </article>
+{% empty %}
+  <div class="note"><p>No hay correspondencias pendientes de revisión.</p></div>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,71 @@
+{
+  "fecha": "2026-10-27T00:19:13.983Z",
+  "metodo": "Interacciones reales mediante navegador Chromium de Codex; revisión de diseño, no estudio con estudiantes",
+  "checks": [
+    {
+      "caso": "Respuestas incompletas",
+      "resultado": "PASS",
+      "observacion": "Mensaje explícito; no avanza"
+    },
+    {
+      "caso": "Respuestas completas",
+      "resultado": "PASS",
+      "observacion": "Tres opciones seleccionadas; transición a prioridades"
+    },
+    {
+      "caso": "Guardar prioridades",
+      "resultado": "PASS",
+      "observacion": "Aviso de estado temporal, sin servidor"
+    },
+    {
+      "caso": "Búsqueda sin coincidencia",
+      "resultado": "PASS",
+      "observacion": "Ofertas ocultas y mensaje de vacío"
+    },
+    {
+      "caso": "Búsqueda restablecida",
+      "resultado": "PASS",
+      "observacion": "Reaparecen las dos fichas"
+    },
+    {
+      "caso": "Una oferta seleccionada",
+      "resultado": "PASS",
+      "observacion": "Guardar comparación deshabilitado y advertencia"
+    },
+    {
+      "caso": "Dos ofertas distintas seleccionadas",
+      "resultado": "PASS",
+      "observacion": "Guardar comparación habilitado; aviso de marcado"
+    },
+    {
+      "caso": "Progreso",
+      "resultado": "PASS",
+      "observacion": "Refleja respuestas de ejemplo completas, dos ofertas y comparación marcada"
+    },
+    {
+      "caso": "Privacidad",
+      "resultado": "PASS",
+      "observacion": "Alcance y límites visibles"
+    },
+    {
+      "caso": "Viewport390",
+      "resultado": "PASS",
+      "observacion": "Página390px, tabla550px dentro de contenedor354px deslizable"
+    },
+    {
+      "caso": "Viewport360",
+      "resultado": "PASS",
+      "observacion": "Sin desbordamiento horizontal de la página; tabla desplazable"
+    },
+    {
+      "caso": "Viewport1440",
+      "resultado": "PASS",
+      "observacion": "Página no excede ancho del viewport"
+    }
+  ],
+  "limites": [
+    "No hay cuentas ni persistencia de servidor en mockups",
+    "No prueba de estudiantes, WCAG completa ni Firefox",
+    "Los nombres/duraciones de fichas son ejemplos consultados; ciclo2027 por verificar"
+  ]
+}

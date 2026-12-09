@@ -1,0 +1,93 @@
+{
+  "executed_at": "2026-10-27T10:56:40.308537-03:00",
+  "environment": {
+    "python": "3.12.14",
+    "django": "5.2.18",
+    "cryptography": "50.0.2",
+    "os": "Linux",
+    "database": "SQLite (base de pruebas aislada)",
+    "transport": "Django HTTP test client"
+  },
+  "scope": "Contratos técnicos con fixture e instrumento sintéticos; no prueba de carga, validación psicométrica ni MVP completo",
+  "tests": [
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_01_save_logout_login_and_recover",
+      "status": "PASS",
+      "seconds": 0.1427
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_02_invalid_or_incomplete_responses_do_not_overwrite",
+      "status": "PASS",
+      "seconds": 0.0294
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_03_requires_exactly_two_distinct_existing_offers",
+      "status": "PASS",
+      "seconds": 0.0169
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_04_missing_data_are_explicit_with_source_and_cycle",
+      "status": "PASS",
+      "seconds": 0.009
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_05_incompatible_units_do_not_generate_difference",
+      "status": "PASS",
+      "seconds": 0.0097
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_06_anonymous_user_cannot_read_or_write_process",
+      "status": "PASS",
+      "seconds": 0.0024
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_07_other_owner_cannot_read_or_modify_process",
+      "status": "PASS",
+      "seconds": 0.0122
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_08_expired_session_is_rejected",
+      "status": "PASS",
+      "seconds": 0.0063
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_09_modified_session_cookie_does_not_restore_access",
+      "status": "PASS",
+      "seconds": 0.0023
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_10_csrf_required_for_authenticated_write",
+      "status": "PASS",
+      "seconds": 0.01
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_11_wrong_password_cannot_recover_process",
+      "status": "PASS",
+      "seconds": 0.1149
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_12_modified_ciphertext_fails_closed",
+      "status": "PASS",
+      "seconds": 0.0053
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_13_payload_encrypted_and_bound_to_process",
+      "status": "PASS",
+      "seconds": 0.0087
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_14_new_synthetic_account_has_an_isolated_process",
+      "status": "PASS",
+      "seconds": 0.1197
+    },
+    {
+      "test": "orienta_poc.tests.TechnicalContracts.test_15_escaped_alias_input_does_not_create_an_account",
+      "status": "PASS",
+      "seconds": 0.0035
+    }
+  ],
+  "passed": 15,
+  "count": 15,
+  "failures": 0,
+  "elapsed_seconds": 0.953
+}
