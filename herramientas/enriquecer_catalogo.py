@@ -3,6 +3,7 @@
 La validación en seco es el comportamiento predeterminado. --aplicar publica
 el lote dentro de una transacción; cualquier error revierte todas las filas.
 """
+
 import argparse
 import datetime
 import json
@@ -52,9 +53,7 @@ for row in rows:
     ):
         raise SystemExit("Atributo fuera del contrato o duplicado.")
     seen.add(key)
-    if not Offer.objects.filter(
-        code=row["code"], cycle=2027, campus__name__in=CAMPUSES
-    ).exists():
+    if not Offer.objects.filter(code=row["code"], cycle=2027, campus__name__in=CAMPUSES).exists():
         raise SystemExit(f"Oferta no pertenece al catálogo UdeC 2027: {row['code']}")
 
 for campus_name in CAMPUSES:
