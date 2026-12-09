@@ -15,13 +15,6 @@
       "source_page": 294
     },
     {
-      "code": "13006",
-      "name": "AGRONOMÍA (CHILLÁN)",
-      "campus": "Chillán",
-      "cycle": 2027,
-      "source_page": 294
-    },
-    {
       "code": "13105",
       "name": "AGRONOMÍA (CONCEPCIÓN)",
       "campus": "Concepción",
@@ -60,13 +53,6 @@
       "code": "13022",
       "name": "AUDITORIA",
       "campus": "Concepción",
-      "cycle": 2027,
-      "source_page": 294
-    },
-    {
-      "code": "13094",
-      "name": "AUDITORIA - DIURNA (LOS ÁNGELES)",
-      "campus": "Los Ángeles",
       "cycle": 2027,
       "source_page": 294
     },
@@ -127,23 +113,9 @@
       "source_page": 295
     },
     {
-      "code": "13029",
-      "name": "DERECHO (CHILLÁN)",
-      "campus": "Chillán",
-      "cycle": 2027,
-      "source_page": 295
-    },
-    {
       "code": "13032",
       "name": "EDUCACIÓN BÁSICA",
       "campus": "Concepción",
-      "cycle": 2027,
-      "source_page": 295
-    },
-    {
-      "code": "13092",
-      "name": "EDUCACIÓN BÁSICA (LOS ÁNGELES)",
-      "campus": "Los Ángeles",
       "cycle": 2027,
       "source_page": 295
     },
@@ -155,13 +127,6 @@
       "source_page": 295
     },
     {
-      "code": "13089",
-      "name": "EDUCACIÓN DIFERENCIAL (LOS ÁNGELES)",
-      "campus": "Los Ángeles",
-      "cycle": 2027,
-      "source_page": 295
-    },
-    {
       "code": "13027",
       "name": "EDUCACIÓN PARVULARIA",
       "campus": "Concepción",
@@ -169,23 +134,9 @@
       "source_page": 295
     },
     {
-      "code": "13103",
-      "name": "ENFERMERÍA (CHILLÁN)",
-      "campus": "Chillán",
-      "cycle": 2027,
-      "source_page": 295
-    },
-    {
       "code": "13087",
       "name": "ENFERMERÍA (CONCEPCIÓN)",
       "campus": "Concepción",
-      "cycle": 2027,
-      "source_page": 295
-    },
-    {
-      "code": "13104",
-      "name": "ENFERMERÍA (LOS ÁNGELES)",
-      "campus": "Los Ángeles",
       "cycle": 2027,
       "source_page": 295
     },
@@ -225,13 +176,6 @@
       "source_page": 296
     },
     {
-      "code": "13044",
-      "name": "INGENIERÍA AMBIENTAL (CHILLÁN)",
-      "campus": "Chillán",
-      "cycle": 2027,
-      "source_page": 296
-    },
-    {
       "code": "13069",
       "name": "INGENIERÍA CIVIL",
       "campus": "Concepción",
@@ -242,13 +186,6 @@
       "code": "13066",
       "name": "INGENIERÍA CIVIL AEROESPACIAL",
       "campus": "Concepción",
-      "cycle": 2027,
-      "source_page": 296
-    },
-    {
-      "code": "13009",
-      "name": "INGENIERÍA CIVIL AGRÍCOLA (CHILLÁN)",
-      "campus": "Chillán",
       "cycle": 2027,
       "source_page": 296
     },
@@ -337,13 +274,6 @@
       "source_page": 297
     },
     {
-      "code": "13030",
-      "name": "INGENIERÍA COMERCIAL (CHILLÁN)",
-      "campus": "Chillán",
-      "cycle": 2027,
-      "source_page": 297
-    },
-    {
       "code": "13019",
       "name": "INGENIERÍA COMERCIAL (CONCEPCIÓN)",
       "campus": "Concepción",
@@ -351,23 +281,9 @@
       "source_page": 297
     },
     {
-      "code": "13078",
-      "name": "INGENIERÍA COMERCIAL (LOS ÁNGELES)",
-      "campus": "Los Ángeles",
-      "cycle": 2027,
-      "source_page": 297
-    },
-    {
       "code": "13016",
       "name": "INGENIERÍA EN BIOTECNOLOGÍA MARINA Y ACUICULTURA",
       "campus": "Concepción",
-      "cycle": 2027,
-      "source_page": 297
-    },
-    {
-      "code": "13085",
-      "name": "INGENIERÍA EN BIOTECNOLOGÍA VEGETAL (LOS ÁNGELES)",
-      "campus": "Los Ángeles",
       "cycle": 2027,
       "source_page": 297
     },
@@ -398,13 +314,6 @@
       "campus": "Concepción",
       "cycle": 2027,
       "source_page": 297
-    },
-    {
-      "code": "13093",
-      "name": "INGENIERÍA GEOMÁTICA (LOS ÁNGELES)",
-      "campus": "Los Ángeles",
-      "cycle": 2027,
-      "source_page": 298
     },
     {
       "code": "13083",
@@ -438,13 +347,6 @@
       "code": "13086",
       "name": "MEDICINA",
       "campus": "Concepción",
-      "cycle": 2027,
-      "source_page": 298
-    },
-    {
-      "code": "13007",
-      "name": "MEDICINA VETERINARIA (CHILLÁN)",
-      "campus": "Chillán",
       "cycle": 2027,
       "source_page": 298
     },
@@ -498,13 +400,6 @@
       "source_page": 298
     },
     {
-      "code": "13079",
-      "name": "PEDAGOGÍA EN CS. NATURALES Y BIOLOGÍA (LOS ÁNGELES)",
-      "campus": "Los Ángeles",
-      "cycle": 2027,
-      "source_page": 299
-    },
-    {
       "code": "13037",
       "name": "PEDAGOGÍA EN CS. NATURALES Y QUÍMICA",
       "campus": "Concepción",
@@ -533,13 +428,6 @@
       "source_page": 299
     },
     {
-      "code": "13112",
-      "name": "PEDAGOGÍA EN ESPAÑOL (LOS ÁNGELES)",
-      "campus": "Los Ángeles",
-      "cycle": 2027,
-      "source_page": 299
-    },
-    {
       "code": "13042",
       "name": "PEDAGOGÍA EN FILOSOFÍA",
       "campus": "Concepción",
@@ -561,23 +449,9 @@
       "source_page": 299
     },
     {
-      "code": "13106",
-      "name": "PEDAGOGÍA EN INGLES (LOS ÁNGELES)",
-      "campus": "Los Ángeles",
-      "cycle": 2027,
-      "source_page": 299
-    },
-    {
       "code": "13108",
       "name": "PEDAGOGÍA EN MATEMÁTICA",
       "campus": "Concepción",
-      "cycle": 2027,
-      "source_page": 299
-    },
-    {
-      "code": "13111",
-      "name": "PEDAGOGÍA EN MATEMÁTICA (LOS ÁNGELES)",
-      "campus": "Los Ángeles",
       "cycle": 2027,
       "source_page": 299
     },
