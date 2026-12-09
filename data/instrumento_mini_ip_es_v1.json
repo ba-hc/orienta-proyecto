@@ -1,0 +1,52 @@
+{
+  "instrument_id": "onet-mini-ip-es",
+  "version": "1.0-official-es",
+  "source": "O*NET Interest Profiler Mini-IP (Mi Próximo Paso / U.S. Department of Labor)",
+  "source_url": "https://www.miproximopaso.org/explore/ip",
+  "license": "CC BY-ND 4.0",
+  "license_url": "https://www.onetcenter.org/license_cet.html",
+  "scale": {
+    "min": 0,
+    "max": 4,
+    "labels": {
+      "0": "Me disgusta mucho",
+      "1": "Me disgusta",
+      "2": "No estoy seguro",
+      "3": "Me gusta",
+      "4": "Me gusta mucho"
+    }
+  },
+  "dimensions": ["R", "I", "A", "S", "E", "C"],
+  "items": [
+    {"id": 1, "dimension": "R", "text": "Construir gabinetes para cocinas"},
+    {"id": 2, "dimension": "I", "text": "Elaborar nueva medicina"},
+    {"id": 3, "dimension": "A", "text": "Escribir libros u obras de teatro"},
+    {"id": 4, "dimension": "S", "text": "Ayudar a personas con problemas personales o emocionales"},
+    {"id": 5, "dimension": "E", "text": "Administrar un departamento en una compañía grande"},
+    {"id": 6, "dimension": "C", "text": "Instala software en las computadoras en una gran red"},
+    {"id": 7, "dimension": "R", "text": "Reparar electrodomésticos"},
+    {"id": 8, "dimension": "I", "text": "Estudiar maneras para reducir la contaminación del agua"},
+    {"id": 9, "dimension": "A", "text": "Componer y hacer arreglos musicales"},
+    {"id": 10, "dimension": "S", "text": "Orientar a las personas sobre carreras"},
+    {"id": 11, "dimension": "E", "text": "Comenzar su propio negocio"},
+    {"id": 12, "dimension": "C", "text": "Operar una calculadora"},
+    {"id": 13, "dimension": "R", "text": "Ensamblar partes electrónicas"},
+    {"id": 14, "dimension": "I", "text": "Realizar experimentos químicos"},
+    {"id": 15, "dimension": "A", "text": "Crear efectos especiales para películas"},
+    {"id": 16, "dimension": "S", "text": "Realizar terapia de rehabilitación"},
+    {"id": 17, "dimension": "E", "text": "Negociar contratos comerciales"},
+    {"id": 18, "dimension": "C", "text": "Mantener registros de envíos y recepción"},
+    {"id": 19, "dimension": "R", "text": "Manejar un camión para entregar paquetes a oficinas y hogares"},
+    {"id": 20, "dimension": "I", "text": "Examinar muestras de sangre con el uso de un microscopio"},
+    {"id": 21, "dimension": "A", "text": "Pintar escenografías para obras de teatro"},
+    {"id": 22, "dimension": "S", "text": "Hacer trabajo voluntario en organizaciones sin fines de lucro"},
+    {"id": 23, "dimension": "E", "text": "Comercializar una nueva línea de ropa"},
+    {"id": 24, "dimension": "C", "text": "Identificar el inventario de suministros con una computadora de mano"},
+    {"id": 25, "dimension": "R", "text": "Probar la calidad de las partes antes de un envío"},
+    {"id": 26, "dimension": "I", "text": "Desarrollar una mejor manera de predecir el estado del tiempo o clima"},
+    {"id": 27, "dimension": "A", "text": "Escribir libretos para películas o programas de televisión"},
+    {"id": 28, "dimension": "S", "text": "Enseñar una clase de high school"},
+    {"id": 29, "dimension": "E", "text": "Vender mercancía en una tienda por departamentos"},
+    {"id": 30, "dimension": "C", "text": "Colocar sellos, separar y repartir correo para una organización"}
+  ]
+}
