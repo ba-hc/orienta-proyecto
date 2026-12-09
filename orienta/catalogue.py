@@ -39,7 +39,7 @@ def validate_catalogue(payload):
         if (
             not isinstance(row.get("name"), str)
             or not 1 <= len(row["name"]) <= 180
-            or row.get("campus") not in {"Concepción", "Chillán", "Los Ángeles"}
+            or row.get("campus") != "Concepción"
         ):
             raise ValidationError("Carrera o campus inválidos")
         if type(row.get("source_page")) is not int or not 1 <= row["source_page"] <= 1000:
@@ -86,7 +86,7 @@ def import_catalogue(payload):
                     "source": source,
                 },
             )
-    Offer.objects.filter(cycle=2027).exclude(code__in=[r["code"] for r in rows]).update(
-        active=False
-    )
+    Offer.objects.filter(cycle=2027, campus__name="Concepción").exclude(
+        code__in=[r["code"] for r in rows]
+    ).update(active=False)
     return len(rows)
