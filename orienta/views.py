@@ -125,7 +125,20 @@ def own_process(request, process_id=None):
 @login_required
 def dashboard(request):
     process = own_process(request)
-    return render(request, "orienta/dashboard.html", {"process": process})
+    is_legacy = process.instrument_version == "ORIENTA-EXPLORA-1" and process.responses.exists()
+    return render(
+        request,
+        "orienta/dashboard.html",
+        {
+            "process": process,
+            "is_legacy": is_legacy,
+            "answered": process.responses.count(),
+            "expected_total": 12 if is_legacy else len(EXPECTED_ITEMS),
+            "priority_count": process.priorities.count(),
+            "saved_count": process.saved.count(),
+            "comparison": Comparison.objects.filter(process=process).first(),
+        },
+    )
 
 
 def _build_riasec_profile_context(process: Process, values: dict[int, int]):

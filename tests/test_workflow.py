@@ -144,6 +144,19 @@ class WorkflowTests(TestCase):
         self.assertEqual(self.process.responses.count(), 0)
         self.assertFalse(RiasecResult.objects.filter(process=self.process).exists())
 
+    def test_dashboard_shows_real_progress_counts(self):
+        empty = self.client.get(reverse("dashboard"))
+        self.assertContains(empty, "0 de 30 respuestas guardadas")
+        self.assertContains(empty, "0 ofertas guardadas")
+
+        partial_data = {f"item_{i}": 2 for i in range(1, 8)}
+        partial_data["action"] = "save_partial"
+        self.client.post(reverse("interests"), partial_data)
+        self.client.post(reverse("save_offer", args=[self.a.pk]))
+        page = self.client.get(reverse("dashboard"))
+        self.assertContains(page, "7 de 30 respuestas guardadas")
+        self.assertContains(page, "1 ofertas guardadas")
+
     def test_riasec_partial_save_missing_items_and_blocked_profile(self):
         partial_data = {f"item_{i}": 4 for i in range(1, 11)}
         partial_data["action"] = "save_partial"
