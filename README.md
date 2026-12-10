@@ -1,96 +1,120 @@
-# Orienta · Grupo 9 · Proyecto y Avance oral 2
+# Orienta · v1.0.0
 
-Aplicación Django ejecutable y paquete de revisión crítica E3. Proyecto Informático, DIICC, Universidad de Concepción. Corte E3: 16 de noviembre de 2026; regularización documental H1: 23 de noviembre de 2026. Repositorio público en GitHub (verificado el 23/11/2026; sin licencia detectada), independiente del antecedente [orienta-grupo9](https://github.com/ba-hc/orienta-grupo9); [procedencia](PROCEDENCIA.md). La visibilidad pública no concede permiso de reutilización.
+Aplicación web para que estudiantes de enseñanza media exploren sus intereses, ordenen prioridades y comparen dos ofertas de educación superior con datos oficiales y verificables, **sin ranking ni recomendación automática**. Incluye un panel para establecimientos que muestra solo avance agregado y protegido.
 
-## Estado y alcance
+Proyecto Informático, Grupo 9, DIICC, Universidad de Concepción. Repositorio independiente del antecedente [orienta-grupo9](https://github.com/ba-hc/orienta-grupo9) ([procedencia](PROCEDENCIA.md)). El repositorio no declara licencia: la visibilidad pública no concede permiso de reutilización.
 
-- **Actual:** producto Django de E3 en el corte `e04eb2d`, documentación H1 y paquete E2 recuperado con inventario y hashes; demo local con datos sintéticos.
-- **E4/E5:** informe consolidado en [docs/E4](docs/E4/README.md) y preparación de defensa en [docs/E5](docs/E5/README.md). La entrega oficial y el ensayo corresponden al cierre del equipo.
-- **Antecedentes:** E1 (SRS y problema) y E2 (diseño, mockups y PoC) se conservan como historia; no son el producto actual ni una validación de uso.
-- **No realizado:** no hay piloto con estudiantes, validación de usabilidad, aprobación docente, licencia de reutilización ni entrega E4. La defensa E5 no está ensayada.
+## Estado
 
-El índice de la regularización, el mapa de evidencias E1/E2/E3, la matriz RF/RNF y las decisiones pendientes están en [docs/H1](docs/H1/README.md).
+| Ámbito | Estado | Detalle |
+| --- | --- | --- |
+| Software | **Listo para producción con datos sintéticos** (release `v1.0.0`) | CI en verde: PostgreSQL 17, Docker, E2E en Chromium, Firefox y WebKit ([QA](docs/qa/QA_Gates_Report.md)) |
+| Validación con usuarios | **Pendiente** | Protocolo listo en [docs/E4/validacion.md](docs/E4/validacion.md) |
+| Validación psicométrica chilena | Bloqueada | SCI-03 |
+| Lanzamiento comercial y datos reales | **NO-GO** | [Gates G0–G5](docs/release/gates.md) y [checklist legal](docs/commercial/legal-checklist.md), sin aprobaciones profesionales |
 
-## Abrir la entrega
+Mientras los gates G3 y G4 sigan cerrados, **no se cargan datos personales reales**.
 
-[Paquete descargable completo](https://github.com/ba-hc/orienta-proyecto/blob/main/entrega/Orienta_E3_Completo.zip).
+## Qué hace
 
-El ZIP es un corte E3 (`e04eb2d`); no incluye `docs/H1` y no se regenera en H1.
+- **Estudiante:**
+  - Crea una cuenta con alias y tramo de edad, sin nombre, RUT, correo ni fecha de nacimiento.
+  - Responde el cuestionario O*NET® Interest Profiler (Mini-IP) en español, sin modificaciones (30 ítems, perfil RIASEC 0–20, atribución CC BY-ND 4.0).
+  - Ve ocupaciones afines, solo con correspondencias aprobadas por doble revisión.
+  - Define prioridades y explora el catálogo UdeC 2027 (91 ofertas, 3 campus, arancel 2026 oficial).
+  - Guarda ofertas, compara dos y descarga su informe PDF y sus datos. Puede eliminar su cuenta.
+- **Establecimiento:**
+  - Cursos, invitaciones de un solo uso y cupos.
+  - Avance agregado de quienes autorizan compartirlo, solo con k ≥ 10.
+  - Exportación CSV.
+  - Personal con segundo factor.
+- **Operación:**
+  - Cola durable y `/health/ready/`.
+  - Métricas Prometheus y alertas.
+  - Respaldos cifrados con restauración que reaplica las supresiones.
+  - [Runbook](docs/operations/runbook.md).
 
-- [Presentación de exposición](entrega/Orienta_E3_Exposicion.pdf) · [PowerPoint editable](entrega/Orienta_E3_Exposicion.pptx):12 láminas principales + referencias, con guion de 10 minutos.
-- [Presentación con respaldo](entrega/Orienta_E3_Entrega.pdf) · [PowerPoint](entrega/Orienta_E3_Entrega.pptx).
-- [SRS actualizado](docs/E3/SRS_IEEE830_E3.pdf) · [DOCX](docs/E3/SRS_IEEE830_E3.docx) · [Markdown](docs/E3/SRS_IEEE830_E3.md), con las 14 secciones de la plantilla.
-- [Dossier E3](docs/E3/Dossier_E3.pdf), [guion de cinco voces](docs/E3/Guion_Oral_10_Minutos.pdf), [demo](docs/E3/Guion_Demo.pdf) y [preguntas de defensa](docs/E3/Preguntas_Defensa.pdf).
-- [Cobertura R3](docs/E3/Cobertura_R3.md), [mediciones RNF](docs/E3/RNF_Mediciones.pdf), [trazabilidad](docs/E3/Trazabilidad_RF_RB.pdf) y [evidencia](evidencia/).
-- [Informe final E4 (borrador)](docs/E4/Informe_Final.md), [matriz R4](docs/E4/Matriz_R4.md), [manifiesto](docs/E4/Manifiesto_Paquete.md) y [gestión](docs/E4/gestion/README.md).
-- [Preparación E5](docs/E5/README.md): [guion de cinco voces](docs/E5/Guion_Defensa.md), [diapositivas](docs/E5/Defensa_Final.pdf), [checklist](docs/E5/Checklist_Ensayo.md) y [contingencia](docs/E5/Contingencia_Demo.md).
+## Despliegue con Docker y PostgreSQL
 
-## Ejecutar en localhost
+`DJANGO_ENV` selecciona el entorno (`dev`, `ci`, `staging`, `prod`). En `staging` y `prod` el proceso **no arranca** sin `DJANGO_SECRET_KEY`, `ORIENTA_PAYLOAD_KEY`, `DJANGO_ALLOWED_HOSTS` y una `DATABASE_URL` de PostgreSQL ([ADR-001](docs/adr/ADR-001-postgresql-y-entornos.md)).
 
-Requiere Python 3.13 o 3.14. Ejecutar desde este directorio. El entorno académico local admite cuentas y respuestas ficticias; no ingresar datos personales reales de estudiantes.
+```bash
+cp .env.example .env                     # completar los secretos según los comentarios
+docker compose up --build -d db
+docker compose run --rm web release      # migraciones + catálogo (idempotente)
+docker compose up -d web worker          # http://localhost:8000/acceso/
+docker compose run --rm web manage crear_institucion demo "Colegio Demo" --cupos 50 --url-base http://localhost:8000
+```
+
+La imagen corre sin privilegios, sirve los estáticos con WhiteNoise y expone `/health/` y `/health/ready/`. En producción va detrás de un proxy TLS (`DJANGO_SECRET_KEY` de 50 caracteres o más, `DJANGO_SECURE_SSL_REDIRECT=true`, `DJANGO_BEHIND_TLS_PROXY=true`). Respaldos, alertas, rotación de secretos y baja de establecimientos: [runbook](docs/operations/runbook.md).
+
+## Desarrollo local
+
+Requiere Python 3.13 o 3.14.
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -r requirements-lock.txt
-.venv/bin/python herramientas/inicializar.py
+.venv/bin/python herramientas/inicializar.py          # claves locales fuera de Git
 .venv/bin/python manage.py migrate --noinput
-.venv/bin/python herramientas/importar_catalogo.py data/catalogo_udec_2027.json
 .venv/bin/python herramientas/importar_catalogo.py data/catalogo_udec_2027.json --aplicar
-.venv/bin/python herramientas/enriquecer_catalogo.py
+.venv/bin/python herramientas/enriquecer_catalogo.py --aplicar
 .venv/bin/gunicorn orienta.wsgi:application --bind 127.0.0.1:19039 --workers 1 --threads 8
 ```
 
-Abrir http://127.0.0.1:19039/acceso/ y crear un alias de prueba. Las claves del servicio se generan fuera de Git y no se sobrescriben. La base y el runtime se ignoran en Git. Sin las claves originales las respuestas cifradas no se recuperan: conservarlas con respaldo privado, sin compartirlas ni versionarlas. Para una verificación descartable, exportar `ORIENTA_RUNTIME_DIR="$(mktemp -d /tmp/orienta.XXXXXX)"` antes de inicializar y usar solo datos sintéticos.
+Abrir http://127.0.0.1:19039/acceso/. En `dev` se usa SQLite salvo que definas `DATABASE_URL`, y los trabajos de la cola se procesan en la misma petición. Usa solo datos de prueba.
 
-Recorrido: acceso → intereses → prioridades → catálogo → guardados → comparación → salir/retomar → supresión. Catálogo: 91 ofertas oficiales UdeC 2027 (73 Concepción, 7 Chillán y 11 Los Ángeles); 3 duraciones de páginas UdeC con vigencia a confirmar. Arancel y empleabilidad sin período comprobable permanecen ausentes. La ficha de 12 ítems es original y no psicométrica.
-
-## Despliegue con Docker y PostgreSQL
-
-`DJANGO_ENV` selecciona el entorno (`dev`, `ci`, `staging`, `prod`). En `staging` y `prod` el proceso no arranca sin `DJANGO_SECRET_KEY`, `ORIENTA_PAYLOAD_KEY`, `DJANGO_ALLOWED_HOSTS` y una `DATABASE_URL` de PostgreSQL ([ADR-001](docs/adr/ADR-001-postgresql-y-entornos.md)).
+## Verificación
 
 ```bash
-cp .env.example .env          # completar secretos según los comentarios del archivo
-docker compose up --build -d db
-docker compose run --rm web release   # migraciones + catálogo, idempotente
-docker compose up -d web              # http://localhost:8000/acceso/
+.venv/bin/ruff check orienta tests herramientas manage.py && .venv/bin/ruff format --check orienta tests herramientas manage.py
+.venv/bin/python manage.py check && .venv/bin/python manage.py makemigrations --check --dry-run
+.venv/bin/coverage run --branch --source=orienta manage.py test tests --noinput && .venv/bin/coverage report
+DJANGO_ENV=ci DATABASE_URL=postgres://… .venv/bin/python manage.py test tests --noinput   # misma suite en PostgreSQL
+.venv/bin/python herramientas/e2e_navegadores.py --navegadores chromium,firefox,webkit
+.venv/bin/python herramientas/medir_carga.py --postgres postgres://usuario:clave@host/postgres --usuarios 50
+ORIENTA_SIMULACRO_ADMIN_URL=postgres://… .venv/bin/python herramientas/simulacro_restauracion_pg.py
 ```
 
-La imagen corre como usuario sin privilegios, sirve estáticos con WhiteNoise y expone `/health/`. En un despliegue real va detrás de un proxy TLS (`DJANGO_SECURE_SSL_REDIRECT=true`, `DJANGO_BEHIND_TLS_PROXY=true`).
+La [CI](https://github.com/ba-hc/orienta-proyecto/actions) ejecuta cuatro jobs:
 
-## Verificación reproducible
+- `verificar` (obligatorio en `main`): análisis, suite y cobertura sobre PostgreSQL 17, rollback de esquema, importación y `check --deploy`.
+- `sqlite`.
+- `docker`: build, release, cola, respaldo, restauración y alertas.
+- `e2e`: tres motores × 360 y 1440 px, más axe.
 
-```bash
-.venv/bin/ruff check orienta tests herramientas manage.py
-.venv/bin/ruff format --check orienta tests herramientas manage.py
-.venv/bin/python manage.py check
-.venv/bin/python manage.py makemigrations --check --dry-run
-.venv/bin/coverage run --branch --source=orienta manage.py test tests --noinput
-.venv/bin/coverage report
-.venv/bin/python -m playwright install chromium firefox
-.venv/bin/python herramientas/e2e_navegadores.py
-.venv/bin/python herramientas/medir_carga.py --segundos 600
-.venv/bin/python herramientas/medir_restauracion.py
-.venv/bin/python herramientas/reanalizar_encuestas.py
-```
+La matriz de los 21 RNF con SHA, fecha y entorno está en [docs/qa/traceability.csv](docs/qa/traceability.csv).
 
-La carga crea un runtime separado y usa el puerto 19040; no prueba cuentas humanas. El E2E usa 19039 y elimina sus cuentas al terminar. Axe requiere `npm install --prefix .runtime/qa axe-core@4.14.1`, luego `.venv/bin/python herramientas/auditar_web.py`. Los scripts permiten reproducir resultados técnicos; no rellenan evidencia humana.
+## Documentación
 
-La [CI remota](https://github.com/ba-hc/orienta-proyecto/actions) ejecuta formato, análisis, migraciones, suite y catálogo por push/PR. Local, CI, navegador, carga y despliegue son evidencias distintas. Los resultados incluyen denominador y límites.
+| Tema | Documento |
+| --- | --- |
+| Informe final E4 | [Markdown](docs/E4/Informe_Final.md) · [DOCX](docs/E4/Informe_Final.docx) · [PDF](docs/E4/Informe_Final.pdf) |
+| Requisitos | [SRS v3.0](docs/E4/SRS_v3_Final.md) · [SRS E3](docs/E3/SRS_IEEE830_E3.md) |
+| Decisiones | [ADR-001..004](docs/adr/) · [diagramas E4](docs/modelos/) |
+| Calidad | [QA_Gates_Report](docs/qa/QA_Gates_Report.md) · [evidencia](evidencia/) |
+| Privacidad y seguridad | [DPIA](docs/privacy/DPIA_Inventario_Bases_Juridicas.md) · [ASVS 5.0](docs/security/ASVS_5_L2.md) · [matriz de roles](docs/product/Matriz_Roles.md) |
+| Operación | [Runbook](docs/operations/runbook.md) |
+| Comercial y legal | [Checklist legal](docs/commercial/legal-checklist.md) · [oferta](docs/commercial/offer.md) · [costos](docs/commercial/modelo_costos.md) · [onboarding](docs/commercial/onboarding_y_soporte.md) |
+| Release | [Gates G0–G5](docs/release/gates.md) · [SBOM](docs/release/sbom-runtime.cdx.json) · [CHANGELOG](CHANGELOG.md) |
+| Defensa E5 | [docs/E5](docs/E5/README.md) · [cambios desde las láminas](docs/E5/Actualizacion_v1.md) |
+| Instrumento | [instrument.md](docs/science/instrument.md) · [manual técnico](docs/science/technical-manual.md) · [protocolo SCI-03](docs/science/protocol.md) |
+| Ocupaciones (DATA-02) | [DATA-02-implementation.md](docs/DATA-02-implementation.md) |
 
-En H1 se ejecutaron Ruff, `manage.py check`, migraciones, 24 tests con coverage e importación del catálogo. No se ejecutó una CI nueva de H1: la CI pública del SHA base `e04eb2d` está verificada como `success` (run [45168123412](https://github.com/ba-hc/orienta-proyecto/actions/runs/45168123412)), pero no cubre la rama/diff H1. Tampoco se repitieron el E2E, la carga ni la restauración; esas siguen siendo evidencias históricas de E3. El resumen y los límites están en [docs/H1](docs/H1/README.md).
+## Antecedentes académicos
 
-## Documentos y alcance real
+- E1 (SRS y problema) y E2 (diseño, mockups y PoC) se conservan como historia en [docs/antecedentes](docs/antecedentes/README.md) y [docs/fuentes](docs/fuentes/).
+- El paquete E3 (corte `e04eb2d`) está en [entrega/](entrega/) y [docs/E3](docs/E3/).
+- La regularización H1 está en [docs/H1](docs/H1/README.md).
+- La guía de trabajo con asistencia de IA está en [docs/AGENT_SETUP.md](docs/AGENT_SETUP.md).
 
-La respuesta docente, tres iteraciones, ciencias, costos/riesgos, plan, bitácora, uso de IA y fuentes están en [docs/E3](docs/E3/). Los originales están en [docs/fuentes](docs/fuentes/). E2 y su matriz se conservan como antecedentes, con el paquete recuperado en [docs/antecedentes](docs/antecedentes/README.md), sin atribuir una nueva aprobación grupal. La documentación H1 ordena procedencia, requisitos, exposición y pendientes en [docs/H1](docs/H1/README.md); no reescribe los documentos E3 que aún declaran el repositorio como privado. El informe E4 y la preparación E5 están en [docs/E4](docs/E4/README.md) y [docs/E5](docs/E5/README.md); sus brechas humanas siguen declaradas.
+Las evidencias de E3 (SQLite) no se reutilizan como evidencia de E4.
 
-La cobertura documental de los siete criterios no garantiza el 100 % de nota: la validación de uso con personas externas, contribución distribuida auténtica, instalación por otro integrante, ensayo y exposición requieren evidencia humana real. No se generaron respuestas, firmas, HH o commits ficticios. El reanálisis de 192 registros de E1 es evidencia de necesidades, no de usabilidad de E3.
+## Lo que este repositorio no afirma
 
-Antes de un piloto real faltan TLS, cifrado integral, protocolo efectivo, responsables y controles operativos. La demo local y el cifrado de respuestas no equivalen a un despliegue autorizado con datos de menores.
+- Que exista validación con usuarios, validación psicométrica en Chile, aprobación docente o aprobación legal.
+- Que el perfil de intereses sea un diagnóstico.
+- Que la carga de 200 sesiones cumpla el objetivo comercial: no lo cumple en la medición local.
+- Que el precio de referencia esté validado.
 
-## Documentación del estudiante y cierre PROD-01
-- Guía del estudiante: `docs/E3/Guia_Estudiante.md`
-- Evidencia y cierre de PROD-01: `docs/E3/PROD01_Cierre.md`
-
-## DATA-02 · Ocupaciones y correspondencias
-
-La infraestructura local de O*NET, mappings carrera–ocupación, doble revisión y cobertura regional está descrita en [docs/DATA-02-implementation.md](docs/DATA-02-implementation.md). No se incluyen datos O*NET ni mappings reales: deben importarse desde una versión licenciada y curarse con evidencia. El cuestionario ORIENTA-EXPLORA-1 sigue separado de RIASEC.
+No se generaron respuestas, firmas, horas ni sesiones ficticias.

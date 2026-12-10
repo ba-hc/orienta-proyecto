@@ -167,7 +167,9 @@ jobs:
           gunicorn orienta.wsgi:application --bind 127.0.0.1:19039 --workers 2 --threads 8 --daemon
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:19039/health/ready/ && break; sleep 1; done
       - name: E2E Chromium, Firefox y WebKit
-        run: python herramientas/e2e_navegadores.py --navegadores chromium,firefox,webkit --salida e2e_ci.json
+        run: |
+          python herramientas/e2e_navegadores.py --navegadores chromium,firefox,webkit --salida e2e_ci.json
+          python herramientas/e2e_institucional.py --navegadores chromium,firefox,webkit --salida e2e_institucional_ci.json
       - name: Auditoría axe
         run: |
           npm install --silent --prefix .runtime/qa axe-core@4.14.1
@@ -179,12 +181,14 @@ jobs:
           python -c "import json;[print(f\"- {r['engine']} {r['version']} @ {r['width']} px: {r['status']} ({r['seconds']} s)\") for r in json.load(open('evidencia/e2e_ci.json'))]" >> "$GITHUB_STEP_SUMMARY" || true
           echo "### Axe" >> "$GITHUB_STEP_SUMMARY"
           python -c "import json;d=json.load(open('evidencia/auditoria_web.json'));print(f\"- {len(d['results'])} pantallas, {sum(len(r['violations']) for r in d['results'])} violaciones\")" >> "$GITHUB_STEP_SUMMARY" || true
-          cat evidencia/e2e_ci.json || true
+          python -c "import json;[print(f\"- panel institucional {r['engine']} {r['version']}: {r['status']}\") for r in json.load(open('evidencia/e2e_institucional_ci.json'))]" >> "$GITHUB_STEP_SUMMARY" || true
+          cat evidencia/e2e_ci.json evidencia/e2e_institucional_ci.json || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: evidencia-e2e
           path: |
             evidencia/e2e_ci.json
+            evidencia/e2e_institucional_ci.json
             evidencia/auditoria_web.json
             evidencia/navegador/

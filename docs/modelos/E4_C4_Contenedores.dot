@@ -1,0 +1,19 @@
+digraph G { rankdir=LR; graph [bgcolor="white",fontname="Roboto",pad="0.3",ranksep="0.65",nodesep="0.35"]; node [shape=box,style="rounded,filled",fillcolor="#F3F6F9",color="#223C6A",fontname="Roboto",fontsize=12,margin="0.16"]; edge [color="#53677B",fontname="Roboto",fontsize=9];
+label="Orienta E4 · C4 nivel 2 (contenedores) · 10-12-2026"; labelloc=t; fontsize=14;
+Estudiante[label="Estudiante\n[Persona]",shape=ellipse,fillcolor="#FFFFFF"];
+Orientacion[label="Orientación / administración\ndel establecimiento\n[Persona, MFA]",shape=ellipse,fillcolor="#FFFFFF"];
+Operador[label="Operador de plataforma\n[Persona]",shape=ellipse,fillcolor="#FFFFFF"];
+Proxy[label="Proxy TLS del proveedor\n[HTTPS, HSTS]"];
+Web[label="Aplicación web\n[Django 5.2 + Gunicorn]\nEstudiante, panel institucional,\ncatálogo, sugerencias, PDF",fillcolor="#223C6A",fontcolor="white"];
+Worker[label="Worker de cola\n[procesar_trabajos]\nImportaciones, retención,\nreportes institucionales",fillcolor="#223C6A",fontcolor="white"];
+DB[label="PostgreSQL 17\n[ORM, SKIP LOCKED]\nCatálogo, procesos cifrados,\ntenants, cola, respaldos registrados",shape=cylinder];
+Estado[label="Volumen de estado\n/var/lib/orienta\nLápidas + respaldos cifrados",shape=folder];
+Secretos[label="Secretos del entorno\nDJANGO_SECRET_KEY · ORIENTA_PAYLOAD_KEY\nORIENTA_BACKUP_KEY",shape=note];
+Cron[label="Tareas programadas\nrespaldar · revisar_alertas\nencolar retention_purge"];
+Alertas[label="Webhook de alertas\n[Slack/Teams]",shape=note];
+Estudiante->Proxy; Orientacion->Proxy; Proxy->Web[label="HTTP + X-Forwarded-*"];
+Web->DB[label="ORM / transacciones"]; Worker->DB[label="Job FOR UPDATE SKIP LOCKED"];
+Web->Secretos[label="AES-256-GCM"]; Worker->Secretos;
+Web->Estado[label="lápidas de supresión"]; Cron->DB; Cron->Estado[label="pg_dump cifrado"]; Cron->Alertas[label="umbrales"];
+Operador->Cron[label="runbook"]; Operador->Web[label="crear_institucion / dar_baja"];
+}

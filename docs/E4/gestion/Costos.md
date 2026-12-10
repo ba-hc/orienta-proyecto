@@ -43,10 +43,19 @@ La comparación de alternativas sigue abierta:
 
 No se presenta la proyección de CLP 123.250/mes de E1 como precio confirmado. Cualquier costo operativo requiere cotización y una persona que lo acepte.
 
+## 4 bis. Cotización de la alternativa B (10/12/2026)
+
+La alternativa B ya tiene una fuente verificable: precios públicos de Render consultados el 10/12/2026. El detalle está en [`docs/commercial/modelo_costos.md`](../../commercial/modelo_costos.md).
+
+- **Piloto mínimo** (web, worker, PostgreSQL 1 GB, cron y dominio): **≈ USD 37–39/mes**.
+- **Con margen para el SLO de 99,5 %:** ≈ USD 90–110/mes.
+- **No cubre:** horas de soporte, asesoría legal ni validación psicométrica.
+- **Condición:** usar Render implica transferencia internacional de datos (BIZ-01). La cotización no compromete gasto.
+
 ## 5. Qué falta
 
 - [ ] Registrar HH reales por integrante.
-- [ ] Adjuntar cotización o fuente verificable para la alternativa B.
+- [x] Adjuntar cotización o fuente verificable para la alternativa B (§4 bis; falta que alguien la acepte).
 - [ ] Confirmar si el hosting y el dominio siguen fuera de alcance.
 - [ ] Revisar la sensibilidad horaria con el equipo.
 - [ ] Separar el costo académico del costo de una operación real.

@@ -365,6 +365,11 @@ class LogAndLinkTests(TestCase):
         )
         PIISanitizingFilter().filter(kept)
         self.assertIn("a" * 32, kept.getMessage())
+        invite = logging.LogRecord(
+            "django.request", logging.ERROR, __file__, 1, "Error: /invitacion/AbC_123-x/", (), None
+        )
+        PIISanitizingFilter().filter(invite)
+        self.assertNotIn("AbC_123-x", invite.getMessage())
         for leaked in ("ana@colegio.cl", "12.345.678-9", "3f1c2a9e", "alias=ana"):
             self.assertNotIn(leaked, message)
         self.assertIsNone(record.request)
@@ -376,3 +381,23 @@ class LogAndLinkTests(TestCase):
             read_link(token + "x", max_age=60)
         with self.assertRaises(signing.SignatureExpired):
             read_link(token, max_age=-1)
+
+
+class InstitutionLandingTests(TestCase):
+    """BIZ-02: la página comercial es pública y no promete validaciones inexistentes."""
+
+    def test_public_page_is_honest_about_validation_and_price(self):
+        page = self.client.get(reverse("for_institutions"))
+        self.assertEqual(page.status_code, 200)
+        self.assertContains(page, "en validación")
+        self.assertContains(page, "No es una oferta vinculante")
+        self.assertContains(page, "Canal de contacto por definir")
+        text = page.content.decode().lower()
+        for claim in ("validado en chile", "garantiza", "mejor carrera", "recomendamos"):
+            self.assertNotIn(claim, text)
+
+    @override_settings(ORIENTA_CONTACT_EMAIL="contacto@orienta.example")
+    def test_contact_email_is_configurable(self):
+        self.assertContains(
+            self.client.get(reverse("for_institutions")), "contacto@orienta.example"
+        )

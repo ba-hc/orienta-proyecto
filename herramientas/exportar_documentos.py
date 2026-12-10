@@ -131,7 +131,8 @@ def new_document(font_name):
         style.paragraph_format.keep_together = False
 
     header = section.header.paragraphs[0]
-    set_font(header.add_run("Orienta · Grupo 9 · E3").font, font_name, 8, color=BLUE)
+    etapa = os.environ.get("ORIENTA_EXPORT_ETAPA", "E3")
+    set_font(header.add_run(f"Orienta · Grupo 9 · {etapa}").font, font_name, 8, color=BLUE)
     footer = section.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     run = footer.add_run()

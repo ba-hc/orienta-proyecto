@@ -4,6 +4,8 @@ Preparación de la defensa de 15 minutos y 10 minutos de preguntas. Reúne guion
 
 ## Documentos
 
+- [Cambios desde las láminas (release v1.0.0)](Actualizacion_v1.md): qué actualizar antes del ensayo.
+
 - [Guion de defensa](Guion_Defensa.md): 15 minutos, cinco voces, con tiempos y transiciones.
 - [Diapositivas](Defensa_Final.pptx): versión editable de 15 láminas.
 - [Checklist de ensayo](Checklist_Ensayo.md): verificaciones previas, durante y después.

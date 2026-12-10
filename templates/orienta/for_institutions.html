@@ -1,0 +1,27 @@
+{% extends 'orienta/base.html' %}{% block title %}Orienta para establecimientos{% endblock %}{% block content %}<article class="prose">
+<h1>Orienta para establecimientos</h1>
+<p class="lead">Una herramienta para que tus estudiantes exploren intereses y comparen opciones de educación superior con datos oficiales y verificables. La decisión es de cada estudiante.</p>
+<p class="warning" role="note"><strong>Estado actual: en validación.</strong> Todavía no hay pilotos con estudiantes. La validación de usabilidad y la validación psicométrica en población chilena están pendientes, y la revisión legal de los contratos también. Mientras tanto solo trabajamos con datos de prueba.</p>
+<h2>Qué hace</h2>
+<ul>
+<li>Cuestionario O*NET® Interest Profiler (Mini-IP) en español, sin modificaciones, con un perfil de intereses orientativo.</li>
+<li>Catálogo con la oferta oficial de admisión (hoy: Universidad de Concepción 2027, 91 ofertas en 3 campus), con fuente y fecha en cada dato.</li>
+<li>Comparación de dos ofertas con las prioridades del estudiante a la vista. Un dato no publicado aparece como faltante, nunca como cero.</li>
+<li>Informe PDF y descarga de datos para cada estudiante.</li>
+</ul>
+<h2>Qué no hace</h2>
+<ul><li>No diagnostica, no ordena carreras y no recomienda una ganadora.</li><li>No usa chat con IA ni comparte respuestas con terceros.</li><li>No sustituye el trabajo de orientación.</li></ul>
+<h2>Para el equipo de orientación</h2>
+<ul>
+<li>Cursos e invitaciones de un solo uso, con vencimiento y cupos.</li>
+<li>Un panel con el avance del grupo por etapa. Cuenta solo a quienes autorizaron compartirlo y aparece con 10 estudiantes o más.</li>
+<li>Nunca muestra respuestas, perfiles ni comparaciones individuales.</li>
+<li>Acceso del personal con segundo factor de autenticación.</li>
+</ul>
+<h2>Datos y privacidad</h2>
+<p>No pedimos nombre, RUT, correo ni fecha de nacimiento a los estudiantes. Las respuestas se guardan cifradas. Un estudiante menor de 14 años solo entra con una invitación en la que el establecimiento registró la autorización de su representante legal. Al terminar el servicio, el establecimiento se da de baja y sus datos se suprimen. Detalle en el <a href="/privacidad/">aviso de privacidad (borrador)</a>.</p>
+<h2>Valores de referencia</h2>
+<p>En validación con compradores: CLP 6.000 a 8.000 por estudiante al año, con un mínimo de CLP 450.000 por establecimiento. <strong>No es una oferta vinculante.</strong> Cada piloto requiere un contrato y un anexo de tratamiento de datos.</p>
+<h2>Contacto</h2>
+<p>{% if contact %}<a href="mailto:{{ contact }}">{{ contact }}</a>{% else %}Canal de contacto por definir.{% endif %}</p>
+</article>{% endblock %}

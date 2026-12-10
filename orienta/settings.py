@@ -220,6 +220,7 @@ ORIENTA_THROTTLE = {
     "per_ip": int(os.environ.get("ORIENTA_THROTTLE_PER_IP", "40")),
 }
 ORIENTA_TRUST_X_FORWARDED_FOR = _env_bool("ORIENTA_TRUST_X_FORWARDED_FOR", False)
+ORIENTA_CONTACT_EMAIL = os.environ.get("ORIENTA_CONTACT_EMAIL", "")
 # Registro de supresiones fuera de la base, para reaplicarlas tras restaurar un respaldo.
 ORIENTA_TOMBSTONE_LOG = os.environ.get("ORIENTA_TOMBSTONE_LOG") or str(
     RUNTIME / "supresiones.jsonl"

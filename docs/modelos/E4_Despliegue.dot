@@ -1,0 +1,10 @@
+digraph G { rankdir=LR; graph [bgcolor="white",fontname="Roboto",pad="0.3",ranksep="0.65",nodesep="0.35"]; node [shape=box,style="rounded,filled",fillcolor="#F3F6F9",color="#223C6A",fontname="Roboto",fontsize=12,margin="0.16"]; edge [color="#53677B",fontname="Roboto",fontsize=9];
+label="Orienta E4 · despliegue de referencia (docker-compose / proveedor gestionado)"; labelloc=t; fontsize=14;
+subgraph cluster_host { label="Host o PaaS (región por definir, BIZ-01)"; style="rounded"; color="#223C6A";
+ Web[label="contenedor web\norienta:<tag>\nUID 10001, HEALTHCHECK /health/"]; Worker[label="contenedor worker\norienta:<tag>"]; Vol[label="volumen orienta_state\n/var/lib/orienta",shape=folder]; }
+subgraph cluster_db { label="PostgreSQL 17 gestionado"; style="rounded"; color="#223C6A"; PG[label="base orienta\ncifrado en reposo del proveedor\nTLS (DB_SSL_REQUIRE)",shape=cylinder]; }
+Offsite[label="Copia externa de respaldos\n(otra cuenta o región)",shape=folder];
+CI[label="GitHub Actions\nverificar · sqlite · docker · e2e"]; Registry[label="Imagen versionada (tag de release)"];
+Internet[label="Navegadores\n(HTTPS)",shape=ellipse,fillcolor="#FFFFFF"];
+Internet->Web[label="proxy TLS del proveedor"]; Web->PG; Worker->PG; Web->Vol; Worker->Vol; Vol->Offsite[label="sync diario"]; CI->Registry[label="build + pruebas"]; Registry->Web[label="release: migrate + catálogo"]; Registry->Worker;
+}

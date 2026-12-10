@@ -801,6 +801,18 @@ def terms(request):
     return render(request, "orienta/terms.html")
 
 
+@require_GET
+def for_institutions(request):
+    """BIZ-02: página pública honesta para establecimientos (sin afirmar validación)."""
+    from django.conf import settings
+
+    return render(
+        request,
+        "orienta/for_institutions.html",
+        {"contact": getattr(settings, "ORIENTA_CONTACT_EMAIL", "")},
+    )
+
+
 @login_required
 @require_GET
 def export_my_data(request):
