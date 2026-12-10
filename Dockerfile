@@ -7,7 +7,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     DJANGO_ENV=prod \
     DJANGO_STATIC_ROOT=/app/staticfiles \
-    ORIENTA_RUNTIME_DIR=/app/.runtime
+    ORIENTA_RUNTIME_DIR=/app/.runtime \
+    ORIENTA_TOMBSTONE_LOG=/var/lib/orienta/supresiones.jsonl
 
 WORKDIR /app
 RUN groupadd --system --gid 10001 orienta \
@@ -32,7 +33,8 @@ RUN DJANGO_SECRET_KEY="$(python -c 'import secrets;print(secrets.token_urlsafe(6
     DJANGO_ALLOWED_HOSTS="build.invalid" \
     python manage.py collectstatic --noinput --verbosity 0 \
     && chmod 0755 /usr/local/bin/orienta-entrypoint \
-    && mkdir -p /app/.runtime && chown orienta:orienta /app/.runtime
+    && mkdir -p /app/.runtime /var/lib/orienta \
+    && chown orienta:orienta /app/.runtime /var/lib/orienta
 
 USER orienta
 EXPOSE 8000

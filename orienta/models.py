@@ -397,3 +397,57 @@ class MappingReview(models.Model):
             models.UniqueConstraint(fields=["mapping", "reviewer"], name="mapping_reviewer_unique")
         ]
         ordering = ["reviewed_at"]
+
+
+# --------------------------------------------------------------------------- ENG-02
+class ConsentRecord(models.Model):
+    """Aceptación versionada del aviso de privacidad. Solo tramo de edad, nunca la fecha."""
+
+    AGE_BANDS = [("18+", "18 años o más"), ("14-17", "Entre 14 y 17 años"), ("<14", "Menos de 14")]
+    BASES = [
+        ("titular", "Consentimiento del titular"),
+        ("representante", "Autorización del representante registrada por el establecimiento"),
+    ]
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, related_name="consents", on_delete=models.CASCADE
+    )
+    notice_version = models.CharField(max_length=40)
+    age_band = models.CharField(max_length=5, choices=AGE_BANDS)
+    basis = models.CharField(max_length=15, choices=BASES, default="titular")
+    accepted_at = models.DateTimeField(auto_now_add=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-accepted_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "notice_version"], name="consent_user_version_unique"
+            )
+        ]
+
+
+class ThrottleBucket(models.Model):
+    """Contador de intentos fallidos por clave seudonimizada (HMAC de IP o alias)."""
+
+    key = models.CharField(max_length=64, unique=True)
+    window_start = models.DateTimeField()
+    count = models.PositiveIntegerField(default=0)
+
+
+class TOTPDevice(models.Model):
+    """Segundo factor de cuentas con privilegios. El secreto se guarda cifrado (AES-GCM)."""
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, related_name="totp_device", on_delete=models.CASCADE
+    )
+    encrypted_secret = models.BinaryField()
+    confirmed = models.BooleanField(default=False)
+    last_counter = models.BigIntegerField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class DeletionTombstone(models.Model):
+    """Seudónimo HMAC de una cuenta suprimida; permite reaplicar la supresión tras restaurar."""
+
+    subject = models.CharField(max_length=64, unique=True)
+    deleted_at = models.DateTimeField(auto_now_add=True)

@@ -46,6 +46,11 @@ urlpatterns = [
     path("proceso/<uuid:process_id>/informe.pdf", views.process_report_pdf, name="report_pdf"),
     path("salir/", views.end_session, name="logout"),
     path("health/", views.health, name="health"),
+    path("privacidad/", views.privacy_notice, name="privacy"),
+    path("terminos/", views.terms, name="terms"),
+    path("mis-datos/exportar/", views.export_my_data, name="export_my_data"),
+    path("seguridad/mfa/", views.mfa_verify, name="mfa_verify"),
+    path("seguridad/mfa/configurar/", views.mfa_setup, name="mfa_setup"),
 ]
 if not settings.IS_DEPLOYED:
     # Solo dev/ci en loopback. En staging/prod WhiteNoise sirve STATIC_ROOT tras collectstatic.
