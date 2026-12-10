@@ -1,5 +1,10 @@
 # Cambios
 
+## Sin publicar
+
+### Datos (DATA-01, #5)
+- Duración nominal publicada en 89 de 91 ofertas UdeC 2027 (antes 3/91), leída de las fichas oficiales de admisión UdeC el 10-12-2026 (extracto curado `data/extracto_duraciones_udec_2026.txt`, con SHA-256 por fila). En Artes Visuales y Astronomía la ficha declara etapas intermedias y se registra el total hasta el título profesional. Quedan sin dato explícito Traducción/Interpretación (13058: la ficha da totales distintos según el título) e Ingeniería Civil Primer Año Común (13068: la ficha no declara duración); el faltante no se convierte en cero.
+
 ## v1.0.0 · 10-12-2026
 
 Primera release desplegable. La validación de usuarios y el lanzamiento comercial siguen pendientes (ver [gates](docs/release/gates.md)).
