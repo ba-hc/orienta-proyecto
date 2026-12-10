@@ -1,7 +1,7 @@
 # REL-01 · Gates de lanzamiento y decisión go/no-go
 
 - **Versión:** 1 · 10-12-2026 · Issue REL-01 (#21)
-- **Release evaluada:** `v1.0.0` (tag inmutable sobre `main`; el SHA está en la [release de GitHub](https://github.com/ba-hc/orienta-proyecto/releases/tag/v1.0.0)).
+- **Release evaluada:** `v1.0.0`, que es el commit de `main` que incorpora las [notas de la release](notas_v1.0.0.md) (CI en verde en los cuatro jobs). La coordinación crea el tag inmutable y la [release de GitHub](https://github.com/ba-hc/orienta-proyecto/releases/tag/v1.0.0) siguiendo esas notas; hasta entonces, el tag está pendiente.
 - **Origen de los gates:** los issues mencionan G0–G5 (#2 «G0», #4 «G2/G4», #11 y #20 «G3/G4», #21 «G1 académico» y «G4 comercial»), pero ningún documento los definía. Las definiciones de abajo se **reconstruyen** a partir de esas menciones y el equipo debe confirmarlas.
 
 ## Definiciones
@@ -31,7 +31,7 @@
 
 | Fecha | Gate | Decisión | Responsable | Fundamento |
 | --- | --- | --- | --- | --- |
-| 10-12-2026 | Release técnica v1.0.0 | GO (tag `v1.0.0`) | Coordinación (@ba-hc), con asistencia de Claude Code | Evidencia de la tabla anterior |
+| 10-12-2026 | Release técnica v1.0.0 | GO (tag `v1.0.0` pendiente de crear por la coordinación) | Coordinación (@ba-hc), con asistencia de Claude Code | Evidencia de la tabla anterior |
 | — | G1 | _Pendiente_: la registra el equipo tras el ensayo | Equipo | — |
 | — | G3/G4 | NO-GO hasta cerrar los bloqueos listados | Equipo y asesoría | Checklist legal sin aprobaciones |
 
