@@ -45,6 +45,8 @@ class PIISanitizingFilter(logging.Filter):
         r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b"
     )
     QUERY_RE = re.compile(r"\?[^\s\"']*")
+    # Los enlaces de invitación son credenciales de un solo uso.
+    INVITE_RE = re.compile(r"/invitacion/[^/\s\"']+")
 
     def filter(self, record: logging.LogRecord) -> bool:
         try:
@@ -55,6 +57,7 @@ class PIISanitizingFilter(logging.Filter):
         message = self.RUT_RE.sub("[rut]", message)
         message = self.UUID_RE.sub("[id]", message)
         message = self.QUERY_RE.sub("?[consulta]", message)
+        message = self.INVITE_RE.sub("/invitacion/[token]", message)
         record.msg = message
         record.args = ()
         # Las vistas de Django adjuntan la petición completa; no debe llegar a ningún handler.

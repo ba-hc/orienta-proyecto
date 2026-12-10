@@ -365,6 +365,11 @@ class LogAndLinkTests(TestCase):
         )
         PIISanitizingFilter().filter(kept)
         self.assertIn("a" * 32, kept.getMessage())
+        invite = logging.LogRecord(
+            "django.request", logging.ERROR, __file__, 1, "Error: /invitacion/AbC_123-x/", (), None
+        )
+        PIISanitizingFilter().filter(invite)
+        self.assertNotIn("AbC_123-x", invite.getMessage())
         for leaked in ("ana@colegio.cl", "12.345.678-9", "3f1c2a9e", "alias=ana"):
             self.assertNotIn(leaked, message)
         self.assertIsNone(record.request)
