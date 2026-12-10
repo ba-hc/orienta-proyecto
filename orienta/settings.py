@@ -231,6 +231,8 @@ ORIENTA_ALERT_WEBHOOK = _secret("ORIENTA_ALERT_WEBHOOK") or ""
 ORIENTA_BACKUP_DIR = os.environ.get("ORIENTA_BACKUP_DIR") or str(RUNTIME / "respaldos")
 ORIENTA_BACKUP_RETENTION_DAYS = int(os.environ.get("ORIENTA_BACKUP_RETENTION_DAYS", "30"))
 ORIENTA_JOB_LOCK_SECONDS = int(os.environ.get("ORIENTA_JOB_LOCK_SECONDS", "600"))
+# Sin worker (dev local), los trabajos pedidos desde la web se procesan en la misma petición.
+ORIENTA_JOBS_EAGER = _env_bool("ORIENTA_JOBS_EAGER", DJANGO_ENV == "dev")
 ORIENTA_ALERTS = {
     "backup_max_age_seconds": 26 * 3600,
     "worker_max_silence_seconds": 300,

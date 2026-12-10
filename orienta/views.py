@@ -157,6 +157,12 @@ def own_process(request, process_id=None):
 
 @login_required
 def dashboard(request):
+    from .models import Enrollment, Membership
+
+    membership = Membership.objects.filter(user=request.user).select_related("organization")
+    membership = membership.first()
+    if membership and not Enrollment.objects.filter(user=request.user).exists():
+        return redirect("institution_panel", slug=membership.organization.slug)
     process = own_process(request)
     is_legacy = process.instrument_version == "ORIENTA-EXPLORA-1" and process.responses.exists()
     return render(
@@ -171,6 +177,9 @@ def dashboard(request):
             "saved_count": process.saved.count(),
             "comparison": Comparison.objects.filter(process=process).first(),
             "has_riasec": RiasecResult.objects.filter(process=process).exists(),
+            "enrollment": Enrollment.objects.filter(user=request.user)
+            .select_related("cohort__organization")
+            .first(),
         },
     )
 
@@ -388,30 +397,50 @@ def priorities(request):
 
 @login_required
 def catalog(request):
+    from .models import Campus
+
     process = own_process(request)
-    q = request.GET.get("q", "").strip()
+    q = request.GET.get("q", "")[:120].strip()
+    campus = request.GET.get("campus", "")[:70].strip()
     offers = Offer.objects.filter(active=True).select_related("career", "campus", "source")
     if q:
         offers = offers.filter(
             Q(code__icontains=q) | Q(career__name__icontains=q) | Q(campus__name__icontains=q)
         )
-    saved_ids = set(process.saved.values_list("offer_id", flat=True))
+    if campus:
+        offers = offers.filter(campus__name=campus)
+    offers = list(offers)
     return render(
         request,
         "orienta/catalog.html",
-        {"offers": offers, "q": q, "saved_ids": saved_ids},
+        {
+            "offers": offers,
+            "query": q,
+            "count": len(offers),
+            "campuses": Campus.objects.order_by("name"),
+            "selected_campus": campus,
+            "saved": set(process.saved.values_list("offer_id", flat=True)),
+        },
     )
 
 
 @login_required
 def detail(request, offer_id):
-    own_process(request)
+    process = own_process(request)
     offer = get_object_or_404(
         Offer.objects.select_related("career", "campus", "source").prefetch_related("data__source"),
         pk=offer_id,
         active=True,
     )
-    return render(request, "orienta/detail.html", {"offer": offer, "data": offer.data.all()})
+    return render(
+        request,
+        "orienta/detail.html",
+        {
+            "offer": offer,
+            "data": offer.data.all(),
+            "saved": process.saved.filter(offer=offer).exists(),
+        },
+    )
 
 
 @login_required
@@ -436,8 +465,10 @@ def remove_offer(request, offer_id):
 @login_required
 def saved(request):
     process = own_process(request)
-    items = process.saved.select_related("offer__career", "offer__campus", "offer__source")
-    return render(request, "orienta/saved.html", {"items": items})
+    entries = process.saved.select_related(
+        "offer__career", "offer__campus", "offer__source"
+    ).order_by("offer__career__name", "offer__campus__name")
+    return render(request, "orienta/saved.html", {"entries": entries})
 
 
 @login_required
@@ -463,22 +494,16 @@ def comparison(request):
         Comparison.objects.update_or_create(process=process, defaults=form.cleaned_data)
         AuditEvent.objects.create(kind="comparison_saved")
         return redirect("comparison")
-    rows = (
-        compare(
-            current.offer_a,
-            current.offer_b,
-            dict(process.priorities.values_list("dimension", "level")),
-        )
-        if current
-        else []
-    )
+    priorities = dict(process.priorities.values_list("dimension", "level"))
+    rows = compare(current.offer_a, current.offer_b, priorities) if current else []
     return render(
         request,
         "orienta/comparison.html",
         {
             "form": form,
-            "current": current,
+            "comparison": current,
             "rows": rows,
+            "location_priority": priorities.get("ubicacion"),
         },
         status=400 if request.method == "POST" and form.errors else 200,
     )

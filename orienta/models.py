@@ -514,3 +514,108 @@ class DataBatch(models.Model):
 
     class Meta:
         ordering = ["-applied_at"]
+
+
+# --------------------------------------------------------------------------- PROD-02
+class Organization(models.Model):
+    """Establecimiento cliente (tenant). Los cupos limitan los estudiantes vinculados."""
+
+    name = models.CharField(max_length=160)
+    slug = models.SlugField(max_length=60, unique=True)
+    seats = models.PositiveIntegerField(default=0)
+    active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    offboarded_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return self.name
+
+    def seats_used(self) -> int:
+        return Enrollment.objects.filter(cohort__organization=self).count()
+
+
+class Membership(models.Model):
+    """Rol institucional de una cuenta de personal del establecimiento."""
+
+    ROLES = [("admin", "Administración"), ("orientador", "Orientación")]
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, related_name="memberships", on_delete=models.CASCADE
+    )
+    organization = models.ForeignKey(
+        Organization, related_name="memberships", on_delete=models.CASCADE
+    )
+    role = models.CharField(max_length=12, choices=ROLES)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "organization"], name="membership_unique")
+        ]
+
+
+class Cohort(models.Model):
+    organization = models.ForeignKey(Organization, related_name="cohorts", on_delete=models.CASCADE)
+    name = models.CharField(max_length=80)
+    year = models.PositiveSmallIntegerField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["organization", "name", "year"], name="cohort_org_name_year_unique"
+            )
+        ]
+        ordering = ["-year", "name"]
+
+    def __str__(self):
+        return f"{self.name} {self.year}"
+
+
+class Invitation(models.Model):
+    """Invitación de un solo uso. Solo se guarda el hash del token, nunca el token."""
+
+    ROLES = [
+        ("estudiante", "Estudiante"),
+        ("orientador", "Orientación"),
+        ("admin", "Administración"),
+    ]
+    organization = models.ForeignKey(
+        Organization, related_name="invitations", on_delete=models.CASCADE
+    )
+    cohort = models.ForeignKey(
+        Cohort, null=True, blank=True, related_name="invitations", on_delete=models.CASCADE
+    )
+    role = models.CharField(max_length=12, choices=ROLES)
+    token_hash = models.CharField(max_length=64, unique=True)
+    expires_at = models.DateTimeField()
+    # El establecimiento declara haber obtenido la autorización del representante legal
+    # (menores de 14 años, art. 16 quáter Ley 19.628 modificada por Ley 21.719).
+    guardian_authorization = models.BooleanField(default=False)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        related_name="+",
+        on_delete=models.SET_NULL,
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=~models.Q(role="estudiante") | models.Q(cohort__isnull=False),
+                name="student_invitation_requires_cohort",
+            )
+        ]
+
+
+class Enrollment(models.Model):
+    """Vínculo estudiante–curso. Compartir el avance requiere autorización explícita."""
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, related_name="enrollment", on_delete=models.CASCADE
+    )
+    cohort = models.ForeignKey(Cohort, related_name="enrollments", on_delete=models.CASCADE)
+    joined_at = models.DateTimeField(auto_now_add=True)
+    share_progress = models.BooleanField(default=False)
+    share_changed_at = models.DateTimeField(null=True, blank=True)

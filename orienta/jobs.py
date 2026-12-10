@@ -59,6 +59,15 @@ def enqueue(kind: str, payload: dict | None = None, key: str | None = None) -> t
     )
 
 
+def submit(kind: str, payload: dict | None = None, key: str | None = None) -> Job:
+    """Encola y, si ORIENTA_JOBS_EAGER está activo (dev sin worker), procesa en el acto."""
+    job, created = enqueue(kind, payload, key)
+    if created and getattr(settings, "ORIENTA_JOBS_EAGER", False):
+        work(max_jobs=1)
+        job.refresh_from_db()
+    return job
+
+
 def worker_name() -> str:
     return f"{socket.gethostname()}:{os.getpid()}"[:64]
 
@@ -211,3 +220,18 @@ def _catalog_enrich(payload: dict) -> dict:
     except EnrichmentError as error:
         raise PermanentJobError("lote fuera de contrato") from error
     return {"batch": batch.pk, "rows": batch.rows}
+
+
+@handler("institution_report")
+def _institution_report(payload: dict) -> dict:
+    from .institutions import cohort_report
+    from .models import Cohort
+
+    cohort = Cohort.objects.filter(
+        pk=payload["cohort_id"], organization_id=payload["organization_id"]
+    ).first()
+    if cohort is None:
+        raise PermanentJobError("curso inexistente para el establecimiento")
+    report = cohort_report(cohort)
+    report["generated"] = timezone.now().isoformat()
+    return report
