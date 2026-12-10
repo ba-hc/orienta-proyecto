@@ -28,7 +28,7 @@ COPY manage.py ./
 COPY orienta ./orienta
 COPY templates ./templates
 COPY static ./static
-COPY data/catalogo_udec_2027.json data/atributos_verificados.json data/instrumento_mini_ip_es_v1.json ./data/
+COPY data/catalogo_udec_2027.json data/atributos_verificados.json data/extracto_aranceles_udec_2026.txt data/instrumento_mini_ip_es_v1.json ./data/
 COPY herramientas/importar_catalogo.py herramientas/enriquecer_catalogo.py herramientas/healthcheck.py ./herramientas/
 COPY docker/entrypoint.sh /usr/local/bin/orienta-entrypoint
 

@@ -39,8 +39,10 @@ class PIISanitizingFilter(logging.Filter):
 
     EMAIL_RE = re.compile(r"[A-Za-z0-9_.+-]+@[A-Za-z0-9-]+\.[A-Za-z0-9.-]+")
     RUT_RE = re.compile(r"\b\d{1,2}\.?\d{3}\.?\d{3}-[\dkK]\b")
+    # UUID canónico (con guiones), como aparece en rutas /proceso/<uuid>/. El identificador de
+    # correlación (32 hex sin guiones) se conserva: es lo que permite cruzar un reporte con el log.
     UUID_RE = re.compile(
-        r"\b[0-9a-fA-F]{8}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{4}-?[0-9a-fA-F]{12}\b"
+        r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b"
     )
     QUERY_RE = re.compile(r"\?[^\s\"']*")
 

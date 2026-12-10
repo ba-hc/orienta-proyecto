@@ -170,6 +170,7 @@ def dashboard(request):
             "priority_count": process.priorities.count(),
             "saved_count": process.saved.count(),
             "comparison": Comparison.objects.filter(process=process).first(),
+            "has_riasec": RiasecResult.objects.filter(process=process).exists(),
         },
     )
 
@@ -683,32 +684,66 @@ RIASEC_FIELDS = [
 @login_required
 @require_GET
 def occupation_suggestions(request):
-    """Sugerencias por Pearson a partir de un perfil RIASEC ingresado explícitamente.
+    """PROD-03: sugerencias desde el RiasecResult persistido del estudiante.
 
-    No usa ORIENTA-EXPLORA-1 ni las prioridades académicas: esos datos no son RIASEC.
+    El puntaje es solo la afinidad de Pearson entre perfiles RIASEC; no lee prioridades
+    académicas ni respuestas individuales, y no ordena carreras con un ganador. La entrada
+    manual de un perfil queda solo para personal (verificación de mappings), porque un perfil
+    de otro instrumento no es comparable y el estudiante ya tiene el suyo.
     """
     from .occupations import build_suggestions
 
-    submitted = any(key in request.GET for key, _ in RIASEC_FIELDS)
-    values = {key: request.GET.get(key, "").strip()[:20] for key, _ in RIASEC_FIELDS}
+    process = own_process(request)
+    manual = request.user.is_staff and request.GET.get("modo") == "manual"
     context = {
-        "fields": [(key, label, values[key]) for key, label in RIASEC_FIELDS],
-        "submitted": submitted,
+        "manual": manual,
+        "can_manual": request.user.is_staff,
         "result": None,
         "error": None,
+        "profile_state": None,
+        "profile": None,
     }
-    if submitted:
-        profile, error = {}, None
-        for key, _ in RIASEC_FIELDS:
-            try:
-                profile[key] = float(values[key].replace(",", "."))
-            except ValueError:
-                error = "Completa las seis dimensiones con valores numéricos."
-                break
-        if error is None:
-            context["result"] = build_suggestions(profile)
-        else:
-            context["error"] = error
+    if manual:
+        submitted = any(key in request.GET for key, _ in RIASEC_FIELDS)
+        values = {key: request.GET.get(key, "").strip()[:20] for key, _ in RIASEC_FIELDS}
+        context["fields"] = [(key, label, values[key]) for key, label in RIASEC_FIELDS]
+        context["submitted"] = submitted
+        if submitted:
+            profile, error = {}, None
+            for key, _ in RIASEC_FIELDS:
+                try:
+                    profile[key] = float(values[key].replace(",", "."))
+                except ValueError:
+                    error = "Completa las seis dimensiones con valores numéricos."
+                    break
+            if error is None:
+                context["result"] = build_suggestions(profile)
+            else:
+                context["error"] = error
+        return render(request, "orienta/occupation_suggestions.html", context)
+
+    result_obj = RiasecResult.objects.filter(process=process).first()
+    if result_obj is None:
+        legacy = process.instrument_version == "ORIENTA-EXPLORA-1" and process.responses.exists()
+        context["profile_state"] = "legacy" if legacy else "incomplete"
+    elif (result_obj.instrument_version, result_obj.scoring_version) != (
+        RIASEC_INSTRUMENT_VERSION,
+        RIASEC_SCORING_VERSION,
+    ):
+        context["profile_state"] = "unsupported"
+    else:
+        scores = result_obj.as_dict()
+        context["profile_state"] = "complete"
+        context["profile"] = {
+            "instrument_version": result_obj.instrument_version,
+            "scoring_version": result_obj.scoring_version,
+            "computed_at": result_obj.computed_at,
+            "scales": [
+                {"dimension": key, "label": label, "score": scores[key]}
+                for key, label in RIASEC_FIELDS
+            ],
+        }
+        context["result"] = build_suggestions({key: float(v) for key, v in scores.items()})
     return render(request, "orienta/occupation_suggestions.html", context)
 
 

@@ -360,6 +360,11 @@ class LogAndLinkTests(TestCase):
         record.request = object()
         PIISanitizingFilter().filter(record)
         message = record.getMessage()
+        kept = logging.LogRecord(
+            "orienta", logging.WARNING, __file__, 1, "http_error correlation=%s", ("a" * 32,), None
+        )
+        PIISanitizingFilter().filter(kept)
+        self.assertIn("a" * 32, kept.getMessage())
         for leaked in ("ana@colegio.cl", "12.345.678-9", "3f1c2a9e", "alias=ana"):
             self.assertNotIn(leaked, message)
         self.assertIsNone(record.request)

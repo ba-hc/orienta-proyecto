@@ -13,7 +13,7 @@
   * Licencia oficial O*NET Career Exploration Tools: `https://www.onetcenter.org/license_cet.html`
 * **Versión fijada en repositorio:** `onet-mini-ip-es` (`1.0-official-es`).
 * **Artefacto canónico:** `data/instrumento_mini_ip_es_v1.json`
-* **SHA-256 del artefacto:** `5d97758ac65dccf2cd2fa87f319bd316edfaf234930f804bdfab0d00b8fceb09`
+* **SHA-256 del artefacto:** `a7c1f6a7a5a9f7560a45fd58fef1bca583fb24a9ec2214581bd5780ba1d44d7e`, sobre el archivo con finales de línea **LF**, que es lo que fija `.gitattributes` (`*.json eol=lf`) y verifica `orienta/riasec.py`. El valor `5d97758…` que figuraba antes corresponde al mismo contenido con finales CRLF (checkout en Windows). Se corrigió en SCI-04 (#28).
 * **Fecha de captura y verificación:** 2026-12-07.
 
 ## 2. Licencia y atribución

@@ -499,3 +499,18 @@ class BackupRecord(models.Model):
     sha256 = models.CharField(max_length=64)
     size_bytes = models.BigIntegerField()
     verified = models.BooleanField(default=False)
+
+
+# --------------------------------------------------------------------------- DATA-01
+class DataBatch(models.Model):
+    """Lote publicado de atributos, con el estado previo para poder revertirlo (rollback)."""
+
+    kind = models.CharField(max_length=30)
+    input_sha256 = models.CharField(max_length=64)
+    rows = models.PositiveIntegerField()
+    previous = models.JSONField(default=list)
+    applied_at = models.DateTimeField(auto_now_add=True)
+    reverted_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-applied_at"]

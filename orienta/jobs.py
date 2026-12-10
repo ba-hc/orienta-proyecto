@@ -197,3 +197,17 @@ def _retention_purge(payload: dict) -> dict:
     out = StringIO()
     call_command("purgar_datos", "--aplicar", stdout=out)
     return {"summary": out.getvalue().strip()[:300]}
+
+
+@handler("catalog_enrich")
+def _catalog_enrich(payload: dict) -> dict:
+    from .enrichment import EnrichmentError, apply_rows, load_file
+
+    rows, digest = load_file()
+    if payload.get("sha256") and payload["sha256"] != digest:
+        raise PermanentJobError("el archivo cambió después de encolarlo")
+    try:
+        batch = apply_rows(rows, digest)
+    except EnrichmentError as error:
+        raise PermanentJobError("lote fuera de contrato") from error
+    return {"batch": batch.pk, "rows": batch.rows}

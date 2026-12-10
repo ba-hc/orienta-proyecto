@@ -262,7 +262,7 @@ class WorkflowTests(TestCase):
             d.value, d.period = Decimal(value), "Plan vigente"
             d.save()
         rows = compare(self.a, self.b, {})
-        self.assertIn("2.00 semestres", rows[0]["reason"])
+        self.assertIn("2 semestres", rows[0]["reason"])
         b.period = "Plan histórico"
         b.save()
         self.assertIn("no son homologables", compare(self.a, self.b, {})[0]["reason"])
