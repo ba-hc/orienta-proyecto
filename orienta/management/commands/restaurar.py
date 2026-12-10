@@ -5,7 +5,12 @@ from io import StringIO
 from django.core.management import call_command
 from django.core.management.base import BaseCommand, CommandError
 
-from orienta.backups import BackupError, merge_tombstones_from, restore
+from orienta.backups import (
+    BackupError,
+    merge_tombstones_from,
+    register_existing_backups,
+    restore,
+)
 
 
 class Command(BaseCommand):
@@ -27,7 +32,9 @@ class Command(BaseCommand):
         out = StringIO()
         call_command("migrate", "--noinput", verbosity=0)
         call_command("reaplicar_supresiones", "--aplicar", stdout=out)
+        registered = register_existing_backups(options["directorio"])
         self.stdout.write(
             f"Restaurado ({'PostgreSQL' if engine == 'p' else 'SQLite'}); "
-            f"{merged} lápidas incorporadas. {out.getvalue().strip()}"
+            f"{merged} lápidas incorporadas; {registered} respaldos re-registrados. "
+            f"{out.getvalue().strip()}"
         )

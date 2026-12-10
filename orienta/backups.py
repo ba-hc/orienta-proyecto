@@ -192,3 +192,35 @@ def merge_tombstones_from(directory: str | None = None) -> int:
                 known.add(line)
                 added += 1
     return added
+
+
+def register_existing_backups(directory: str | None = None) -> int:
+    """Tras restaurar, la tabla BackupRecord vuelve al estado del respaldo y pierde los
+    registros posteriores (incluido el del propio respaldo). Se reconstruyen desde los
+    archivos verificables del directorio, con su fecha de modificación."""
+    from datetime import timezone as dt_timezone
+
+    from .models import BackupRecord
+
+    target_dir = Path(directory or settings.ORIENTA_BACKUP_DIR)
+    known = set(BackupRecord.objects.values_list("file_name", flat=True))
+    added = 0
+    for path in sorted(target_dir.glob("orienta-*.orbk")):
+        if path.name in known:
+            continue
+        blob = path.read_bytes()
+        try:
+            decrypt(blob)
+            verified = True
+        except Exception:
+            verified = False
+        record = BackupRecord.objects.create(
+            file_name=path.name,
+            sha256=hashlib.sha256(blob).hexdigest(),
+            size_bytes=len(blob),
+            verified=verified,
+        )
+        mtime = datetime.fromtimestamp(path.stat().st_mtime, tz=dt_timezone.utc)
+        BackupRecord.objects.filter(pk=record.pk).update(created_at=mtime)
+        added += 1
+    return added

@@ -13,7 +13,14 @@ from django.urls import reverse
 from django.utils import timezone
 
 from orienta import jobs
-from orienta.backups import BackupError, decrypt, encrypt, merge_tombstones_from, prune
+from orienta.backups import (
+    BackupError,
+    decrypt,
+    encrypt,
+    merge_tombstones_from,
+    prune,
+    register_existing_backups,
+)
 from orienta.models import Job, Offer, WorkerHeartbeat
 
 
@@ -188,3 +195,16 @@ class BackupFormatTests(TestCase):
                 self.assertEqual(merge_tombstones_from(temp), 1)
                 self.assertEqual(merge_tombstones_from(temp), 0)
             self.assertIn('"a"', log.read_text())
+
+    def test_backups_are_re_registered_after_restore(self):
+        from orienta.models import BackupRecord
+        from orienta.operations import last_backup_age_seconds
+
+        with tempfile.TemporaryDirectory() as temp:
+            (Path(temp) / "orienta-20261210T030000.orbk").write_bytes(encrypt("s", b"x"))
+            (Path(temp) / "orienta-roto.orbk").write_bytes(b"no es un respaldo")
+            self.assertIsNone(last_backup_age_seconds())
+            self.assertEqual(register_existing_backups(temp), 2)
+            self.assertEqual(register_existing_backups(temp), 0)
+        self.assertEqual(BackupRecord.objects.filter(verified=True).count(), 1)
+        self.assertIsNotNone(last_backup_age_seconds())
