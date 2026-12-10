@@ -15,7 +15,8 @@ WORKDIR /app
 RUN groupadd --system --gid 10001 orienta \
     && useradd --system --uid 10001 --gid orienta --home-dir /app --no-create-home orienta
 
-# Cliente PostgreSQL para respaldos (pg_dump/pg_restore deben ser >= versión del servidor).
+# Cliente PostgreSQL 17 (Debian trixie) para respaldos. pg_dump/pg_restore deben tener la
+# misma versión mayor que el servidor: compose y CI usan postgres:17.
 RUN apt-get update \
     && apt-get install -y --no-install-recommends postgresql-client \
     && rm -rf /var/lib/apt/lists/*
@@ -27,7 +28,7 @@ COPY manage.py ./
 COPY orienta ./orienta
 COPY templates ./templates
 COPY static ./static
-COPY data/catalogo_udec_2027.json data/atributos_verificados.json data/instrumento_mini_ip_es_v1.json ./data/
+COPY data/catalogo_udec_2027.json data/atributos_verificados.json data/extracto_aranceles_udec_2026.txt data/instrumento_mini_ip_es_v1.json ./data/
 COPY herramientas/importar_catalogo.py herramientas/enriquecer_catalogo.py herramientas/healthcheck.py ./herramientas/
 COPY docker/entrypoint.sh /usr/local/bin/orienta-entrypoint
 

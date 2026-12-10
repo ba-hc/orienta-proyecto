@@ -6,7 +6,7 @@
 # Solo datos sintéticos mientras los gates de docs/release/gates.md sigan abiertos.
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:17-alpine
     environment:
       POSTGRES_DB: ${POSTGRES_DB:-orienta}
       POSTGRES_USER: ${POSTGRES_USER:-orienta}
