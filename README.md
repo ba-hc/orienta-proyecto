@@ -44,6 +44,19 @@ Abrir http://127.0.0.1:19039/acceso/ y crear un alias de prueba. Las claves del 
 
 Recorrido: acceso → intereses → prioridades → catálogo → guardados → comparación → salir/retomar → supresión. Catálogo: 91 ofertas oficiales UdeC 2027 (73 Concepción, 7 Chillán y 11 Los Ángeles); 3 duraciones de páginas UdeC con vigencia a confirmar. Arancel y empleabilidad sin período comprobable permanecen ausentes. La ficha de 12 ítems es original y no psicométrica.
 
+## Despliegue con Docker y PostgreSQL
+
+`DJANGO_ENV` selecciona el entorno (`dev`, `ci`, `staging`, `prod`). En `staging` y `prod` el proceso no arranca sin `DJANGO_SECRET_KEY`, `ORIENTA_PAYLOAD_KEY`, `DJANGO_ALLOWED_HOSTS` y una `DATABASE_URL` de PostgreSQL ([ADR-001](docs/adr/ADR-001-postgresql-y-entornos.md)).
+
+```bash
+cp .env.example .env          # completar secretos según los comentarios del archivo
+docker compose up --build -d db
+docker compose run --rm web release   # migraciones + catálogo, idempotente
+docker compose up -d web              # http://localhost:8000/acceso/
+```
+
+La imagen corre como usuario sin privilegios, sirve estáticos con WhiteNoise y expone `/health/`. En un despliegue real va detrás de un proxy TLS (`DJANGO_SECURE_SSL_REDIRECT=true`, `DJANGO_BEHIND_TLS_PROXY=true`).
+
 ## Verificación reproducible
 
 ```bash

@@ -1,5 +1,7 @@
-from django.urls import path, re_path
+from django.conf import settings
 from django.contrib.staticfiles.views import serve
+from django.urls import path, re_path
+
 from . import views
 
 urlpatterns = [
@@ -45,5 +47,6 @@ urlpatterns = [
     path("salir/", views.end_session, name="logout"),
     path("health/", views.health, name="health"),
 ]
-# Solo servidor académico loopback; en operación se usa un servidor estático.
-urlpatterns += [re_path(r"^static/(?P<path>.*)$", serve, {"insecure": True})]
+if not settings.IS_DEPLOYED:
+    # Solo dev/ci en loopback. En staging/prod WhiteNoise sirve STATIC_ROOT tras collectstatic.
+    urlpatterns += [re_path(r"^static/(?P<path>.*)$", serve, {"insecure": True})]
