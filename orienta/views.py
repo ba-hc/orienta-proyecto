@@ -506,12 +506,13 @@ def end_session(request):
 
 @require_GET
 def health(request):
+    from django.conf import settings
     from django.db import connection
 
     with connection.cursor() as cursor:
         cursor.execute("SELECT 1")
         cursor.fetchone()
-    return JsonResponse({"status": "ok", "mode": "academic-local"})
+    return JsonResponse({"status": "ok", "env": settings.DJANGO_ENV})
 
 
 @login_required
