@@ -4,7 +4,7 @@
 - **Documento base:** `docs/commercial/consulta-onet-licencia.md` (entró a `main` con el PR #41).
 - **Destinatario:** O*NET Customer Service — `onet@onetcenter.org`.
 - **Asunto:** *Which O*NET Career Exploration Tools license applies to verbatim Spanish Mini-IP use with our own scoring software? (Chilean academic project, possible future commercial use)*
-- **Remitente:** Jorge Slimming (`JorshSlimming`), correo `slimmingjorge@gmail.com`.
+- **Remitente:** Jorge Slimming (`JorshSlimming`), correo institucional (ver `.eml` en el respaldo del equipo).
 - **Regla:** LI-1 sigue **bloqueante** hasta que exista respuesta y revisión legal. Un correo enviado no aprueba nada.
 
 ## Datos de quien envía
@@ -13,9 +13,9 @@
 | --- | --- |
 | Nombre completo | Jorge Slimming |
 | Rol en el equipo | Jefe de proyecto / Product Owner (Grupo 9) |
-| Correo institucional | slimmingjorge@gmail.com |
+| Correo institucional | (ver `.eml` en el respaldo del equipo) |
 | País | Chile |
-| Cuenta desde la que se envía | `slimmingjorge@gmail.com` (Gmail) |
+| Cuenta desde la que se envía | Cuenta del equipo (ver `.eml` en el respaldo) |
 | Fecha y hora de envío | 10-12-2026 18:40 -03:00 |
 | Message-ID | `<CAFEmail-20261210-orienta-minip@orienta.udec.cl>` |
 

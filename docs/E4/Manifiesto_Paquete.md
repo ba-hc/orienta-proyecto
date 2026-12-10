@@ -1,6 +1,6 @@
 # Manifiesto del paquete E4
 
-**Versión 2.1 · 10/12/2026.** Actualiza el manifiesto v2.0 (10/12/2026) con la validación de usuarios realizada (T4 4/5), las HH del equipo (230,35 h), la evidencia E2E/auditoría regenerada sobre `93a478f` y el ensayo de la defensa. No sustituye la entrega oficial ni el paquete E3. Los hashes de los archivos exportados están en [`Paquete_E4.sha256`](Paquete_E4.sha256).
+**Versión 2.0 · 10/12/2026.** Actualiza el manifiesto de Jorge (09/12/2026) al corte de la release `v1.0.0`. No sustituye la entrega oficial ni el paquete E3. Los hashes de los archivos exportados están en [`Paquete_E4.sha256`](Paquete_E4.sha256).
 
 ## 1. Documentos del informe
 

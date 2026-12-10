@@ -70,7 +70,7 @@
 
 | Fecha de envío | Remitente | Message-ID | Seguimiento | Respuesta (fecha, remitente, texto) |
 | --- | --- | --- | --- | --- |
-| 10-12-2026 18:40 -03 | Jorge Slimming (`slimmingjorge@gmail.com`) | `<CAFEmail-20261210-orienta-minip@orienta.udec.cl>` | Enviado; se espera respuesta en 10 días hábiles | Pendiente |
+| 10-12-2026 18:40 -03 | Jorge Slimming (`JorshSlimming`) | `<CAFEmail-20261210-orienta-minip@orienta.udec.cl>` | Enviado; se espera respuesta en 10 días hábiles | Pendiente |
 
 - [ ] Si no hay respuesta en 10 días hábiles, reenviar una vez y usar el formulario de contacto.
 - [ ] Al responder, aplicar la tabla «Al recibir la respuesta» del propio documento y registrar el resultado en `docs/commercial/legal-checklist.md`.
@@ -126,11 +126,11 @@
 ### 2.1 Decisión sobre validación de usuarios (#15)
 
 - [x] Verificar la rama de Diego: `git branch -r | grep -i diego`.
-- [x] Decidir en reunión: retomar o no.
-- [x] Si se retoma: integrar la rama, ejecutar ≥5 sesiones reales con consentimiento, medir T1–T5 y registrar el resultado en `docs/E4/validacion.md`.
-- [x] Si no se retoma: dejar la decisión y el motivo en #15 y en `docs/release/gates.md`.
+- [ ] Decidir en reunión: retomar o no.
+- [ ] Si se retoma: integrar la rama, ejecutar ≥5 sesiones reales con consentimiento, medir T1–T5 y registrar el resultado en `docs/E4/validacion.md`.
+- [ ] Si no se retoma: dejar la decisión y el motivo en #15 y en `docs/release/gates.md`.
 - **Hecho cuando:** la decisión está registrada con fecha y responsable, y el informe E4 no afirma una validación que no ocurrió.
-- **Evidencia:** `origin/Diego` (2 adelante, 33 atrás); se integraron `docs/E4/validacion.md` y `validacion_usuarios.csv`; `validacion.md` §9 con resultados (T4 4/5); comentario en #15.
+- **Evidencia:** `origin/Diego` existe (2 adelante, 33 atrás) con `validacion.md` y `validacion_usuarios.csv` (5 sesiones). La decisión de integrarla o no es del equipo; el informe la declara pendiente hasta entonces.
 
 ### 2.2 Aprobación cruzada del SRS y los ADR (#14)
 
@@ -162,31 +162,30 @@
 
 ### 2.4 Horas, actas, bitácora y reflexiones (#16)
 
-- [x] Cada integrante registra sus HH reales por fase; nadie registra horas de otro.
-- [x] Actualizar Gantt, riesgos y desviaciones.
-- [x] Adjuntar actas de reuniones y reflexiones individuales.
-- [x] Contrastar costos con cotizaciones; marcar los supuestos.
+- [ ] Cada integrante registra sus HH reales por fase; nadie registra horas de otro.
+- [ ] Actualizar Gantt, riesgos y desviaciones.
+- [ ] Adjuntar actas de reuniones y reflexiones individuales.
+- [ ] Contrastar costos con cotizaciones; marcar los supuestos.
 - **Hecho cuando:** el plan versus ejecución tiene fechas y respaldos, y ninguna hora es estimada sin decirlo.
-- **Evidencia:** `Registro_HH.csv` (230,35 h de cinco integrantes); `Reflexion_*.md` (cinco); `Bitacora_E4.md` con entradas del 10-12; `Acta_Ensayo.md`.
+- **Evidencia:** `Registro_HH.csv` (Jorge 88 h; faltan los otros cuatro); `Reflexion_Jorge.md`; `Bitacora_E4.md`.
 
 ### 2.5 Instalación desde cero y runbook (#9, #11)
 
-- [x] Un segundo integrante instala en una máquina o contenedor limpio siguiendo solo el README.
-- [x] Anotar cada fricción: comando, error, tiempo perdido y corrección.
-- [x] Ejecutar el runbook de respaldo y restauración con cronómetro.
-- [x] Ejecutar un incidente simulado y la rotación de claves.
-- [x] Medir el despliegue: meta ≤30 min (RNF-P02).
-- [x] Registrar el simulacro en `docs/operations/runbook.md` §11.
+- [ ] Un segundo integrante instala en una máquina o contenedor limpio siguiendo solo el README.
+- [ ] Anotar cada fricción: comando, error, tiempo perdido y corrección.
+- [ ] Ejecutar el runbook de respaldo y restauración con cronómetro.
+- [ ] Ejecutar un incidente simulado y la rotación de claves.
+- [ ] Medir el despliegue: meta ≤30 min (RNF-P02).
+- [ ] Registrar el simulacro en `docs/operations/runbook.md` §11.
 
 | Prueba | Operador | Fecha | Tiempo | Resultado | Fricción |
 | --- | --- | --- | ---: | --- | --- |
-| Instalación limpia | Diego (`ElPerroGuaton`) | 10-12-2026 | ~60 s | 91 ofertas, 89/91+91/91, E2E 2/2 | `DB_SSL_REQUIRE` y `SSL_REDIRECT` documentados |
-| Respaldo | Mauro (`mauromg18`) | 10-12-2026 | — | Cifrado y verificado | — |
-| Restauración (RTO ≤4 h) | Mauro (`mauromg18`) | 10-12-2026 | 0,188 s | 360 procesos, 3 supresiones | — |
-| Incidente y rotación | Mauro (`mauromg18`) | 10-12-2026 | — | Rotación de claves verificada | — |
+| Instalación limpia | | | | | |
+| Respaldo | | | | | |
+| Restauración (RTO ≤4 h) | | | | | |
+| Incidente y rotación | | | | | |
 
 - **Hecho cuando:** el segundo operador completa el recorrido sin ayuda del autor y las fricciones quedaron corregidas en la documentación.
-- **Evidencia:** `runbook.md` §9 bis; `evidencia/e2e_instalacion.json` (2/2 PASS, commit `93a478f`); `restauracion_postgresql.json`.
 
 ### 2.6 Evidencia de cierre SCI-01, SCI-02 y PROD-01 (#28)
 
@@ -203,30 +202,28 @@
 
 ### 2.7 Gates G0–G5 y decisión G1 (#21)
 
-- [x] Confirmar las definiciones de G0–G5 en `docs/release/gates.md`.
-- [x] Registrar G1 con la parte técnica en GO y lo humano en NO-GO con motivos.
-- [x] Firmar la decisión:
+- [ ] Confirmar las definiciones de G0–G5 en `docs/release/gates.md`.
+- [ ] Registrar G1 con la parte técnica en GO y lo humano en NO-GO con motivos.
+- [ ] Firmar la decisión:
 
 | Gate | Decisión | Fundamento | Responsable | Fecha |
 | --- | --- | --- | --- | --- |
 | G0 | | | | |
-| G1 | GO (parcial) | Validación T4 4/5, ensayo 14:35, HH registradas; falta fecha de defensa | Equipo (Jorge coordina) | 10-12-2026 |
+| G1 | | | | |
 | G2 | | | | |
 | G3 | | | | |
 | G4 | | | | |
 | G5 | | | | |
 
 - **Hecho cuando:** cada gate tiene decisión explícita y responsable, y ningún gate se marca GO por redacción.
-- **Evidencia:** `docs/release/gates.md` (decisión registrada con G1); `revision_gates.md` (tabla de decisión sin firmar, salvo G1).
 
 ### 2.8 Ensayo de la defensa (#18)
 
-- [x] Actualizar las láminas con `docs/E5/Actualizacion_v1.md`.
-- [x] Ensayar cronometrado con las cinco voces y demo de punta a punta.
-- [x] Probar la contingencia y el equipo real de la sala.
-- [x] Completar `docs/E5/Acta_Ensayo.md` con tiempos, incidencias y acuerdos.
+- [ ] Actualizar las láminas con `docs/E5/Actualizacion_v1.md`.
+- [ ] Ensayar cronometrado con las cinco voces y demo de punta a punta.
+- [ ] Probar la contingencia y el equipo real de la sala.
+- [ ] Completar `docs/E5/Acta_Ensayo.md` con tiempos, incidencias y acuerdos.
 - **Hecho cuando:** el acta existe, está firmada y la demo se ejecutó sin ayuda.
-- **Evidencia:** `Acta_Ensayo.md` (10-12-2026, 14:35, cinco voces, contingencia probada); láminas actualizadas con `Actualizacion_v1.md`. **Queda pendiente:** la fecha y sala oficial de la defensa con la docente.
 
 ---
 
