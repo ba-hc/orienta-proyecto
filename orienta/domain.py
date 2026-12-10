@@ -120,8 +120,13 @@ def compare(offer_a, offer_b, priorities):
             reason = "Unidad, período o ciclo diferentes: estos datos no son homologables."
         else:
             delta = abs(Decimal(a.value) - Decimal(b.value))
+            if delta == delta.to_integral_value():
+                shown = f"{int(delta):,}".replace(",", ".")
+            else:
+                shown = f"{delta.normalize():f}".replace(".", ",")
             reason = (
-                f"Diferencia factual: {delta:g} {a.unit}. Es un dato para conversar, sin veredicto."
+                f"Diferencia factual: {shown} {a.unit} ({a.period}). "
+                "Es un dato para conversar, sin veredicto."
             )
         rows.append(
             {"label": label, "priority": priorities.get(key), "a": a, "b": b, "reason": reason}

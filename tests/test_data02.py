@@ -466,6 +466,7 @@ class Data02SuggestionTests(TestCase):
     def params(self, **overrides):
         values = {key: str(value) for key, value in self.PROFILE.items()}
         values.update(overrides)
+        values["modo"] = "manual"
         return values
 
     def test_suggestion_view_requires_login(self):
@@ -473,15 +474,15 @@ class Data02SuggestionTests(TestCase):
         self.assertEqual(response.status_code, 302)
 
     def test_suggestion_view_form_without_params_has_no_results(self):
-        self.client.force_login(self.creator)
-        response = self.client.get("/ocupaciones/sugerencias/")
+        self.client.force_login(self.reviewer_a)
+        response = self.client.get("/ocupaciones/sugerencias/", {"modo": "manual"})
         self.assertContains(response, "Calcular afinidad")
-        self.assertContains(response, "no es RIASEC")
+        self.assertContains(response, "Modo de personal")
         self.assertNotContains(response, "Resultados")
 
     def test_suggestion_view_shows_traceable_results(self):
         self.load([("A", ["F1"], [1, 2, 3, 4, 5, 6])])
-        self.client.force_login(self.creator)
+        self.client.force_login(self.reviewer_a)
         response = self.client.get("/ocupaciones/sugerencias/", self.params())
         self.assertContains(response, "Carrera A")
         self.assertContains(response, "Evidencia A")
@@ -490,20 +491,20 @@ class Data02SuggestionTests(TestCase):
 
     def test_suggestion_view_accepts_comma_decimals(self):
         self.load([("A", ["F1"], [1, 2, 3, 4, 5, 6])])
-        self.client.force_login(self.creator)
+        self.client.force_login(self.reviewer_a)
         response = self.client.get("/ocupaciones/sugerencias/", self.params(R="1,0"))
         self.assertContains(response, "Carrera A")
 
     def test_suggestion_view_reports_ties(self):
         self.load([("T1", ["F3"], [2, 4, 6, 8, 10, 12]), ("T2", ["F4"], [2, 4, 6, 8, 10, 12])])
-        self.client.force_login(self.creator)
+        self.client.force_login(self.reviewer_a)
         response = self.client.get("/ocupaciones/sugerencias/", self.params())
         self.assertContains(response, "misma afinidad")
         self.assertContains(response, "(empate)")
 
     def test_suggestion_view_flat_profile_offers_manual_navigation(self):
         self.load([("A", ["F1"], [1, 2, 3, 4, 5, 6])])
-        self.client.force_login(self.creator)
+        self.client.force_login(self.reviewer_a)
         response = self.client.get(
             "/ocupaciones/sugerencias/", self.params(R=3, I=3, A=3, S=3, E=3, C=3)
         )
@@ -512,7 +513,7 @@ class Data02SuggestionTests(TestCase):
         self.assertNotContains(response, "Carrera A")
 
     def test_suggestion_view_rejects_non_numeric_input(self):
-        self.client.force_login(self.creator)
+        self.client.force_login(self.reviewer_a)
         for bad in ("abc", "", "nan", "inf"):
             response = self.client.get("/ocupaciones/sugerencias/", self.params(R=bad))
             self.assertNotContains(response, "Resultados")
@@ -524,7 +525,7 @@ class Data02SuggestionTests(TestCase):
 
     def test_suggestion_view_hides_pending_and_medium_mappings(self):
         self.load([("A", ["F1"], [1, 2, 3, 4, 5, 6])], approve=False)
-        self.client.force_login(self.creator)
+        self.client.force_login(self.reviewer_a)
         pending = self.client.get("/ocupaciones/sugerencias/", self.params())
         self.assertNotContains(pending, "Carrera A")
         self.assertContains(pending, "No hay sugerencias")

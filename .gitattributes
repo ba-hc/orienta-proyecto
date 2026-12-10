@@ -8,3 +8,4 @@
 docs/identidad/** -text -diff
 *.json eol=lf
 docs/antecedentes/** -text
+data/*.txt eol=lf
