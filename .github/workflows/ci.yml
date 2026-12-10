@@ -123,3 +123,68 @@ jobs:
       - name: Detener
         if: always()
         run: docker compose down -v
+
+  # QA-01: recorrido E2E real en Chromium, Firefox y WebKit (escritorio y 360 px) sobre
+  # PostgreSQL, más auditoría axe. La evidencia queda como artefacto y en el resumen.
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: orienta
+          POSTGRES_USER: orienta
+          POSTGRES_PASSWORD: orienta-ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U orienta -d orienta"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DJANGO_ENV: ci
+      DATABASE_URL: postgres://orienta:orienta-ci@localhost:5432/orienta
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: Instalar dependencias y navegadores
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m playwright install --with-deps chromium firefox webkit
+      - name: Preparar base y catálogo
+        run: |
+          python herramientas/inicializar.py
+          python manage.py migrate --noinput
+          python herramientas/importar_catalogo.py data/catalogo_udec_2027.json --aplicar
+          python herramientas/enriquecer_catalogo.py --aplicar
+      - name: Levantar servidor
+        run: |
+          gunicorn orienta.wsgi:application --bind 127.0.0.1:19039 --workers 2 --threads 8 --daemon
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:19039/health/ready/ && break; sleep 1; done
+      - name: E2E Chromium, Firefox y WebKit
+        run: python herramientas/e2e_navegadores.py --navegadores chromium,firefox,webkit --salida e2e_ci.json
+      - name: Auditoría axe
+        run: |
+          npm install --silent --prefix .runtime/qa axe-core@4.14.1
+          python herramientas/auditar_web.py
+      - name: Resumen de evidencia
+        if: always()
+        run: |
+          echo "### E2E ($GITHUB_SHA)" >> "$GITHUB_STEP_SUMMARY"
+          python -c "import json;[print(f\"- {r['engine']} {r['version']} @ {r['width']} px: {r['status']} ({r['seconds']} s)\") for r in json.load(open('evidencia/e2e_ci.json'))]" >> "$GITHUB_STEP_SUMMARY" || true
+          echo "### Axe" >> "$GITHUB_STEP_SUMMARY"
+          python -c "import json;d=json.load(open('evidencia/auditoria_web.json'));print(f\"- {len(d['results'])} pantallas, {sum(len(r['violations']) for r in d['results'])} violaciones\")" >> "$GITHUB_STEP_SUMMARY" || true
+          cat evidencia/e2e_ci.json || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencia-e2e
+          path: |
+            evidencia/e2e_ci.json
+            evidencia/auditoria_web.json
+            evidencia/navegador/

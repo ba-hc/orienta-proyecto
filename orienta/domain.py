@@ -6,6 +6,7 @@ from decimal import Decimal
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from django.conf import settings
 from django.db import transaction
+from django.utils import timezone
 from .models import InterestResponse, Process, RiasecResult
 from .riasec import (
     INSTRUMENT_VERSION as RIASEC_INSTRUMENT_VERSION,
@@ -215,11 +216,25 @@ def finalize_riasec_attempt(process: Process, idempotency_key: str | None = None
         locked.pk, answers, scored.instrument_version, scored.scoring_version
     )
 
-    existing = RiasecResult.objects.filter(process=locked).first()
+    existing = RiasecResult.objects.select_for_update().filter(process=locked).first()
     if existing:
         if existing.idempotency_key == key:
             return existing
-        raise RiasecValidationError("El intento ya fue finalizado con otro conjunto de respuestas.")
+        # RF-12: el estudiante editó respuestas ya completas. El perfil se recalcula en la
+        # misma transacción para que respuestas y resultado nunca queden desalineados.
+        existing.instrument_version = scored.instrument_version
+        existing.scoring_version = scored.scoring_version
+        existing.idempotency_key = key
+        existing.score_r = scored.scores["R"]
+        existing.score_i = scored.scores["I"]
+        existing.score_a = scored.scores["A"]
+        existing.score_s = scored.scores["S"]
+        existing.score_e = scored.scores["E"]
+        existing.score_c = scored.scores["C"]
+        existing.ties = [list(group) for group in scored.ties]
+        existing.computed_at = timezone.now()
+        existing.save()
+        return existing
 
     return RiasecResult.objects.create(
         process=locked,

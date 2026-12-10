@@ -309,7 +309,14 @@ def interests(request):
                 if form.cleaned_data.get(f"item_{item_id}") is not None
             }
             try:
-                save_riasec_progress(process, partial_map)
+                with transaction.atomic():
+                    total = save_riasec_progress(process, partial_map)
+                    # Si ya había perfil, editar y guardar «parcial» también lo recalcula.
+                    if (
+                        total == len(EXPECTED_ITEMS)
+                        and RiasecResult.objects.filter(process=process).exists()
+                    ):
+                        finalize_riasec_attempt(process)
             except RiasecValidationError:
                 return render(
                     request,
@@ -324,8 +331,10 @@ def interests(request):
             item_id: form.cleaned_data[f"item_{item_id}"] for item_id in sorted(EXPECTED_ITEMS)
         }
         try:
-            save_riasec_progress(process, complete_map)
-            finalize_riasec_attempt(process)
+            # Guardar y puntuar en una sola transacción: o cambian ambos o ninguno.
+            with transaction.atomic():
+                save_riasec_progress(process, complete_map)
+                finalize_riasec_attempt(process)
         except RiasecValidationError:
             return render(
                 request,
