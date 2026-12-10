@@ -69,3 +69,11 @@ HEAD al inicio: 93a478f. HEAD al cierre: 93a478f (sin commit; trabajo en el árb
 - Clon + venv + deps ~18 s; migraciones + catálogo + enriquecimiento 91 ofertas (89/91+91/91); despliegue Docker `env=prod`, `/health/` 200, `check --deploy` sin issues; E2E chromium 2/2 PASS (commit `93a478f`).
 - Despliegue medido ~60 s (meta RNF-P02 ≤30 min).
 - Evidencia: `runbook.md` §9 bis y `evidencia/e2e_instalacion.json`.
+
+## 11. Commit, push y merge (cierre de la sesión)
+
+- Commit `63499d7` «docs(REL-01, DATA-01, SCI-04, ACA-02/03/04/06): cierre de Fase 0 y paquete de ejecución» (77 archivos, +1975/-128).
+- `main` protegida (requiere `verificar`): push por rama `docs/cierre-fase0-paquete-ejecucion` + PR #42.
+- CI del PR: `verificar`, `sqlite`, `docker` y `e2e` en `pass`.
+- `gh pr merge 42 --merge`: `MERGED` 2026-12-10T23:17:09Z, merge commit `1d8a1cd`.
+- `main` actualizada a `1d8a1cd` (fast-forward); árbol limpio.
