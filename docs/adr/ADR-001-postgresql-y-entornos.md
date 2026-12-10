@@ -47,3 +47,7 @@ La propuesta de `825e3b1` no pasaba la CI y se corrigió antes de fusionar:
 
 - `tests/test_entornos.py`: prod sin secreto, secreto corto, clave de cifrado de largo inválido, SQLite o sin base, sin hosts, entorno desconocido, `check --deploy` sin advertencias y variante `*_FILE`.
 - Local (10-12-2026, PostgreSQL 16.x): suite completa en verde, `migrate orienta zero` y vuelta, y 91 ofertas importadas.
+
+## Nota posterior (10-12-2026, ENG-03)
+
+Compose y la CI pasan a **PostgreSQL 17**. Respaldar y restaurar dentro de la imagen exige que `pg_dump`/`pg_restore` tengan la misma versión mayor que el servidor, y la imagen trae el cliente 17 de Debian trixie. Un servidor gestionado debe usar la misma versión mayor que la imagen, o instalar el cliente que le corresponda. La suite también pasó localmente sobre PostgreSQL 16.
