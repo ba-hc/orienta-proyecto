@@ -15,14 +15,14 @@ Primera release desplegable. La validación de usuarios y el lanzamiento comerci
 ### Seguridad y privacidad (ENG-02)
 - Consentimiento versionado con tramo de edad; los menores de 14 solo entran por invitación con autorización del representante.
 - Límite de intentos persistente (HMAC), TOTP obligatorio para el personal, exportación de datos propios, retención, lápidas de supresión y rotación de claves.
-- Logs sin PII y cabeceras COOP, CORP y Permissions-Policy. DPIA y matriz ASVS 5.0.
+- Logs sin PII ni tokens de invitación y cabeceras COOP, CORP y Permissions-Policy. DPIA y matriz ASVS 5.0.
 
 ### Operación (ENG-01, ENG-03)
 - Configuración por entorno con falla cerrada, PostgreSQL, imagen Docker sin privilegios y compose con worker.
 - Cola durable con reintentos y DLQ, `/health/ready/`, métricas Prometheus, alertas, respaldos cifrados y restauración que reaplica supresiones. Runbook.
 
 ### Calidad (QA-01)
-- CI: `verificar` (PostgreSQL 17, rollback de esquema, `check --deploy`), `sqlite`, `docker` (build, release, respaldo, restauración) y `e2e` (Chromium, Firefox y WebKit; axe).
+- CI: `verificar` (PostgreSQL 17, rollback de esquema, `check --deploy`), `sqlite`, `docker` (build, release, respaldo, restauración) y `e2e` (Chromium, Firefox y WebKit; recorrido del estudiante y del panel institucional; axe).
 - Matriz de los 21 RNF con SHA, fecha, entorno y veredicto; carga de 50 y 200 sesiones en PostgreSQL; SBOM y `pip-audit`.
 
 ### Documentación
