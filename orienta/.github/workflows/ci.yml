@@ -1,0 +1,64 @@
+name: CI - PostgreSQL y Verificacion
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-postgres:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: orienta_ci
+          POSTGRES_USER: orienta_ci_user
+          POSTGRES_PASSWORD: orienta_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DJANGO_ENV: ci
+      DJANGO_SECRET_KEY: ci-testing-secret-key-not-for-production-use-123456
+      DJANGO_DEBUG: "False"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
+      DATABASE_URL: postgres://orienta_ci_user:orienta_ci_password@localhost:5432/orienta_ci
+
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          if [ -f requirements-dev.txt ]; then pip install -r requirements-dev.txt; fi
+
+      - name: Verificar migraciones y probar rollback en PostgreSQL
+        run: |
+          python manage.py makemigrations --check --dry-run
+          python manage.py migrate --noinput
+          python manage.py migrate orienta 0001 --noinput
+          python manage.py migrate --noinput
+
+      - name: Verificar despliegue (check --deploy)
+        run: |
+          DJANGO_ENV=prod DJANGO_SECRET_KEY=ci-deploy-check-key-at-least-50-chars-long-000000 DATABASE_URL=postgres://orienta_ci_user:orienta_ci_password@localhost:5432/orienta_ci python manage.py check --deploy
+
+      - name: Ejecutar suite de pruebas
+        run: |
+          python manage.py test
