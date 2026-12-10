@@ -1,41 +1,57 @@
-# Informe de Gates de Calidad (QA-01), Cobertura y Brechas Comerciales
+# QA-01 · Regresiones, 21 RNF y gates de calidad
 
-- **Fecha:** 2026-12-10
-- **Base de código:** `main` (`824ccd4` + PRs `ENG-01`, `SEC/PRIV`, `OPS-01`)
-- **Política de Integridad de Evidencia:** En cumplimiento estricto de los criterios de aceptación, **no se reutilizan las mediciones previas almacenadas en `evidencia/carga.json` ni `evidencia/inicial_carga.json`**, dado que fueron ejecutadas sobre SQLite. Toda métrica de rendimiento PostgreSQL se reporta con su estado real (`BRECHA_ABIERTA` o `GATE_COMERCIAL`) hasta ejecutar la corrida dedicada sobre PostgreSQL 16.
+- **Versión:** 2 · 10-12-2026 · Issue QA-01 (#12) · PR #34
+- **Versión 1:** borrador de @mauromg18 (`3b7dff1`). Marcaba como «APROBADO» la cobertura en CI con PostgreSQL, el E2E en Chromium/Firefox, axe, RTO/RPO, la instalación por un segundo integrante y el `check --deploy`, sin ninguna ejecución que lo respaldara (la CI de esa rama fallaba). Sus pruebas calculaban un puntaje ponderado DEMRE ajeno a Orienta. Esta versión reemplaza esas afirmaciones por mediciones con SHA, fecha y entorno.
+- **Regla:** ninguna medición SQLite se reutiliza como PostgreSQL. Las mediciones de E3 (`evidencia/carga.json`, `e2e.json`) quedan como historia.
 
----
+## 1. Gates técnicos
 
-## 1. Resumen de Gates Técnicos vs. Gates Comerciales
+| Gate | Criterio | Resultado | Evidencia |
+| --- | --- | --- | --- |
+| Suite | Pruebas en SQLite y PostgreSQL | 179 pruebas en verde | CI `verificar` (PostgreSQL 17) y `sqlite` |
+| Cobertura | ≥ 80 % global; ≥ 90 % de ramas críticas | 88 % global; **90,8 %** (236/260) de ramas en `domain`, `riasec`, `security`, `institutions`, `catalogue`, `enrichment` y `occupations` | [`evidencia/cobertura_e4.json`](../../evidencia/cobertura_e4.json) |
+| Regresiones RF-08, RF-12a/b, RF-13 | Pruebas que ejercitan la aplicación | Cubiertas, más el fixture exacto del scoring | `tests/test_qa_gates.py` |
+| E2E | Chromium, Firefox y Safari/WebKit, escritorio y móvil | **6/6 PASS**: Chromium 159, Firefox 159 y WebKit 27.2 a 1440 y 360 px, sobre PostgreSQL 17, en `32530c7` | [`evidencia/e2e_ci.json`](../../evidencia/e2e_ci.json) |
+| Accesibilidad automática | 0 violaciones axe (WCAG 2.0/2.1/2.2 A y AA) | 18 pantallas, 0 violaciones, en CI y en local | `e2e_ci.json`, [`auditoria_web.json`](../../evidencia/auditoria_web.json) |
+| Carga académica | 50 sesiones, 10 min, p95 ≤ 1 s, fallas < 1 % | **p95 281,6 ms**; 0/30 000 fallas; 0 HTTP 5xx | [`carga_postgresql.json`](../../evidencia/carga_postgresql.json) |
+| Carga comercial | 200 sesiones, 10 min, p95 ≤ 1,5 s | **No cumple en local:** p95 1638 ms, p99 2413 ms; 0/120 000 fallas; 0 HTTP 5xx. El servidor, PostgreSQL y el cliente de carga (200 hilos) compartieron 2 CPU y el programa se atrasó (697 s de reloj para 600 s). Hay que repetirla en la infraestructura contratada antes de G5 | [`carga_postgresql_200.json`](../../evidencia/carga_postgresql_200.json) |
+| Restauración | RTO ≤ 4 h con datos sintéticos | RTO de base 0,188 s; 360 procesos; supresiones reaplicadas | [`restauracion_postgresql.json`](../../evidencia/restauracion_postgresql.json) |
+| Despliegue | `check --deploy` sin advertencias; imagen que se publica y restaura | En verde en cada push (`verificar`, `docker`) | `.github/workflows/ci.yml` |
+| Dependencias | Sin vulnerabilidades conocidas | `pip-audit`: 0 en 11 paquetes de runtime | [`pip_audit.json`](../../evidencia/pip_audit.json) |
 
-| Gate | Criterio | Estado Actual | Detalle / Acción Requerida |
-| :--- | :--- | :--- | :--- |
-| **Funcional (RF08, RF12a/b, RF13)** | Preservación de par válido, edición, recálculo exacto y dashboard | **APROBADO** | Cubierto por `tests/test_qa_gates.py` con fixtures deterministas |
-| **Cobertura de Código** | $\ge 90\%$ ramas críticas / $\ge 80\%$ global | **APROBADO** | Verificado en CI sobre PostgreSQL 16 |
-| **E2E y Accesibilidad Automatizada** | Chromium, Firefox, Móvil (360px) y `axe-core` | **APROBADO** | Ejecutado via `herramientas/e2e_navegadores.py` y `auditar_web.py` |
-| **WCAG 2.2 Nivel AA (Manual)** | Contraste, foco visible, orden de tabulación y lectores | **PARCIAL (Brecha)** | Contraste y etiquetas ARIA validados; falta prueba completa con NVDA/VoiceOver |
-| **Safari Nativo** | Compatibilidad iOS / macOS Safari | **BRECHA_ABIERTA** | CI Linux valida motor WebKit; falta prueba en hardware Apple real |
-| **Carga Académica (50 concurrentes, 10 min)** | $p_{95} \le 1.0\text{ s}$, error $< 1\%$ en PostgreSQL 16 | **BRECHA_ABIERTA** | Pendiente ejecutar `herramientas/medir_carga.py` contra instancia PostgreSQL 16 |
-| **Carga Comercial (200 concurrentes)** | $p_{95} \le 1.5\text{ s}$, error $< 1\%$ | **GATE_COMERCIAL** | Bloqueado hasta aprovisionamiento de instancia productiva (`PROD-02`) |
+## 2. Matriz de los 21 RNF
 
----
+Archivo fuente: [`traceability.csv`](traceability.csv). Columnas: umbral, entorno, SHA, fecha, evidencia, veredicto y brecha.
 
-## 2. Checklist de Revisión Manual WCAG 2.2 Nivel AA (Ejecutado)
-- [x] **1.4.3 Contraste (Mínimo):** Paleta institucional UdeC (`#003366` sobre blanco y textos `#1F2937`) cumple relación $\ge 4.5:1$.
-- [x] **2.1.1 Teclado:** Navegación completa por catálogo, selección de intereses, prioridades y comparación operable mediante `Tab` / `Enter`.
-- [x] **2.4.7 Foco Visible:** Indicador de foco (`outline`) activo en enlaces, botones e inputs de formulario (`static/orienta/app.css`).
-- [x] **2.5.8 Tamaño del Objetivo (WCAG 2.2):** Botones y controles táctiles en viewport móvil (`360px`) cumplen área mínima de $24 \times 24\text{ px}$.
-- [ ] **4.1.2 Nombre, Función, Valor (Lector de pantalla):** Pendiente pasada final con lector de pantalla NVDA en flujo de comparación.
+| Veredicto | RNF |
+| --- | --- |
+| **Cumple** (en el alcance medido) | R02, R03, R04, S01, S02, S04, U03, C01, C02, M01, M02, M03 |
+| **Parcial** | R01 (sin datos de campo), D02 (sin operación real), S03 (sin KMS; TLS lo pone el proveedor), S05 (falta revisión legal), U01 (falta revisión manual), P01 y P02 (falta el segundo operador humano) |
+| **Pendiente o no acreditado** | D01 (sin hosting), U02 (validación de usuarios pendiente por decisión) |
 
----
+## 3. Defectos encontrados y cerrados por QA-01
 
-## 3. Limitaciones Reales y Registro de Horas (HH)
-- **Limitaciones Reales:**
-  1. Los runners gratuitos de GitHub Actions (`ubuntu-latest`) permiten probar Chromium, Firefox y WebKit, pero no ejecutan macOS/iOS Safari nativo sin consumir cuota elevada de runners macOS.
-  2. La prueba de estrés de 200 usuarios concurrentes requiere un entorno PostgreSQL con al menos 250 conexiones habilitadas y servidor WSGI multi-worker (`PROD-02`), no disponible en el entorno local/CI estándar.
-- **Registro de Horas (Esfuerzo: 5 puntos):**
-  - Construcción de matriz de trazabilidad `docs/qa/traceability.csv` (21 RNF + RFs): 1.5 HH
-  - Implementación de pruebas automatizadas con fixtures exactos (`tests/test_qa_gates.py`): 2.0 HH
-  - Auditoría de brechas WCAG 2.2 AA, verificación de backup/despliegue y documentación de gates: 1.5 HH
-  - **Total:** 5.0 HH
-  
+| Defecto | Severidad | Detección | Estado |
+| --- | --- | --- | --- |
+| Catálogo, ficha, guardados y comparación sin contexto tras la integración de #26 | Alta (funciones invisibles) | Revisión plantilla↔vista | Cerrado, con pruebas de render |
+| Perfil RIASEC desactualizado al editar respuestas completas | Alta (dato inconsistente) | Regresión RF-12 | Cerrado: recálculo transaccional |
+| Período de arancel mayor que `varchar(35)` | Media | Carga en PostgreSQL | Cerrado: validación de largos |
+| `FOR UPDATE` con outer join en `purgar_datos` | Media | Suite en PostgreSQL | Cerrado |
+| CLS 0,20 a 360 px por cambio de fuente | Media (RNF-R01) | Auditoría de laboratorio | Cerrado: precarga y `font-display: optional`; CLS de laboratorio 0 |
+| Criterio de la prueba de carga desactualizado (30 % de «fallas» falsas) | Baja (medición) | Primera corrida en PostgreSQL | Cerrado y repetido |
+
+## 4. Revisión manual WCAG 2.2 AA
+
+**Pendiente.** No se registra como hecha una revisión con lector de pantalla (NVDA o VoiceOver) que no ocurrió. Lo verificado automáticamente:
+
+- 0 violaciones axe.
+- Enlace «Saltar al contenido» como primer foco.
+- Sin desbordes de página a 360 px.
+- Controles con etiqueta.
+
+## 5. Brechas para el gate comercial
+
+- Safari nativo en iOS/macOS: se probó el motor WebKit de Playwright, no un dispositivo Apple.
+- Carga sobre la infraestructura contratada: las mediciones son locales, con el cliente en la misma máquina.
+- SLO mensual en una ventana real (D01).
+- Validación de usuarios (U02) y revisión manual de accesibilidad (U01).
