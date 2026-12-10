@@ -8,12 +8,46 @@ Proyecto Informático, Grupo 9, DIICC, Universidad de Concepción. Repositorio i
 
 | Ámbito | Estado | Detalle |
 | --- | --- | --- |
-| Software | **Listo para producción con datos sintéticos** (release `v1.0.0`) | CI en verde: PostgreSQL 17, Docker, E2E en Chromium, Firefox y WebKit ([QA](docs/qa/QA_Gates_Report.md)) |
-| Validación con usuarios | **Pendiente** | Protocolo listo en [docs/E4/validacion.md](docs/E4/validacion.md) |
-| Validación psicométrica chilena | Bloqueada | SCI-03 |
+| Software | **Listo para producción con datos sintéticos** (release [`v1.0.0`](https://github.com/ba-hc/orienta-proyecto/releases/tag/v1.0.0), [notas](docs/release/notas_v1.0.0.md)) | CI en verde en `main`: PostgreSQL 17, SQLite, Docker y E2E del estudiante y del panel institucional en Chromium, Firefox y WebKit ([QA](docs/qa/QA_Gates_Report.md)) |
+| Validación con usuarios | **Pendiente** por decisión del coordinador | Protocolo listo en [docs/E4/validacion.md](docs/E4/validacion.md) ([#15](https://github.com/ba-hc/orienta-proyecto/issues/15)) |
+| Validación psicométrica chilena | Bloqueada | SCI-03 ([#4](https://github.com/ba-hc/orienta-proyecto/issues/4)) |
 | Lanzamiento comercial y datos reales | **NO-GO** | [Gates G0–G5](docs/release/gates.md) y [checklist legal](docs/commercial/legal-checklist.md), sin aprobaciones profesionales |
 
 Mientras los gates G3 y G4 sigan cerrados, **no se cargan datos personales reales**.
+
+## Qué falta
+
+El código de la v1.0.0 está terminado. Lo pendiente depende de personas, de asesoría o de una infraestructura que aún no existe, y está detallado en cada issue.
+
+**Entrega académica E4/E5 (equipo)**
+
+- Validación con usuarios ([#15](https://github.com/ba-hc/orienta-proyecto/issues/15)). El commit con resultados está en la rama `Diego`, sin integrar.
+- Horas reales, actas, bitácora y reflexiones ([#16](https://github.com/ba-hc/orienta-proyecto/issues/16)).
+- Aprobación cruzada del SRS y de los ADR ([#14](https://github.com/ba-hc/orienta-proyecto/issues/14)) y revisión de cada capítulo del informe por su autor ([#17](https://github.com/ba-hc/orienta-proyecto/issues/17)).
+- Ensayo de la defensa con acta ([#18](https://github.com/ba-hc/orienta-proyecto/issues/18)).
+- Instalación desde cero y uso del runbook por un segundo integrante ([#9](https://github.com/ba-hc/orienta-proyecto/issues/9), [#11](https://github.com/ba-hc/orienta-proyecto/issues/11)) y revisor registrado de SCI-04 ([#28](https://github.com/ba-hc/orienta-proyecto/issues/28)).
+- Confirmar las definiciones G0–G5 y registrar la decisión G1 ([#21](https://github.com/ba-hc/orienta-proyecto/issues/21)).
+
+**Para vender ([#19](https://github.com/ba-hc/orienta-proyecto/issues/19), [#20](https://github.com/ba-hc/orienta-proyecto/issues/20))**
+
+- Acuerdo de titularidad entre los cinco integrantes y vehículo legal para facturar.
+- Consulta a O*NET sobre si el cálculo del perfil y las sugerencias requieren la Developer License.
+- Revisión legal del aviso de privacidad, los términos, la DPIA, el contrato y el anexo de tratamiento.
+- Hosting con TLS en la región decidida, pentest y segundo operador.
+- Validación de la oferta y del precio con establecimientos reales.
+- Validación psicométrica en Chile ([#4](https://github.com/ba-hc/orienta-proyecto/issues/4)).
+
+**Técnico, con la infraestructura contratada ([#12](https://github.com/ba-hc/orienta-proyecto/issues/12))**
+
+- Repetir la carga de 200 sesiones, con el cliente en otra máquina.
+- Medir el SLO de 99,5 % mensual en una ventana real.
+- Revisión manual con lector de pantalla.
+
+**Datos ([#5](https://github.com/ba-hc/orienta-proyecto/issues/5), [#6](https://github.com/ba-hc/orienta-proyecto/issues/6))**
+
+- Duración de carrera: hay 3 de 91 ofertas.
+- Puntajes RIASEC de O*NET por ocupación y mapping del catálogo nacional.
+- Cotejo humano del extracto de aranceles contra el decreto en PDF.
 
 ## Qué hace
 
@@ -72,6 +106,7 @@ Abrir http://127.0.0.1:19039/acceso/. En `dev` se usa SQLite salvo que definas `
 .venv/bin/coverage run --branch --source=orienta manage.py test tests --noinput && .venv/bin/coverage report
 DJANGO_ENV=ci DATABASE_URL=postgres://… .venv/bin/python manage.py test tests --noinput   # misma suite en PostgreSQL
 .venv/bin/python herramientas/e2e_navegadores.py --navegadores chromium,firefox,webkit
+.venv/bin/python herramientas/e2e_institucional.py --navegadores chromium,firefox,webkit
 .venv/bin/python herramientas/medir_carga.py --postgres postgres://usuario:clave@host/postgres --usuarios 50
 ORIENTA_SIMULACRO_ADMIN_URL=postgres://… .venv/bin/python herramientas/simulacro_restauracion_pg.py
 ```
@@ -81,7 +116,7 @@ La [CI](https://github.com/ba-hc/orienta-proyecto/actions) ejecuta cuatro jobs:
 - `verificar` (obligatorio en `main`): análisis, suite y cobertura sobre PostgreSQL 17, rollback de esquema, importación y `check --deploy`.
 - `sqlite`.
 - `docker`: build, release, cola, respaldo, restauración y alertas.
-- `e2e`: tres motores × 360 y 1440 px, más axe.
+- `e2e`: recorrido del estudiante en tres motores a 360 y 1440 px, recorrido del panel institucional en tres motores, y axe.
 
 La matriz de los 21 RNF con SHA, fecha y entorno está en [docs/qa/traceability.csv](docs/qa/traceability.csv).
 
@@ -96,7 +131,7 @@ La matriz de los 21 RNF con SHA, fecha y entorno está en [docs/qa/traceability.
 | Privacidad y seguridad | [DPIA](docs/privacy/DPIA_Inventario_Bases_Juridicas.md) · [ASVS 5.0](docs/security/ASVS_5_L2.md) · [matriz de roles](docs/product/Matriz_Roles.md) |
 | Operación | [Runbook](docs/operations/runbook.md) |
 | Comercial y legal | [Checklist legal](docs/commercial/legal-checklist.md) · [oferta](docs/commercial/offer.md) · [costos](docs/commercial/modelo_costos.md) · [onboarding](docs/commercial/onboarding_y_soporte.md) |
-| Release | [Gates G0–G5](docs/release/gates.md) · [SBOM](docs/release/sbom-runtime.cdx.json) · [CHANGELOG](CHANGELOG.md) |
+| Release | [Notas v1.0.0](docs/release/notas_v1.0.0.md) · [Gates G0–G5](docs/release/gates.md) · [SBOM](docs/release/sbom-runtime.cdx.json) · [CHANGELOG](CHANGELOG.md) |
 | Defensa E5 | [docs/E5](docs/E5/README.md) · [cambios desde las láminas](docs/E5/Actualizacion_v1.md) |
 | Instrumento | [instrument.md](docs/science/instrument.md) · [manual técnico](docs/science/technical-manual.md) · [protocolo SCI-03](docs/science/protocol.md) |
 | Ocupaciones (DATA-02) | [DATA-02-implementation.md](docs/DATA-02-implementation.md) |
