@@ -62,7 +62,9 @@ def validate_rows(rows) -> list[dict]:
             or row.get("unit") != rule["unit"]
             or not low <= value <= high
             or not row.get("period")
+            or len(row["period"]) > 35
             or not row.get("title")
+            or len(row["title"]) > 180
             or not row.get("method")
             or len(row.get("sha256", "")) != 64
             or key in seen

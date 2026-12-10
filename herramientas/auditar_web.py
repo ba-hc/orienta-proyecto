@@ -30,6 +30,8 @@ with sync_playwright() as p:
         assert keyboard_skip == "Saltar al contenido"
         page.locator("#id_alias").fill("axe_" + secrets.token_hex(6))
         page.locator("#id_password").fill(secrets.token_urlsafe(20))
+        page.locator("#id_age_band").select_option("18+")
+        page.locator("#id_accept_privacy").check()
         page.get_by_role("button", name="Crear mi proceso", exact=True).click()
         for route in (
             "/",
@@ -38,6 +40,9 @@ with sync_playwright() as p:
             "/catalogo/",
             "/guardados/",
             "/comparar/",
+            "/ocupaciones/sugerencias/",
+            "/privacidad/",
+            "/terminos/",
         ):
             page.goto("http://127.0.0.1:19039" + route)
             page.evaluate("document.fonts.ready")

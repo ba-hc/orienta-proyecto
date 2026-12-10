@@ -70,6 +70,7 @@ class EnrichmentTests(TestCase):
             lambda r: r.update(url="https://example.org/x.pdf"),
             lambda r: r.update(unit="UF"),
             lambda r: r.update(period=""),
+            lambda r: r.update(period="x" * 36),  # Datum.period es varchar(35) en PostgreSQL
             lambda r: r.update(sha256="0" * 64),
         ):
             rows = copy.deepcopy(self.rows)

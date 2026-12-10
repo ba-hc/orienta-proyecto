@@ -41,7 +41,7 @@ class Command(BaseCommand):
             self.stdout.write(f"Validación en seco (sin cambios): {counts}")
             return
         with transaction.atomic():
-            for user in inactive.select_for_update():
+            for user in inactive.select_for_update(of=("self",)):
                 record_tombstone(user)
                 user.delete()
             audits.delete()
