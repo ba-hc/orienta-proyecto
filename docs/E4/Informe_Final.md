@@ -184,7 +184,7 @@ Los cuatro PR de ENG-01/02/03 y QA-01 que llegaron fallando la CI se corrigieron
 | --- | --- | --- |
 | Suite Django | 181 pruebas en SQLite y en PostgreSQL | Alcance versionado |
 | Cobertura | 88 % global; 90,8 % de ramas en módulos críticos | No mide la calidad de los casos |
-| E2E (CI) | 6/6 PASS: Chromium 159, Firefox 159, WebKit 27.2 × 1440/360 px, PostgreSQL 17 ([evidencia](../../evidencia/e2e_ci.json)); regenerado sobre `93a478f` ([e2e.json](../../evidencia/e2e.json)) | Navegadores de la CI; no Safari en hardware Apple |
+| E2E (CI) | 6/6 PASS: Chromium 159, Firefox 159, WebKit 27.2 × 1440/360 px, PostgreSQL 17 ([evidencia](../../evidencia/e2e_ci.json)) | Navegadores de la CI; no Safari en hardware Apple |
 | Accesibilidad | 18 pantallas, 0 violaciones axe 4.14.1 | No reemplaza un lector de pantalla ni la revisión manual WCAG 2.2 |
 | Carga | Ver §4.4 ([50](../../evidencia/carga_postgresql.json), [200](../../evidencia/carga_postgresql_200.json)) | Local, sintético |
 | Restauración | RTO 0,188 s, 360 procesos, 3 supresiones reaplicadas ([evidencia](../../evidencia/restauracion_postgresql.json)) | No incluye aprovisionamiento ni decisión humana |
@@ -205,7 +205,7 @@ La matriz de los 21 RNF, con umbral, entorno, SHA, fecha, evidencia y veredicto,
 
 ### 5.3 Validación con usuarios
 
-**Realizada el 10-12-2026.** Cinco sesiones con personas adultas externas al equipo (P01–P05), cinco tareas T1–T5 y consentimiento registrado; 25 registros en [`validacion_usuarios.csv`](validacion_usuarios.csv). Tasa de finalización 96 %; tasa de éxito sin ayuda 84 %; **T4 (comparación) sin ayuda 4/5 = 80 %**, que cumple el criterio RNF-U02 (≥4/5). P05 completó la comparación con asistencia. La validación acredita usabilidad y comprensión, no validez psicométrica del perfil (SCI-03 sigue pendiente). Detalle y brechas en [validación](validacion.md) §9.
+**Pendiente.** El protocolo de [validación](validacion.md) define cinco tareas, consentimiento y la regla de decisión (4/5 para RNF-U02). Este informe no usa resultados de sesiones: por decisión del coordinador, la validación de usuarios queda pendiente y se completará con sesiones reales con personas adultas externas al equipo. Las pruebas automatizadas, la E2E y la encuesta de E1 no son validación de usabilidad.
 
 ## 6. Economía y ética
 
@@ -216,7 +216,7 @@ La matriz de los 21 RNF, con umbral, entorno, SHA, fecha, evidencia y veredicto,
 - **Precio de venta** (BIZ-02): CLP 6.000–8.000 por estudiante al año, con un mínimo de CLP 450.000. Es una **hipótesis**.
 - **Lectura:** la infraestructura no es la barrera. Las horas de soporte, la asesoría legal y la validación psicométrica no están cotizadas.
 
-**Registrado (ACA-04):** las HH reales de los cinco integrantes (Jorge 88, Benjamín 37,17, Mauro 37,67, Diego 32,17, Lucas 35,34; total 230,35 h), con detalle por bloque en [`gestion/Registro_HH.csv`](gestion/Registro_HH.csv). Detalle en [Costos E4](gestion/Costos.md).
+**Pendiente (ACA-04):** las HH reales de cuatro integrantes, sin las cuales no se calcula la variación plan versus ejecución. Detalle en [Costos E4](gestion/Costos.md).
 
 ### 6.2 Ética, legalidad y responsabilidad
 
@@ -247,10 +247,11 @@ El [runbook](../operations/runbook.md) cubre:
 - Alertas con umbrales y webhook.
 - Respaldo y restauración, incidentes por severidad, rotación de secretos y baja de establecimientos.
 
-La continuidad es **técnicamente reproducible**: la CI reconstruye, publica, respalda y restaura la imagen en cada push. Un segundo operador (Diego) ejecutó la instalación limpia y el runbook completo con cronómetro: despliegue ~60 s (meta RNF-P02 ≤30 min), 91 ofertas, 89/91+91/91, `check --deploy` sin issues y E2E 2/2 (runbook §9 bis).
+La continuidad es **técnicamente reproducible**: la CI reconstruye, publica, respalda y restaura la imagen en cada push.
 
 **Pendiente:**
 
+- Un segundo operador ejecuta el runbook con cronómetro (RNF-P01/P02).
 - Titulares de guardia y custodios de claves.
 - Hosting contratado, para medir el SLO mensual (RNF-D01).
 
@@ -267,12 +268,11 @@ La integración final también mostró que **la CI en SQLite ocultaba defectos q
 
 No cumplió los objetivos que dependen de personas o de terceros:
 
+- Validación de usuarios: pendiente por decisión.
 - Validación psicométrica (SCI-03).
 - Revisión legal y contratos.
 - Hosting real con TLS y KMS, prueba de penetración y segundo operador.
-- Ensayo y defensa con fecha oficial (el ensayo se hizo el 10-12-2026; la defensa depende de la sala).
-
-La validación de usuarios sí se completó (10-12-2026, T4 4/5); el ensayo de la defensa también (acta del 10-12-2026).
+- Horas, actas, reflexiones y ensayo.
 
 Presentarlos como cumplidos sería falso. La conclusión correcta es: **listo técnicamente para un piloto con datos sintéticos y para producción una vez cerrados los gates legales y de validación; lanzamiento comercial no-go** hasta entonces ([gates](../release/gates.md)).
 

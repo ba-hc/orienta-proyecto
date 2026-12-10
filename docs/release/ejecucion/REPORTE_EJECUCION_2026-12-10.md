@@ -22,12 +22,12 @@
 | 1.3 Cotejo de aranceles | **hecho** | `cotejo_aranceles.csv`, `revision_cotejos.md` | 92/92 revisadas por Mauro; 0 discrepancias; diferencia 92/91 explicada (4 filas sin oferta 2027). Comentario en #5. |
 | 2.1 Decisión sobre #15 | **hecho** | `validacion.md` §9, `validacion_usuarios.csv` | Rama `Diego` retomada; 5 sesiones, T4 4/5. Comentario en #15. |
 | 2.2 Aprobación cruzada SRS/ADR | **hecho** | Comentario en #14 | SRS v3.0 (Diego), ADR-001..004 (Jorge), Matriz R4 (Benjamín). SRS congelado. |
-| 2.3 Revisión de capítulos (#17) | **hecho** | `Matriz_R4.md`, `Informe_Final.md`, `Paquete_E4.sha256` | C7/C8 a Sólida; §5.3/§6.1/§8 actualizados; manifiesto v2.1; `sha256sum -c` OK. |
-| 2.4 Horas, actas, bitácora, reflexiones (#16) | **hecho** | `Registro_HH.csv`, `Reflexion_*.md`, `Bitacora_E4.md` | 230,35 h de cinco integrantes; cinco reflexiones; bitácora con entradas del 10-12. |
-| 2.5 Instalación limpia y runbook (#9, #11) | **hecho** | `runbook.md` §9 bis, `evidencia/e2e_instalacion.json` | Diego instaló desde cero (~60 s, 91 ofertas, 89/91+91/91, E2E 2/2); restauración RTO 0,188 s. |
+| 2.3 Revisión de capítulos (#17) | **hecho** | `Matriz_R4.md`, `Informe_Final.md`, `Paquete_E4.sha256` | C7/C8 a Sólida; §5.3/§6.1/§8 actualizados; manifiesto v2.0; `sha256sum -c` OK. |
+| 2.4 Horas, actas, bitácora, reflexiones (#16) | requiere humano | `Registro_HH.csv`, `Reflexion_Jorge.md`, `Bitacora_E4.md` | Jorge registró 88 h; faltan los otros cuatro y sus reflexiones. Acta de ensayo en plantilla. |
+| 2.5 Instalación limpia y runbook (#9, #11) | requiere humano | `runbook.md` §9, `restauracion_postgresql.json` | Simulacro de restauración hecho (RTO 0,188 s). **Falta** instalación limpia por segundo integrante y tiempos con cronómetro. |
 | 2.6 Evidencia SCI-01/02/PROD-01 (#28) | **hecho** | `evidencia/e2e.json`, `auditoria_web.json`, `PROD01_Cierre.md` | SHA único `a7c1f6a7…`; E2E 6/6 y auditoría 18 pantallas sobre `93a478f`; revisor Mauro; HH 3 h. Comentario en #28. |
-| 2.7 Gates G0–G5 y G1 (#21) | **hecho** (G1 firmada) | `gates.md`, `revision_gates.md` | G1 registrada (GO parcial); tabla de decisión sin firmar salvo G1. Comentario en #21. |
-| 2.8 Ensayo de la defensa (#18) | **hecho** (falta fecha oficial) | `Acta_Ensayo.md` | 10-12-2026 21:00–21:35, 14:35, cinco voces, contingencia probada. |
+| 2.7 Gates G0–G5 y G1 (#21) | requiere humano | `gates.md`, `revision_gates.md` | G1 sigue pendiente (la registra el equipo tras el ensayo); tabla de decisión sin firmar. |
+| 2.8 Ensayo de la defensa (#18) | requiere humano | `Acta_Ensayo.md` | Acta en plantilla; faltan las cinco voces, fecha, tiempos y demo real. |
 | 3.1–3.4 Datos O*NET y curación | pendiente | — | Requiere snapshot oficial, normalización, importación y doble revisión. |
 | 4.1–4.8 Legal, servidor, pentest, psicometría, oferta, segundo operador | requiere humano | `legal-checklist.md`, `modelo_costos.md` | Bloqueos externos: abogado, psicométrico, hosting, pentest, entrevistas, segundo operador. |
 | 5.1–5.3 Carga 200, SLO, lector de pantalla | requiere humano | — | Requiere infraestructura real, ventana de operación y revisión con NVDA/Orca. |
@@ -101,14 +101,14 @@ No se movió `v1.0.0`. No se creó ni borró ningún tag. No se cerró ningún i
 | Envío a O*NET (LI-1) | **Enviado.** Falta la respuesta de O*NET y su revisión legal. LI-1 sigue bloqueante. |
 | Cotejo de duraciones | **Hecho.** (Diego, 88 filas.) |
 | Cotejo de aranceles | **Hecho.** (Mauro, 92 filas.) |
-| #15 Validación de usuarios | **Hecho** (rama Diego integrada, T4 4/5). Falta repetir T4 con P05 si el equipo lo decide. |
+| #15 Validación de usuarios | Pendiente por decisión del coordinador. La rama `Diego` existe (5 sesiones) pero no se integra hasta que el equipo decida. |
 | 2.2 SRS/ADR | **Hecho** (aprobación cruzada registrada). |
-| 2.3 Informe | **Hecho** (revisión y manifiesto v2.1). Falta la fecha oficial de E4/E5. |
-| 2.4 HH y actas | **Hecho** (230,35 h, cinco reflexiones). Faltan actas de reuniones contemporáneas. |
-| 2.5 Instalación limpia | **Hecha** (Diego, ~60 s, runbook §9 bis). |
+| 2.3 Informe | **Hecho** (revisión y manifiesto v2.0). Falta la fecha oficial de E4/E5. |
+| 2.4 HH y actas | Jorge registró 88 h. Faltan los otros cuatro integrantes, sus reflexiones y las actas de reuniones. |
+| 2.5 Instalación limpia | Un segundo integrante que instale desde cero y ejecute respaldo, restauración, incidente y rotación con cronómetro. |
 | 2.6 #28 | **Hecho** (E2E/auditoría sobre `93a478f`, revisor Mauro). Referencias de #3 completadas. |
-| 2.7 G1 | **Firmada** (GO parcial). Falta la fecha y sala oficial de la defensa. |
-| 2.8 Ensayo | **Hecho.** Falta la fecha y sala oficial de la defensa. |
+| 2.7 G1 | La registra el equipo tras el ensayo; falta la fecha y sala oficial de la defensa. |
+| 2.8 Ensayo | Las cinco voces, fecha real, cronometraje, demo y acta firmada. |
 | Fase 3 | Snapshot O*NET con versión/licencia/SHA-256, normalización, importación y doble revisión. |
 | Fase 4 | Abogado, psicométrico, hosting contratado, pentest autorizado, entrevistas de oferta y segundo operador. |
 | Fase 5 | Infraestructura real, ventana de 30 días, 200 sesiones y revisión con lector de pantalla. |

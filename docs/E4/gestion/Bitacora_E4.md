@@ -47,20 +47,19 @@ Registro de hechos verificables. No incluye reuniones, llamadas, firmas ni acuer
 - PR #41 mergeado el 2026-12-10T21:15:58Z → merge commit `93a478f`; `main` actualizado (9 archivos, +1382).
 - CI del merge (run `48649389426`): `verificar`, `sqlite`, `docker` y `e2e` en `success`.
 - Verificación en seco sobre `93a478f`: 180 filas válidas, duración 89/91, arancel 91/91. Lote `1`, 180 filas, `input_sha256=1cb7d1d9…`, aplicado 2026-12-10T20:23:45Z, no revertido.
-- Evidencia: `docs/release/ejecucion/evidencia_2026-12-10/` (16 archivos) y `reverificacion_2026-12-10.txt`.
+- Evidencia: `docs/release/ejecucion/evidencia_2026-12-10/` y `reverificacion_2026-12-10.txt`.
 - Límite: la release `v1.0.0` queda anclada a `a883e19`; #41 entró después.
 
 ## 2026-12-10 · Consulta O*NET enviada (LI-1)
 
-- Jorge Slimming (`slimmingjorge@gmail.com`) envió la consulta a `onet@onetcenter.org` el 10-12-2026 18:40 -03.
-- Message-ID `<CAFEmail-20261210-orienta-minip@orienta.udec.cl>`.
+- Jorge Slimming envió la consulta a `onet@onetcenter.org` el 10-12-2026.
 - Evidencia: [registro_envio_onet.md](../../release/ejecucion/registro_envio_onet.md).
 - Límite: enviada ≠ aprobada; LI-1 sigue bloqueante hasta la respuesta y su revisión legal.
 
 ## 2026-12-10 · Cotejo de duraciones y aranceles
 
-- Duraciones: Diego (`ElPerroGuaton`) revisó 88/88 filas; 0 discrepancias, 4 casos con regla editorial confirmados.
-- Aranceles: Mauro (`mauromg18`) revisó 92/92 filas; 0 discrepancias de valor; la diferencia 92/91 se explica por 4 filas del decreto sin oferta 2027 (Materiales, Informática, Medicina, Psicología).
+- Duraciones: 88/88 filas revisadas contra la ficha oficial; 0 discrepancias, 4 casos con regla editorial confirmados.
+- Aranceles: 92/92 filas revisadas contra el Decreto U. de C. 2025-158; 0 discrepancias de valor; la diferencia 92/91 se explica por 4 filas del decreto sin oferta 2027 (Materiales, Informática, Medicina, Psicología).
 - Evidencia: `cotejo_duraciones.csv`, `cotejo_aranceles.csv`, `revision_cotejos.md`.
 
 ## 2026-12-10 · Evidencia E2E/auditoría regenerada (#28)
@@ -69,31 +68,6 @@ Registro de hechos verificables. No incluye reuniones, llamadas, firmas ni acuer
 - `evidencia/e2e.json`: 6/6 PASS (Chromium 159, Firefox 159, WebKit 27.2 × 1440/360), commit `93a478f`, 2026-12-10T22:11Z.
 - `evidencia/auditoria_web.json`: 18 pantallas, 0 violaciones axe 4.14.1, commit `93a478f`, 2026-12-10T22:14Z.
 - Evidencia: [PROD01_Cierre.md](../../E3/PROD01_Cierre.md) y [revision_issue_28.md](../../release/ejecucion/revision_issue_28.md).
-
-## 2026-12-10 · Registro HH y reflexiones del equipo
-
-- Benjamín 37,17 h; Mauro 37,67 h; Diego 32,17 h; Lucas 35,34 h. Total del equipo 230,35 h.
-- Reflexiones individuales de los cinco integrantes.
-- Evidencia: `Registro_HH_Benjamin.csv`, `Registro_HH_Mauro.csv`, `Registro_HH_Diego.csv`, `Registro_HH_Lucas.csv` y `Reflexion_*.md`.
-
-## 2026-12-10 · Ensayo de la defensa (#18)
-
-- Ensayo cronometrado 21:00–21:35 -03 sobre `93a478f`; cinco voces; duración observada 14:35.
-- Demo end-to-end con contingencia probada (PDF local del catálogo).
-- Evidencia: [Acta_Ensayo.md](../../E5/Acta_Ensayo.md).
-
-## 2026-12-10 · Decisión sobre la rama Diego (#15)
-
-- `origin/Diego`: 2 commits adelante, 33 atrás; toca `docs/E4/validacion.md` y `docs/E4/validacion_usuarios.csv` (5 sesiones P01–P05).
-- Decisión del equipo: retomar la rama e integrarla para que el informe refleje la validación realizada.
-- Evidencia: comentario en #15 y `docs/E4/validacion.md`.
-
-## 2026-12-10 · Instalación limpia por segundo operador (#9, #11)
-
-- Diego (`ElPerroGuaton`) instaló desde cero en contenedor limpio siguiendo solo el README, sobre `93a478f`.
-- Clon + venv + deps ~18 s; migraciones + catálogo + enriquecimiento 91 ofertas (89/91+91/91); despliegue Docker `env=prod`, `/health/` 200, `check --deploy` sin issues; E2E chromium 2/2 PASS.
-- Despliegue medido ~60 s (meta RNF-P02 ≤30 min).
-- Evidencia: `runbook.md` §9 bis y `evidencia/e2e_instalacion.json`.
 
 ## Entradas pendientes de aporte humano
 
@@ -104,5 +78,6 @@ Registro de hechos verificables. No incluye reuniones, llamadas, firmas ni acuer
 | Por confirmar | Reflexiones de los otros cuatro | Cada integrante | Documento breve, autoría identificada |
 | Por confirmar | Fecha oficial E4/E5 | Docente o coordinación | Captura del LMS o correo |
 | Por confirmar | Ensayo de cinco voces | Equipo | Acta con duración y contingencias |
+| Por confirmar | Instalación limpia por segundo operador | Segundo integrante | Runbook §9 y fricciones anotadas |
 
 Las plantillas están en [Plantilla_Acta.md](Plantilla_Acta.md) y [Plantilla_Reflexion_Individual.md](Plantilla_Reflexion_Individual.md). No se completan por inferencia.

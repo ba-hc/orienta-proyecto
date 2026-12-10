@@ -16,7 +16,6 @@ Artefactos para ejecutar los pasos que dependen de personas: envíos, cotejos, a
 | Cotejo duraciones | 88/88 revisadas (Diego), 0 discrepancias |
 | Cotejo aranceles | 92/92 revisadas (Mauro), 0 discrepancias; diferencia 92/91 explicada |
 | Evidencia E2E/auditoría | Regenerada sobre `93a478f` (6/6 PASS; 18 pantallas, 0 violaciones axe) |
-| Instalación limpia | Diego (~60 s, 91 ofertas, 89/91+91/91, E2E 2/2, `check --deploy` sin issues) |
 | Consulta O*NET | Enviada el 10-12-2026 (LI-1); respuesta pendiente |
 
 El tag se creó antes de mergear #41, como pide el orden. La release queda anclada a `a883e19`; el PR #41 entró después.
@@ -54,7 +53,7 @@ Para el ensayo y el acta de la defensa ya existen [`docs/E5/Acta_Ensayo.md`](../
 | --- | --- | --- |
 | Release técnica | **GO** | Nada; CI en verde y tag/release creados |
 | G0 · Base científica y derechos | **NO-GO comercial** | Respuesta de O*NET (enviada) y revisión jurídica (LI-1) |
-| G1 · Entrega académica | **GO (parcial)** | Fecha y sala oficial de la defensa |
+| G1 · Entrega académica | **Decisión del equipo** | HH, actas, aprobación cruzada, ensayo |
 | G2 · Validación psicométrica | **NO-GO** | SCI-03 completo |
 | G3 · Piloto con datos reales | **NO-GO** | Legal, hosting, pentest, segundo operador, usabilidad |
 | G4 · Lanzamiento comercial | **NO-GO** | G0 + G3 + titularidad y vehículo legal |

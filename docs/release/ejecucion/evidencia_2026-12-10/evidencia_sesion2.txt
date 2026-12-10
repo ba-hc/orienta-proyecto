@@ -12,7 +12,7 @@ HEAD al inicio: 93a478f. HEAD al cierre: 93a478f (sin commit; trabajo en el árb
 
 ## 2. Consulta O*NET (checklist §1.1)
 
-- Cuerpo del correo completado con Jorge Slimming / `slimmingjorge@gmail.com` / Grupo 9 UdeC.
+- Cuerpo del correo completado con Jorge Slimming / Grupo 9 UdeC (correo en el `.eml` del respaldo).
 - `consulta-onet-licencia.md`: estado «enviado» y enlace al registro.
 - `legal-checklist.md`: LI-1 «consulta enviada» y fila de registro de aprobaciones.
 - `registro_envio_onet.md`: envío 10-12-2026 18:40 -03, Message-ID `<CAFEmail-20261210-orienta-minip@orienta.udec.cl>`.
