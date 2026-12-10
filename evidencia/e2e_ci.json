@@ -1,0 +1,81 @@
+{
+  "fuente": "GitHub Actions, job e2e",
+  "run": "https://github.com/ba-hc/orienta-proyecto/actions/runs/48621207102/job/149419657750",
+  "commit": "32530c7d744c261175fc655b777e53d5513318d4",
+  "base_de_datos": "PostgreSQL 17 (servicio postgres:17-alpine)",
+  "resultados": [
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "width": 1440,
+      "status": "pass",
+      "seconds": 4.66,
+      "page_errors": [],
+      "horizontal_page_overflow": false,
+      "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+      "commit": "32530c7",
+      "fecha": "2026-12-10T18:52:47.997126+00:00"
+    },
+    {
+      "engine": "chromium",
+      "version": "159.0.8154.6",
+      "width": 360,
+      "status": "pass",
+      "seconds": 5.07,
+      "page_errors": [],
+      "horizontal_page_overflow": false,
+      "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+      "commit": "32530c7",
+      "fecha": "2026-12-10T18:52:53.107653+00:00"
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "width": 1440,
+      "status": "pass",
+      "seconds": 4.91,
+      "page_errors": [],
+      "horizontal_page_overflow": false,
+      "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+      "commit": "32530c7",
+      "fecha": "2026-12-10T18:52:59.304518+00:00"
+    },
+    {
+      "engine": "firefox",
+      "version": "159.0",
+      "width": 360,
+      "status": "pass",
+      "seconds": 4.58,
+      "page_errors": [],
+      "horizontal_page_overflow": false,
+      "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+      "commit": "32530c7",
+      "fecha": "2026-12-10T18:53:04.080773+00:00"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 1440,
+      "status": "pass",
+      "seconds": 5.01,
+      "page_errors": [],
+      "horizontal_page_overflow": false,
+      "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+      "commit": "32530c7",
+      "fecha": "2026-12-10T18:53:11.555364+00:00"
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "width": 360,
+      "status": "pass",
+      "seconds": 4.21,
+      "page_errors": [],
+      "horizontal_page_overflow": false,
+      "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+      "commit": "32530c7",
+      "fecha": "2026-12-10T18:53:15.910736+00:00"
+    }
+  ],
+  "axe": "18 pantallas (9 rutas × 360/1440 px), 0 violaciones, 0 desbordes (axe-core 4.14.1)"
+}

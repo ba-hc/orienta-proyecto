@@ -1,235 +1,338 @@
 # Orienta · Informe final E4
 
-**Versión consolidada por Jorge al 09/12/2026.** Integra la evidencia disponible y distingue los capítulos que dependen de otras áreas. La validación con personas y el cierre de E4 quedan fuera de esta versión.
+**Versión 2.0 · 10/12/2026.** Parte del borrador consolidado de Jorge del 09/12/2026 (versión 1.0, `work/orienta-aca-jorge`) y lo actualiza contra el código integrado en `main` hasta la release `v1.0.0`. La **validación con usuarios queda pendiente** por decisión del coordinador: este informe la declara así y no usa resultados de sesiones. Los insumos humanos (horas, actas, reflexiones, ensayo, revisiones profesionales) tampoco se completan por inferencia.
 
-Corte de referencia: `work/orienta-aca-jorge`, 03/12/2026. Producto E3: `e04eb2d`. Documentación H1: `e0c075a`. Paquete E2: `ba-hc/orienta-grupo9@a92f1fd`.
+Corte de referencia: `main` en la release `v1.0.0` (el SHA está en [`docs/release/gates.md`](../release/gates.md)). Antecedentes: producto E3 `e04eb2d`, documentación H1 `e0c075a`, paquete E2 `ba-hc/orienta-grupo9@a92f1fd`.
 
 ## Resumen ejecutivo
 
-Orienta es una aplicación web académica para explorar intereses, ordenar prioridades y comparar dos ofertas de educación superior sin ranking ni recomendación automática. El problema de partida es acotado: estudiantes de 3.º y 4.º medio enfrentan una decisión con información dispersa y presión por elegir. La encuesta de E1 —muestra de conveniencia, no representativa— registró 82 de 156 respuestas (52,6 %) con alta identificación (4–5) con el miedo a equivocarse y 45 de 156 (28,8 %) con la frase «aún no sé qué carrera estudiar». Esos datos describen el problema, no validan la solución.
+Orienta es una aplicación web para que estudiantes de enseñanza media exploren sus intereses, ordenen sus prioridades y comparen dos ofertas de educación superior con datos oficiales y verificables, sin ranking ni recomendación automática. El problema de partida es acotado: la encuesta de E1 (muestra de conveniencia, no representativa) registró que 82 de 156 respondientes (52,6 %) se identifican fuertemente con el miedo a equivocarse y 45 de 156 (28,8 %) con «aún no sé qué carrera estudiar». Esos datos describen el problema; no validan la solución.
 
-El producto construido es un monolito Django con autenticación, ficha original de 12 ítems, resumen de intereses, prioridades, catálogo UdeC 2027 de 91 ofertas y comparación factual de dos alternativas. No hay chat, pago, diagnóstico, ranking ni recomendación. Las respuestas se cifran con AES-256-GCM y el acceso se aísla por propietario. La demo usa datos sintéticos y un runtime local fuera de Git.
+En E4 el producto pasó de una demo local a un servicio desplegable:
 
-La verificación técnica disponible es local: 24 pruebas, 414/421 líneas (98,34 %) y 89/92 ramas (96,74 %); cuatro recorridos E2E en Chromium y Firefox; 50 usuarios virtuales durante 600 s con 30.000 operaciones, p95 de 697,2 ms y 0 fallos; 12 pantallas revisadas con axe sin violaciones automáticas; restauración medida en 0,496 s. Los 21 RNF tienen método, resultado y veredicto, pero varios quedan parciales: RNF-D01, RNF-S03, RNF-S05, RNF-U01, RNF-U02 y RNF-P01/P02 no se acreditan como operación real o validación humana.
+- **Cuestionario:** O*NET® Interest Profiler (Mini-IP) en español, sin modificaciones, de 30 ítems. Calcula un perfil RIASEC versionado y muestra la atribución CC BY-ND 4.0 que exige su licencia.
+- **Catálogo:** 91 ofertas UdeC 2027 en 3 campus, con arancel 2026 de fuente oficial en las 91.
+- **Comparación:** factual, con prioridades visibles; un dato faltante nunca se muestra como cero.
+- **Sugerencias de ocupaciones:** solo con correspondencias aprobadas por dos revisores.
+- **Panel institucional:** cursos, invitaciones de un uso y cupos. Solo muestra agregados de estudiantes que autorizan, con k ≥ 10.
+- **Seguridad y datos:** consentimiento versionado con tramo de edad, segundo factor para el personal, exportación y supresión de datos, retención programada.
+- **Operación:** PostgreSQL, Docker, cola durable, respaldos cifrados con restauración probada y un runbook.
 
-Los límites principales son: no hay sesiones de uso con estudiantes externos; no hay TLS, cifrado integral, KMS ni retiro operativo de datos; no se probó PostgreSQL ni la instalación por un segundo integrante; RF-02 sigue sin instrumento autorizado; y las decisiones de licencia, visibilidad y marca UdeC están pendientes. Por eso el resultado es una **demo académica verificada en su alcance local**, no un test vocacional validado ni un servicio operativo.
+La verificación es reproducible y quedó registrada con SHA, fecha y entorno ([QA_Gates_Report](../qa/QA_Gates_Report.md)):
+
+- **Pruebas:** {{TESTS}} automatizadas, con cobertura global de {{COV_GLOBAL}} % y {{COV_CRIT}} % de ramas en los módulos críticos.
+- **E2E en la CI:** pasa en Chromium, Firefox y WebKit, a 1440 y 360 px, sobre PostgreSQL 17.
+- **Accesibilidad:** 18 pantallas sin violaciones automáticas de axe.
+- **Carga en PostgreSQL:** 50 sesiones durante 10 minutos con p95 de {{P95_50}} ms y {{FAIL_50}} % de fallas; 200 sesiones con p95 de {{P95_200}} ms y {{FAIL_200}} % de fallas.
+- **Restauración:** un simulacro con 360 procesos restauró la base en 0,188 s y reaplicó las supresiones.
+
+Los límites principales siguen abiertos:
+
+- No hay sesiones de usabilidad con usuarios externos (pendiente por decisión).
+- Falta la validación psicométrica chilena (SCI-03, bloqueada).
+- Falta la revisión legal (DPIA, contratos, licencia del instrumento y titularidad).
+- Faltan un hosting real con TLS y KMS y una prueba de penetración autorizada.
+- Faltan los insumos humanos de gestión: horas, actas, reflexiones y ensayo.
+
+Por eso el resultado es **un producto técnicamente listo para producción con datos sintéticos, con validación de usuarios y lanzamiento comercial pendientes**. No es un test vocacional validado ni un servicio en operación con estudiantes.
 
 ## 1. Introducción
 
-Este informe documenta el diseño, la construcción, la verificación y los límites de Orienta. Su propósito es entregar la base del informe E4 para la revisión de cada área y la defensa. El alcance se limita a un prototipo local con datos sintéticos; cualquier uso con personas reales requiere cerrar los gates de privacidad, consentimiento y operación.
+Este informe documenta el problema, los requisitos, el diseño, la construcción, la verificación, la economía, la ética y la operación de Orienta, y separa en todo momento cuatro estados:
 
-El documento se apoya en el SRS E3, las mediciones de RNF, la suite de pruebas, el paquete E2 recuperado y la documentación H1. Cuando una afirmación depende de una fuente externa o de una ejecución histórica, se enlaza la evidencia y se indica su límite. Las secciones marcadas **Pendiente** no se completan por inferencia.
+- **Implementado:** el código existe y tiene pruebas.
+- **Medido:** hay una ejecución con cifras, entorno y SHA.
+- **Validado con personas:** no aplica en esta versión.
+- **Pendiente o bloqueado:** depende de una decisión humana o de una operación real.
+
+Las secciones marcadas **Pendiente** no se completan por inferencia.
 
 ## 2. Problema y contexto
 
 ### 2.1 Problema
 
-La decisión de continuar estudios superiores combina intereses personales, información académica, costos, ubicación y presión familiar. La información existe, pero está distribuida en portales, PDF y páginas institucionales con ciclos y definiciones distintas. El estudiante puede comparar nombres y duraciones, pero no siempre distingue un dato faltante de un valor cero ni entiende qué cambia entre dos alternativas.
+Decidir qué estudiar después del colegio combina intereses personales, información académica, costos, ubicación y presión familiar. La información existe, pero está repartida entre portales, PDF y páginas institucionales que usan ciclos y definiciones distintas. Un estudiante puede comparar nombres y duraciones, pero no siempre distingue un dato faltante de un cero, ni sabe qué cambia realmente entre dos alternativas.
 
-Orienta no busca decidir por el estudiante. Busca que llegue a una conversación mejor informada: que reconozca lo que le interesa, declare prioridades, guarde alternativas y compare dos ofertas con fuentes visibles. La elección sigue siendo suya.
+Orienta no decide por el estudiante. Busca que llegue a una conversación mejor informada: que reconozca lo que le interesa, declare sus prioridades y compare dos ofertas con las fuentes a la vista.
 
-### 2.2 Afectados y contexto
+### 2.2 Afectados
 
 | Actor | Interés | Influencia | Límite |
 | --- | --- | --- | --- |
-| Estudiante de 3.º/4.º medio | Explorar sin sentirse evaluado | Alta en su proceso | Puede ser menor de edad; requiere cuidado de datos |
-| Apoderado/a | Conversar sobre costos y opciones | Media | No accede a la cuenta del estudiante |
-| Orientador/a o docente | Acompañar la exploración | Media | No reemplaza una asesoría psicopedagógica |
-| Equipo del proyecto | Construir y verificar | Alta en el producto | Cinco roles académicos, sin operación contratada |
+| Estudiante de 3.º/4.º medio | Explorar sin sentirse evaluado | Alta en su proceso | Puede ser menor de edad: consentimiento por tramo y supresión propia |
+| Apoderado/a | Conversar sobre costos y opciones | Media | No accede a la cuenta; autoriza el tratamiento de menores de 14 |
+| Orientación del establecimiento | Acompañar al curso | Media | Ve solo agregados autorizados (k ≥ 10), nunca respuestas |
+| Establecimiento (comprador) | Herramienta para su programa de orientación | Alta en el contrato | El contrato y el anexo de tratamiento de datos están pendientes |
+| Equipo del proyecto | Construir, verificar y operar | Alta en el producto | Cinco roles académicos, sin operación contratada |
 
-El contexto incluye factores sociales (primera generación, presión familiar), económicos (arancel y empleabilidad con períodos distintos), éticos (menores, datos personales, no diagnóstico) y ambientales (infraestructura local de bajo consumo). El diseño responde a esos factores con minimización de datos, ausencia de ranking y exhibición de faltantes. No se afirma que la aplicación reduzca el abandono ni que mejore una decisión de carrera: esos efectos no se midieron.
+### 2.3 Factores del entorno
 
-### 2.3 Soluciones existentes y estado del arte
+- **Sociales:** primera generación universitaria y presión familiar.
+- **Económicos:** arancel y empleabilidad con períodos distintos.
+- **Éticos y legales:** datos de menores. La Ley 19.628 rige hoy; la Ley 21.719, que la reforma, entra en vigor el 15-10-2027 según la Ley 21.855. La Ley 21.430 protege los derechos de niños, niñas y adolescentes.
+- **Ambientales:** infraestructura pequeña.
 
-El antecedente E2 comparó tres alternativas: monolito Django con estado propio (ALT-1), frontend/backend/base separados (ALT-2) e integración con un proveedor vocacional (ALT-3). La matriz ponderada dio 3,95 / 3,60 / 2,20, con pesos derivados de requisitos y restricciones. Son juicios de ingeniería, no un benchmark. La revisión de fuentes públicas y de instrumentos se conserva en [Fuentes_Publicas](../E3/Fuentes_Publicas.md) y en el [dossier E2](../antecedentes/Dossier_E2_Completo.md).
+El diseño responde a estos factores con minimización de datos, sin ranking, con faltantes visibles y con agregados protegidos. No se afirma que reduzca el abandono ni que mejore la decisión: esos efectos no se midieron.
 
-La ficha de 12 ítems es original y exploratoria. No es el Mini-IP, no es RIASEC validado y no tiene baremos chilenos. La licencia CC BY 4.0 de su texto es una propuesta, no una concesión formal. Esta distinción es parte del diseño: evita presentar una exploración educativa como instrumento psicométrico.
+### 2.4 Estado del arte
+
+El antecedente E2 comparó tres alternativas: monolito Django con estado propio (ALT-1), frontend y backend separados (ALT-2) e integración con un proveedor vocacional (ALT-3). La revisión de fuentes e instrumentos está en [Fuentes_Publicas](../E3/Fuentes_Publicas.md) y en el [dossier E2](../antecedentes/Dossier_E2_Completo.md).
+
+En E4, la ficha original de 12 ítems se reemplazó por el Mini-IP oficial (SCI-01/02). Es un instrumento público y documentado del Departamento del Trabajo de EE. UU., pero **no tiene baremos ni validación en Chile**.
 
 ## 3. Requisitos y diseño
 
 ### 3.1 Requisitos finales
 
-El SRS E3 contiene 19 RF (los 17 de E1 más RF-18 de importación y RF-19 de supresión), 21 RNF, 10 reglas de negocio y 7 restricciones de diseño. El recorrido Must cubre acceso, ficha, resumen, prioridades, catálogo, ficha de oferta, guardado, par, comparación, recuperación y supresión. Should cubre reanudación y revisión; Could/Won't quedan fuera del corte.
+El [SRS v3.0](SRS_v3_Final.md) congela el alcance:
 
-Dos brechas condicionan el cierre:
+- **RF-01 a RF-19:** se conservan; RF-02/03 pasan al Mini-IP de 30 ítems, y RF-14 y RF-15 pasan a estar implementados.
+- **RF-20 a RF-27:** nuevos (consentimiento, sugerencias, cursos e invitaciones, MFA, retención, respaldo, enriquecimiento con rollback, doble revisión).
+- **RNF:** los 21 se mantienen.
 
-- **RF-02:** E1 pide «presenta y registra ítems de instrumento autorizado» y una precondición de instrumento seleccionado legalmente. E3 usa una ficha original no validada. No se declara equivalencia ni cierre.
-- **RF-12/13:** la implementación existe, pero la prueba versionada es incompleta; la trazabilidad los asocia a `test_RF04`. Una regresión estable sigue pendiente.
+Cada RF indica su estado y la prueba que lo cubre. Dos brechas de E3 quedaron cerradas:
 
-La matriz de requisitos y su estado están en [Matriz_Requisitos](../H1/Matriz_Requisitos.md); la trazabilidad RF→RB→RNF→componente→prueba, en [Trazabilidad_RF_RB](../E3/Trazabilidad_RF_RB.md).
+- **RF-02:** ahora usa un instrumento autorizado, sin modificaciones y con atribución.
+- **RF-12/13:** tienen regresiones versionadas. Al escribirlas apareció un defecto real: editar respuestas ya completas dejaba el perfil desactualizado. Se corrigió recalculando el perfil en la misma transacción.
 
-### 3.2 Alternativas y decisión
+**Pendiente:** la aprobación cruzada del SRS por cada responsable de área.
 
-Las tres alternativas se describen con el mismo nivel de detalle en el dossier E2. ALT-1 se eligió por menor complejidad operativa para cinco roles, estado propio y posibilidad de verificar el recorrido sin integrar un proveedor externo. ALT-3 se descartó por licencia, API, consentimiento y costo no verificados; ALT-2, por costo de integración y operación sin un equipo dedicado. La decisión es reconstruible desde la matriz, pero no prueba que sea la mejor en un mercado real.
+### 3.2 Alternativas, matriz y sensibilidad
 
-### 3.3 Iteraciones y trade-offs
+La matriz ponderada E2 dio ALT-1 3,95, ALT-2 3,60 y ALT-3 2,20. En E4 se agregó un análisis de sensibilidad (`herramientas/sensibilidad_matriz.py`):
 
-Se documentan tres iteraciones:
+- Mover cualquier peso ±10 puntos no cambia el ganador.
+- La única forma de que gane otra alternativa es subir *Evolución independiente* de 5 a 20 puntos; entonces gana ALT-2.
+- En 10 000 corridas Monte Carlo, con cada peso perturbado ±50 %, ALT-1 gana todas.
 
-1. **Corrección de CSRF y `Referrer-Policy`:** un formulario legítimo devolvía 403 por `Origin: null`. Se pasó a `same-origin` y se conservaron las pruebas negativas. Trade-off: menos aislamiento de referrer, más compatibilidad con el flujo.
-2. **Importación atómica del catálogo:** un lote corrupto podía dejar datos parciales. Se agregó validación completa, transacción y clave `URL+hash`. Trade-off: más costo de importación, menos riesgo de mezclar fuentes.
-3. **Supresión propia:** RF-11 solo recuperaba; se agregó RF-19 con confirmación literal y `CASCADE`. Trade-off: una operación destructiva más, con confirmación explícita y evento sin identidad.
+La decisión es robusta. Los pesos siguen siendo juicios de ingeniería, no mediciones.
 
-Los trade-offs se enuncian como costo→beneficio→restricción en [Respuesta_Docente_Iteraciones](../E3/Respuesta_Docente_Iteraciones.md). El efecto está verificado solo donde hay prueba; no se generaliza a toda la arquitectura.
+### 3.3 Decisiones y trade-offs
+
+| Decisión | Costo | Beneficio | Restricción | Registro |
+| --- | --- | --- | --- | --- |
+| PostgreSQL con `DATABASE_URL`; SQLite solo en dev | Un servicio más; paridad en CI | Concurrencia, roles, `SKIP LOCKED`, servicios gestionados | Producción falla al arrancar sin PostgreSQL ni secretos | [ADR-001](../adr/ADR-001-postgresql-y-entornos.md) |
+| Cola en la base en vez de Celery/Redis | Menor rendimiento máximo | Sin infraestructura extra; se respalda con los datos | El PDF individual sigue síncrono (medido) | [ADR-002](../adr/ADR-002-cola-durable-en-base-de-datos.md) |
+| Sugerencias solo desde el perfil propio | Sin perfil completo no hay sugerencias | Reproducible y versionado; sin perfiles no comparables | Entrada manual solo para personal | [ADR-003](../adr/ADR-003-sugerencias-desde-perfil-persistido.md) |
+| Tenant lógico con agregados k ≥ 10 | Cursos pequeños no ven avance | El estudiante no queda expuesto ante su colegio | 404 entre tenants; matriz de roles probada | [ADR-004](../adr/ADR-004-tenant-por-establecimiento.md) |
+
+Las iteraciones de E3 (CSRF y `Referrer-Policy`, importación atómica, supresión propia) se conservan en [Respuesta_Docente_Iteraciones](../E3/Respuesta_Docente_Iteraciones.md).
 
 ### 3.4 Arquitectura
 
-La arquitectura es un monolito Django con presentación HTML, dominio y persistencia en un solo despliegue. El navegador ejecuta HTML/CSS y JavaScript mínimo; la base local es SQLite y la base objetivo del diseño es PostgreSQL, aún no probada. Un comando interno importa snapshots revisados; los respaldos son privados y cifrados; no hay dependencia de un proveedor activo.
+Es un monolito Django con dos procesos (web y worker) sobre PostgreSQL, empaquetado en una imagen Docker sin privilegios. Los diagramas E4 son:
 
-Los diagramas C4 L1/L2/L3, el modelo de datos y la secuencia de comparación están en [modelos E3](../modelos/) y [modelos E2](../antecedentes/modelos/). El despliegue actual es local; no hay entornos diferenciados ni rollback probado. Esa brecha corresponde a ENG-01 y se declara en la matriz R4 (C6).
+- [C4 nivel 2](../modelos/E4_C4_Contenedores.svg)
+- [C4 nivel 3](../modelos/E4_C4_Componentes.svg)
+- [Modelo de datos](../modelos/E4_Modelo_Datos.svg)
+- [Despliegue](../modelos/E4_Despliegue.svg)
+
+Los diagramas E3 se conservan como historia.
 
 ## 4. Ciencias de la ingeniería y construcción
 
 ### 4.1 Normalización 3FN/BCNF
 
-La relación universal duplicaría fuente e identidad en cada respuesta. Se descompone en Campus, Career, Source, Offer, Datum, Process, InterestResponse, Priority, SavedOffer, Comparison y AuditEvent. Bajo las dependencias declaradas, todo determinante no trivial es una superclave; por implicación, las relaciones cumplen BCNF y 3FN. No se afirma que una prueba automática demuestre normalización: es un razonamiento sobre el esquema y sus restricciones.
+El esquema de E3 (Campus, Career, Source, Offer, Datum, Process, InterestResponse, Priority, SavedOffer, Comparison, AuditEvent) cumple BCNF bajo las dependencias declaradas. Las entidades nuevas mantienen el criterio: cada una tiene su clave natural `UNIQUE` y sus restricciones `CHECK`, por ejemplo `RiasecResult` con puntajes 0..20, `Invitation` con `hash UNIQUE` y `Cohort` con `org + nombre + año UNIQUE`.
 
-La descomposición sin pérdida se apoya en uniones por claves maestras; las restricciones `UNIQUE` impiden asociaciones y respuestas duplicadas, `CHECK` impide la autocomparación y `FK PROTECT` conserva fuentes y carreras referidas. Las pruebas `test_CI1_database_blocks_duplicates_and_self_comparison`, `test_RF18_catalogue_atomic_rejection_and_repeatable_import` y `test_RF19_own_confirmed_deletion_cascades` observan el efecto. El detalle y los límites están en [Ciencias_Ingenieria](../E3/Ciencias_Ingenieria.md).
+Es un razonamiento sobre el esquema, no una prueba automática. Detalle en [Ciencias_Ingenieria](../E3/Ciencias_Ingenieria.md).
 
-### 4.2 Autenticidad e integridad
+### 4.2 Autenticidad, integridad y seguridad
 
-Cada respuesta se cifra con AES-256-GCM: `(C, T) = AES-256-GCM(K, N, M, A)`, con `K` de 32 bytes, `N` aleatorio de 12 bytes, `M` = respuesta 1..5 y `A` = `UUID:ítem:versión`. El almacenamiento es `N||C||T`. Cambiar `C`, `T` o `A` invalida la etiqueta y falla cerrado. La cota de colisión de nonce para 4.320 respuestas es aproximadamente `1,18 × 10^-22` por clave; no justifica reutilizar nonce ni operar indefinidamente con la misma clave.
+Cada respuesta se cifra con AES-256-GCM: `(C, T) = AES-256-GCM(K, N, M, A)`, con `A = UUID:ítem:versión`. Cambiar `C`, `T` o `A` falla cerrado. En E4 se agregaron:
 
-Las pruebas cubren credencial válida/incorrecta/caducada, lectura y supresión ajena, nonces distintos, manipulación de etiqueta, cambio de UUID/ítem, contenido alterado y CSRF ausente. Son evidencia reproducible, no certificación criptográfica. El cifrado no cubre todo SQLite, prioridades ni respaldos; no hay TLS público ni KMS. El entorno admite solo datos de prueba.
+- **Rotación de clave:** las claves anteriores se aceptan solo para descifrar, y `rotar_clave_respuestas` vuelve a cifrar con la nueva.
+- **Secretos TOTP cifrados** con su propio AAD.
+- **Límite de intentos** con claves HMAC, sin guardar la IP ni el alias.
+- **Lápidas de supresión** como seudónimo HMAC.
 
-### 4.3 Dimensionamiento
+La [matriz ASVS 5.0](../security/ASVS_5_L2.md) marca «Cumple» solo lo que tiene prueba. No hay hallazgos altos ni críticos conocidos. **No hay KMS ni prueba de penetración.**
 
-El escenario declara 8 cursos × 45 = 360 procesos y 50 sesiones (45 + 5 de margen). El 8 es un supuesto, no una matrícula observada. El catálogo tiene 91 códigos, 3 campus y 3 duraciones verificadas; arancel y empleabilidad sin período comprobable permanecen ausentes. La comparación recorre un conjunto fijo de tres dimensiones numéricas más ubicación: O(d) en tiempo y memoria, sin suma de conveniencia.
+### 4.3 Puntuación e instrumento
 
-La carga de 50 VU/600 s generó 30.000 operaciones con 70/30 lectura/escritura. El p95 fue 697,2 ms y no hubo fallos. Es una medición local; no demuestra capacidad institucional ni comportamiento en PostgreSQL.
+El Mini-IP suma 5 ítems por dimensión en una escala 0–4, así que cada dimensión va de 0 a 20. Los empates se declaran explícitamente. La afinidad con ocupaciones se calcula con la correlación de Pearson, que no se define para perfiles planos ni con datos faltantes. Fixtures exactos en `tests/test_qa_gates.py` y `tests/test_riasec_scoring.py`. El hash SHA-256 del artefacto está unificado (`a7c1f6a7…`, LF).
 
-### 4.4 Construcción
+### 4.4 Dimensionamiento y carga
 
-El código se organiza en `orienta/` (modelos, vistas, dominio, catálogo, middleware), `templates/`, `static/`, migraciones y `herramientas/`. La suite tiene 24 pruebas; el flujo se verificó con Playwright en Chromium y Firefox. No hay chat, pago, ranking ni recomendación. La ficha y el resumen muestran faltantes; no convierten un dato ausente en cero.
+El escenario de 8 cursos × 45 = 360 procesos se mantiene como supuesto. Las mediciones en PostgreSQL (`herramientas/medir_carga.py --postgres`, con Gunicorn de 3 workers en 2 CPU y el cliente en el mismo equipo) dieron:
 
-La construcción se aparta de la PoC E2 en persistencia y controles. La PoC es un antecedente sintético de 15 contratos HTTP/criptográficos y 23 contratos SQLite; no es el MVP. El paquete E2 recuperado permite leer el diseño, pero sus reportes son históricos y no se reejecutaron en ACA-01.
+| Escenario | Operaciones | p95 | Fallas | Umbral |
+| --- | --- | --- | --- | --- |
+| 50 sesiones, 600 s | {{OPS_50}} | {{P95_50}} ms | {{FAIL_50}} % | p95 ≤ 1000 ms, fallas ≤ 1 % |
+| 200 sesiones, 600 s | {{OPS_200}} | {{P95_200}} ms | {{FAIL_200}} % | p95 ≤ 1500 ms (objetivo comercial) |
+
+Son mediciones locales con datos sintéticos. No reemplazan una prueba en la infraestructura contratada.
+
+### 4.5 Construcción
+
+Organización del código:
+
+- **Dominio:** `orienta/` (`domain`, `riasec`, `security`, `institutions`, `jobs`, `enrichment`, `backups`).
+- **Vistas:** `views` y `views_institution`.
+- **Base de datos:** 8 migraciones reversibles.
+- **Herramientas:** `herramientas/`.
+- **Operación:** `docker/`.
+- **CI:** `verificar` (análisis, suite, rollback de esquema y `check --deploy` sobre PostgreSQL), `sqlite`, `docker` (build, release, cola, respaldo y restauración en la imagen) y `e2e` (tres motores de navegador y axe).
+
+Los cuatro PR de ENG-01/02/03 y QA-01 que llegaron fallando la CI se corrigieron en sus mismas ramas antes de fusionarlos, y se retiraron las afirmaciones de controles inexistentes.
 
 ## 5. Verificación y validación
 
-### 5.1 Pruebas y cobertura
+### 5.1 Verificación
 
 | Comprobación | Resultado | Límite |
 | --- | --- | --- |
-| Suite Django | 24 tests, exit 0 | Solo el alcance versionado |
-| Cobertura | 414/421 líneas (98,34 %), 89/92 ramas (96,74 %) | No mide calidad de casos ni validación |
-| E2E Playwright | 4 recorridos PASS en Chromium y Firefox | Versiones y entorno locales |
-| Accesibilidad automática | 12 pantallas, 0 violaciones axe | No sustituye revisión manual ni lector de pantalla |
-| Carga | 50 VU, 600 s, 30.000 operaciones, p95 697,2 ms, 0 fallos | SQLite local, datos sintéticos |
-| Restauración | RTO 0,496 s; snapshot 0,488 s | RPO 24 h no operativo |
-| Seguridad funcional | CSRF, acceso cruzado, manipulación de etiqueta | No es auditoría exhaustiva |
+| Suite Django | {{TESTS}} pruebas en SQLite y en PostgreSQL | Alcance versionado |
+| Cobertura | {{COV_GLOBAL}} % global; {{COV_CRIT}} % de ramas en módulos críticos | No mide la calidad de los casos |
+| E2E (CI) | 6/6 PASS: Chromium 159, Firefox 159, WebKit 27.2 × 1440/360 px, PostgreSQL 17 ([evidencia](../../evidencia/e2e_ci.json)) | Navegadores de la CI; no Safari en hardware Apple |
+| Accesibilidad | 18 pantallas, 0 violaciones axe 4.14.1 | No reemplaza un lector de pantalla ni la revisión manual WCAG 2.2 |
+| Carga | Ver §4.4 ([50](../../evidencia/carga_postgresql.json), [200](../../evidencia/carga_postgresql_200.json)) | Local, sintético |
+| Restauración | RTO 0,188 s, 360 procesos, 3 supresiones reaplicadas ([evidencia](../../evidencia/restauracion_postgresql.json)) | No incluye aprovisionamiento ni decisión humana |
+| Dependencias | SBOM CycloneDX de 12 componentes; `pip-audit` sin vulnerabilidades conocidas | A la fecha del corte |
 
-La evidencia cruda está en [pruebas.log](../../evidencia/pruebas.log), [cobertura.json](../../evidencia/cobertura.json), [e2e.json](../../evidencia/e2e.json), [auditoria_web.json](../../evidencia/auditoria_web.json), [carga.json](../../evidencia/carga.json) y [restauracion.json](../../evidencia/restauracion.json).
+La matriz de los 21 RNF, con umbral, entorno, SHA, fecha, evidencia y veredicto, está en [`docs/qa/traceability.csv`](../qa/traceability.csv). En resumen: {{RNF_CUMPLE}} cumplen en el alcance medido, {{RNF_PARCIAL}} son parciales y {{RNF_PEND}} quedan pendientes o no acreditados (ver [QA_Gates_Report](../qa/QA_Gates_Report.md)).
 
-### 5.2 RNF
+### 5.2 Defectos encontrados en E4
 
-Los 21 RNF se midieron con método, resultado y veredicto en [RNF_Mediciones](../E3/RNF_Mediciones.md). El resumen honesto es:
-
-- **Cumplen en el alcance local:** R02, R03, R04, S01, S02, S04, U03, C01, C02, M01, M02 y M03, con las condiciones de cada fila.
-- **Parciales:** R01 (sin p75/INP de campo), D02 (RTO local, RPO no operativo), S05 (supresión activa, sin estudio real), U01 (axe, sin revisión manual), P01/P02 (CI y runbook, sin segundo operador humano).
-- **No acreditados:** D01 (disponibilidad mensual), S03 (TLS y cifrado integral) y U02 (validación con usuarios).
-
-No se presenta un RNF parcial como cumplido. La distinción entre «medido en local» y «validado en operación» se mantiene en todo el informe.
+| Defecto | Cómo se encontró | Corrección |
+| --- | --- | --- |
+| Plantillas de catálogo, ficha, guardados y comparación sin contexto tras la integración de #26 | Inspección de plantillas contra vistas | Contexto corregido y pruebas de render |
+| Perfil RIASEC desactualizado al editar respuestas completas | Prueba de regresión RF-12 | Recálculo transaccional |
+| Período de arancel que superaba `varchar(35)` | Carga en PostgreSQL (SQLite no limita) | Validación de largos en el contrato |
+| `FOR UPDATE` con outer join en `purgar_datos` | Suite en PostgreSQL | `FOR UPDATE OF auth_user` |
+| Atribución CC BY-ND 4.0 ausente | Revisión de la licencia (SCI-04) | Atribución en el cuestionario y en el PDF |
+| Respaldos sin registro tras restaurar | Job `docker` de la CI | Registro desde los archivos verificables |
 
 ### 5.3 Validación con usuarios
 
-El protocolo de [Validación_Usuarios](../E3/Validacion_Usuarios.md) define cinco tareas, consentimiento, análisis y regla de decisión (4/5 para RNF-U02). El CSV solo tiene encabezados: **no se ejecutaron sesiones reales**. Las encuestas E1 no son usabilidad; los tests, bots y evaluaciones de IA no son estudiantes. Por eso la validación se declara **pendiente**, no «casi completa».
-
-### 5.4 Defectos
-
-[Defectos.csv](../E3/Defectos.csv) registra D01–D08. D01–D05 y D08 están cerrados con evidencia; D06 (uso externo) y D07 (TLS/cifrado integral) siguen abiertos. Ningún defecto abierto se oculta en el resumen ejecutivo.
+**Pendiente.** El protocolo de [validación](validacion.md) define cinco tareas, consentimiento y la regla de decisión (4/5 para RNF-U02). Este informe no usa resultados de sesiones: por decisión del coordinador, la validación de usuarios queda pendiente y se completará con sesiones reales con personas adultas externas al equipo. Las pruebas automatizadas, la E2E y la encuesta de E1 no son validación de usabilidad.
 
 ## 6. Economía y ética
 
 ### 6.1 Costos
 
-El presupuesto E1 estimó 400 HH + 100 HH de reserva, con una caja máxima de CLP 100.000. La ejecución acreditada no tiene desembolsos nuevos: no se contrató hosting, dominio, validación ni licencia. El costo de la recuperación E2 fue CLP 0 incremental; el paquete añade 5,3 MB al repositorio.
+- **Presupuesto E1:** 400 HH más 100 HH de reserva y una caja máxima de CLP 100.000. La ejecución acreditada no tiene desembolsos.
+- **Cotización de operación** (10/12/2026, precios públicos del proveedor): piloto mínimo de ≈ USD 37–39 al mes, y ≈ USD 90–110 al mes con margen para el SLO ([modelo de costos](../commercial/modelo_costos.md)).
+- **Precio de venta** (BIZ-02): CLP 6.000–8.000 por estudiante al año, con un mínimo de CLP 450.000. Es una **hipótesis**.
+- **Lectura:** la infraestructura no es la barrera. Las horas de soporte, la asesoría legal y la validación psicométrica no están cotizadas.
 
-La valorización de E3 usa un rango de ingreso de egresados (CLP 2,5–3,0 millones/mes) convertido a 182 h/mes: CLP 13.736–16.484/h; para 400 HH, CLP 5.494.400–6.593.600. Es una sensibilidad, no una cotización. No hay HH reales por integrante, por lo que no se calcula variación. El detalle está en [Costos E4](gestion/Costos.md).
+**Pendiente (ACA-04):** las HH reales de cuatro integrantes, sin las cuales no se calcula la variación plan versus ejecución. Detalle en [Costos E4](gestion/Costos.md).
 
 ### 6.2 Ética, legalidad y responsabilidad
 
-El sistema trata datos de estudiantes, potencialmente menores. El diseño responde con minimización (sin RUT por defecto), alias, sesión de 30 min, aislamiento por propietario, cifrado de respuestas y supresión. Pero el cifrado no cubre todo el almacenamiento, no hay TLS público ni KMS, y la demo no debe usarse con datos reales.
+Medidas implementadas:
 
-Las decisiones pendientes son explícitas: visibilidad y licencia del repositorio; permiso de la marca UdeC; metadatos de documentos; exposición de un tercero en comentarios docentes; instrumento autorizado para RF-02; y tratamiento de datos de menores. El proyecto decidió **no** implementar ranking, diagnóstico, chat IA, pago ni recomendación automática. También decidió no inventar participantes, firmas, horas ni aprobaciones.
+- Minimización: sin RUT, nombre, correo ni fecha de nacimiento.
+- Consentimiento versionado por tramo de edad.
+- Menores de 14 solo por invitación con autorización del representante.
+- Agregados k ≥ 10, exportación y supresión, retención.
+- Atribución de licencias y no ranking.
 
-La declaración de IA de E3 se conserva; la de E4 está en [Declaracion_IA_E4](Declaracion_IA_E4.md). La responsabilidad académica de revisar, comprender y defender el material sigue en el equipo.
+La [DPIA](../privacy/DPIA_Inventario_Bases_Juridicas.md) y la [checklist legal](../commercial/legal-checklist.md) dejan explícito lo que **no está aprobado**:
+
+- Titularidad del código entre los integrantes y la UdeC.
+- Licencia del repositorio y marca.
+- Si calcular y sugerir con el Mini-IP lo convierte en una «extensión» que exigiría la Developer License y su validación.
+- Contrato con establecimientos y anexo de encargo de tratamiento.
+- Proveedor de hosting y transferencia internacional.
+
+Ningún ítem bloqueante tiene aprobación profesional. La declaración de IA está en [Declaracion_IA_E4](Declaracion_IA_E4.md).
 
 ## 7. Operación y continuidad
 
-La operación actual es una demo local: runtime fuera de Git, claves en `.runtime/`, SQLite, Gunicorn en loopback y datos sintéticos. El runbook de H1 permite inicializar, migrar, importar el catálogo y levantar el servicio. La restauración se midió con un snapshot consistente y verificación de integridad; el RTO local fue 0,496 s.
+El [runbook](../operations/runbook.md) cubre:
 
-Lo que falta para operar:
+- Arquitectura y SLO de 99,5 %, con RPO ≤ 24 h y RTO ≤ 4 h.
+- Despliegue, rollback y cola con DLQ.
+- Alertas con umbrales y webhook.
+- Respaldo y restauración, incidentes por severidad, rotación de secretos y baja de establecimientos.
 
-- Entornos diferenciados y PostgreSQL probado (ENG-01).
-- TLS, cifrado integral, KMS y política de retención (ENG-02).
-- Monitoreo, alertas, respaldos periódicos y responsable de incidentes.
-- Purga de respaldos y retiro operativo de datos.
-- Instalación por un segundo integrante y runbook validado por esa persona.
-- Deuda técnica con dueño y esfuerzo estimado.
+La continuidad es **técnicamente reproducible**: la CI reconstruye, publica, respalda y restaura la imagen en cada push.
 
-No hay un responsable aceptado para el período siguiente. Por eso la continuidad se declara **parcial**: existe un plan local y un mecanismo de restauración, no una operación institucional.
+**Pendiente:**
+
+- Un segundo operador ejecuta el runbook con cronómetro (RNF-P01/P02).
+- Titulares de guardia y custodios de claves.
+- Hosting contratado, para medir el SLO mensual (RNF-D01).
 
 ## 8. Conclusiones
 
-El proyecto cumplió los objetivos técnicos de su alcance local: recorrido completo, persistencia, aislamiento por propietario, cifrado de respuestas, catálogo importable y comparación sin ganador. La verificación tiene cifras reproducibles y límites declarados. La recuperación E2 cerró una brecha documental concreta: 79 activos inventariados, 76 coincidencias byte a byte y 51 enlaces locales sin errores.
+El proyecto cumplió los objetivos técnicos de un producto desplegable:
 
-No cumplió los objetivos que dependen de personas o de operación real: validación con estudiantes, instrumento autorizado, TLS/cifrado integral, PostgreSQL, segundo operador, licencia y marca. Presentar esos puntos como cumplidos sería falso. La conclusión correcta es **demo académica verificada, validación pendiente**.
+- Recorrido completo del estudiante con instrumento autorizado y atribuido.
+- Panel institucional que protege a los menores.
+- Datos oficiales con procedencia y rollback.
+- Seguridad probada y operación reproducible con evidencia en PostgreSQL y en tres motores de navegador.
 
-Qué se haría distinto: congelar requisitos y resolver RF-02 antes de construir la ficha; separar entornos desde el inicio; executar la validación con usuarios en paralelo al desarrollo, no al final; y registrar horas y actas durante el semestre, no reconstruirlas después. Estas son lecciones de ingeniería, no una justificación retroactiva.
+La integración final también mostró que **la CI en SQLite ocultaba defectos que PostgreSQL detectó**, y que las pruebas de regresión encuentran errores que la revisión no ve.
+
+No cumplió los objetivos que dependen de personas o de terceros:
+
+- Validación de usuarios: pendiente por decisión.
+- Validación psicométrica.
+- Revisión legal y contratos.
+- Hosting real con TLS y KMS, prueba de penetración y segundo operador.
+- Horas, actas, reflexiones y ensayo.
+
+Presentarlos como cumplidos sería falso. La conclusión correcta es: **listo técnicamente para un piloto con datos sintéticos y para producción una vez cerrados los gates legales y de validación; lanzamiento comercial no-go** hasta entonces ([gates](../release/gates.md)).
+
+Qué haríamos distinto:
+
+- Congelar el instrumento y su licencia antes de construir.
+- Correr la CI sobre la base de producción desde el primer día.
+- Validar con usuarios en paralelo al desarrollo.
+- Registrar horas y actas durante el semestre.
+- Exigir CI en verde antes de abrir un PR.
 
 ## Anexo A · Siete artefactos
 
 | # | Artefacto | Ubicación | Estado |
 | --- | --- | --- | --- |
-| 1 | Caso y stakeholders | [SRS E3 §2](../E3/SRS_IEEE830_E3.md), [encuestas](../E3/Encuestas_Reanalisis.md) | Sólido con límite muestral |
-| 2 | Requisitos priorizados | [SRS E3 §3–4](../E3/SRS_IEEE830_E3.md), [matriz H1](../H1/Matriz_Requisitos.md) | Parcial por RF-02 |
-| 3 | Modelos y cálculos | [Ciencias](../E3/Ciencias_Ingenieria.md), [modelos](../modelos/) | Sólido con límites |
+| 1 | Caso y stakeholders | §2, [SRS E3 §2](../E3/SRS_IEEE830_E3.md), [encuestas](../E3/Encuestas_Reanalisis.md) | Sólido con límite muestral |
+| 2 | Requisitos priorizados | [SRS v3.0](SRS_v3_Final.md) | Sólido; falta la aprobación cruzada |
+| 3 | Modelos y cálculos | §4, [modelos E4](../modelos/), [Ciencias](../E3/Ciencias_Ingenieria.md) | Sólido con límites |
 | 4 | Tres soluciones | [Dossier E2 §3](../antecedentes/Dossier_E2_Completo.md) | Sólido como diseño |
-| 5 | Matriz ponderada | [CSV](../antecedentes/Matriz_Decision_E2.csv), [XLSX](../antecedentes/Matriz_Decision_E2.xlsx) | Sólido como juicio |
-| 6 | Riesgos | [Matriz E4](gestion/Matriz_Riesgos.md) | Parcial por HH/operación |
-| 7 | Trade-offs | [Iteraciones](../E3/Respuesta_Docente_Iteraciones.md) | Parcial por efecto no medido |
+| 5 | Matriz ponderada y sensibilidad | [CSV](../antecedentes/Matriz_Decision_E2.csv), [sensibilidad](../../evidencia/sensibilidad_matriz.json) | Sólido |
+| 6 | Riesgos | [Matriz E4](gestion/Matriz_Riesgos.md), [DPIA](../privacy/DPIA_Inventario_Bases_Juridicas.md) | Parcial por HH y operación |
+| 7 | Trade-offs | §3.3, [ADR-001..004](../adr/) | Sólido |
 
 ## Anexo B · Matriz R4
 
-La trazabilidad de los 12 criterios, con pesos y brechas, está en [Matriz_R4](Matriz_R4.md). No se asigna nota.
+Trazabilidad de los 12 criterios en [Matriz_R4](Matriz_R4.md). No se asigna nota.
 
 ## Anexo C · Correspondencia ABET F.2
 
-La redacción exacta del anexo F.2 debe cotejarse con el enunciado del curso. Esta tabla usa los siete resultados de ABET como referencia y declara la evidencia local; no sustituye esa cotejación.
+La redacción exacta del anexo F.2 debe cotejarse con el enunciado del curso.
 
 | Resultado | Evidencia | Estado |
 | --- | --- | --- |
-| 1. Identificar, formular y resolver problemas complejos de ingeniería | SRS, problema, requisitos, recorrido y comparación | Parcial: falta validación externa |
-| 2. Aplicar diseño de ingeniería con restricciones | Tres alternativas, matriz, restricciones RC-01..07 | Sólido como diseño |
-| 3. Comunicar eficazmente | Informe, guion, dossier y defensa preparada | Pendiente de ensayo y revisión |
-| 4. Reconocer responsabilidades éticas y profesionales | Exposición, licencias, decisiones pendientes | Parcial: faltan decisiones humanas |
-| 5. Funcionar en equipo | Roles, issues y plantillas | Pendiente de actas y HH |
-| 6. Desarrollar y conducir experimentación | Pruebas, RNF, carga, restauración | Parcial: local, sin operación |
-| 7. Adquirir y aplicar conocimiento nuevo | Bitácora, ciencias, iteraciones | Pendiente de reflexión individual |
+| 1. Resolver problemas complejos de ingeniería | SRS v3.0, recorrido, comparación, panel | Parcial: falta validación externa |
+| 2. Diseño con restricciones | Alternativas, matriz y sensibilidad, ADR-001..004 | Sólido |
+| 3. Comunicar eficazmente | Informe, guion y defensa | Pendiente de ensayo y revisión |
+| 4. Responsabilidad ética y profesional | DPIA, checklist legal, k ≥ 10, atribución | Parcial: faltan decisiones humanas |
+| 5. Trabajo en equipo | Issues, PR y roles | Pendiente de actas y HH |
+| 6. Experimentación | Carga, E2E, restauración y sensibilidad | Sólido como medición local y en CI |
+| 7. Aprender y aplicar conocimiento nuevo | Ley 21.719/21.855, ASVS 5.0, licencias O*NET | Pendiente de reflexión individual |
 
 ## Anexo D · Declaración de IA
 
-Ver [Declaracion_IA_E4](Declaracion_IA_E4.md). La declaración E3 se conserva como registro histórico.
+Ver [Declaracion_IA_E4](Declaracion_IA_E4.md). La versión 2.0 de este informe, el SRS v3.0, los ADR, la DPIA, la matriz ASVS, el runbook y las correcciones de código de E4 se elaboraron con asistencia de Claude (Anthropic) a pedido del coordinador. La responsabilidad de revisar, comprender y defender el material es del equipo.
 
 ## Anexo E · Referencias
 
-- [SRS E3](../E3/SRS_IEEE830_E3.md), [Trazabilidad](../E3/Trazabilidad_RF_RB.md), [RNF](../E3/RNF_Mediciones.md), [Ciencias](../E3/Ciencias_Ingenieria.md).
-- [Validación](../E3/Validacion_Usuarios.md), [Defectos](../E3/Defectos.csv), [Costos y riesgos E3](../E3/Costos_Riesgos_Plan.md).
-- [Paquete E2](../antecedentes/README.md), [inventario](../antecedentes/INVENTARIO.csv), [procedencia](../antecedentes/PROCEDENCIA_E2.md).
-- [Documentación H1](../H1/README.md), [Matriz de requisitos](../H1/Matriz_Requisitos.md), [Exposición y licencias](../H1/Exposicion_y_Licencias.md).
-- [Rúbricas del curso](../fuentes/Rubricas_Proyecto_Semestral.pdf), [enunciado](../fuentes/Enunciado_Proyecto_Semestral.pdf), [SRS E1](../fuentes/SRS_E1_original.pdf).
-- Django 5.2: <https://docs.djangoproject.com/en/5.2/topics/auth/passwords/>, <https://docs.djangoproject.com/en/5.2/ref/csrf/>.
-- `cryptography` AESGCM: <https://cryptography.io/en/latest/hazmat/primitives/aead/#cryptography.hazmat.primitives.ciphers.aead.AESGCM>.
-- NIST SP 800-38D: <https://csrc.nist.gov/pubs/sp/800/38/d/final>.
-- WCAG 2.1/2.2: <https://www.w3.org/TR/WCAG21/>, <https://www.w3.org/TR/WCAG22/>.
+- Proyecto: [SRS v3.0](SRS_v3_Final.md), [SRS E3](../E3/SRS_IEEE830_E3.md), [QA](../qa/QA_Gates_Report.md), [runbook](../operations/runbook.md), [gates](../release/gates.md).
+- Ley 19.628, Ley 21.719 y Ley 21.855 (vigencia de la reforma al 15-10-2027): <https://www.bcn.cl/leychile>.
+- O*NET Career Exploration Tools License: <https://www.onetcenter.org/license_tools.html>. CC BY-ND 4.0: <https://creativecommons.org/licenses/by-nd/4.0/>.
+- OWASP ASVS 5.0: <https://owasp.org/www-project-application-security-verification-standard/>.
+- Decreto U. de C. Nº 2025-158 (aranceles 2026): <https://documentos.udec.cl/>.
+- DEMRE, Oferta definitiva Admisión 2027: <https://acceso.mineduc.cl/>.
+- Django 5.2, `cryptography` AESGCM, NIST SP 800-38D, RFC 6238 (TOTP), WCAG 2.1/2.2.
 
 ## Anexo F · Estado de evidencia
 
 | Categoría | Qué significa | Dónde |
 | --- | --- | --- |
-| Implementado | El código existe y el flujo se ejecuta | `orienta/`, `templates/`, migraciones |
-| Medido | Hay una ejecución local con cifras | `evidencia/*.json`, `evidencia/*.log` |
-| Validado con personas | Sesiones reales, consentimiento y análisis | No acreditado |
-| Pendiente / bloqueado | Depende de decisión humana u operación | Matriz R4 y gestión E4 |
-
-Este anexo evita que un lector confunda «medido en local» con «validado en uso real».
+| Implementado | El código existe y tiene pruebas | `orienta/`, `tests/`, migraciones |
+| Medido | Ejecución con cifras, SHA y entorno | `evidencia/*.json`, CI |
+| Validado con personas | Sesiones reales, consentimiento y análisis | **Pendiente** |
+| Pendiente o bloqueado | Depende de una decisión humana, de terceros o de operación real | [gates](../release/gates.md), [checklist legal](../commercial/legal-checklist.md) |
