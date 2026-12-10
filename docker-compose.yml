@@ -33,7 +33,11 @@ services:
         condition: service_healthy
     ports:
       - "127.0.0.1:${WEB_PORT:-8000}:8000"
+    volumes:
+      # Registro de supresiones: se respalda aparte de la base (ver runbook).
+      - orienta_state:/var/lib/orienta
     restart: unless-stopped
 
 volumes:
   postgres_data:
+  orienta_state:

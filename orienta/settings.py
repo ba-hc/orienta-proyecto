@@ -74,8 +74,22 @@ def _load_payload_key() -> bytes:
     return (RUNTIME / "payload.key").read_bytes()
 
 
+def _load_previous_payload_keys() -> list[bytes]:
+    """Claves anteriores (separadas por coma) aceptadas solo para descifrar durante una rotación."""
+    raw = _secret("ORIENTA_PAYLOAD_KEYS_PREVIOUS") or ""
+    keys = []
+    for item in (part.strip() for part in raw.split(",")):
+        if item:
+            key = base64.urlsafe_b64decode(item + "=" * (-len(item) % 4))
+            if len(key) != 32:
+                raise ImproperlyConfigured("Cada clave anterior debe codificar 32 bytes.")
+            keys.append(key)
+    return keys
+
+
 SECRET_KEY = _load_secret_key()
 PAYLOAD_KEY = _load_payload_key()
+PAYLOAD_KEYS_PREVIOUS = _load_previous_payload_keys()
 DEBUG = _env_bool("DJANGO_DEBUG", False) and not IS_DEPLOYED
 ALLOWED_HOSTS = _env_list(
     "DJANGO_ALLOWED_HOSTS", "" if IS_DEPLOYED else "127.0.0.1,localhost,testserver"
@@ -193,16 +207,41 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 DATA_UPLOAD_MAX_MEMORY_SIZE = 65536
 DATA_UPLOAD_MAX_NUMBER_FIELDS = 60
+# ENG-02 · privacidad y seguridad
+ORIENTA_PRIVACY_NOTICE_VERSION = "AVISO-2026-12-v1"
+ORIENTA_MIN_SELF_SIGNUP_AGE_BAND = "14-17"
+# Cuentas sin actividad se suprimen pasado este plazo (purgar_datos). Valor provisional:
+# lo fija la revisión legal (BIZ-01) y se informa en el aviso de privacidad.
+ORIENTA_RETENTION_DAYS = int(os.environ.get("ORIENTA_RETENTION_DAYS", "365"))
+ORIENTA_AUDIT_RETENTION_DAYS = int(os.environ.get("ORIENTA_AUDIT_RETENTION_DAYS", "180"))
+ORIENTA_THROTTLE = {
+    "window_seconds": int(os.environ.get("ORIENTA_THROTTLE_WINDOW", "900")),
+    "per_alias": int(os.environ.get("ORIENTA_THROTTLE_PER_ALIAS", "8")),
+    "per_ip": int(os.environ.get("ORIENTA_THROTTLE_PER_IP", "40")),
+}
+ORIENTA_TRUST_X_FORWARDED_FOR = _env_bool("ORIENTA_TRUST_X_FORWARDED_FOR", False)
+# Registro de supresiones fuera de la base, para reaplicarlas tras restaurar un respaldo.
+ORIENTA_TOMBSTONE_LOG = os.environ.get("ORIENTA_TOMBSTONE_LOG") or str(
+    RUNTIME / "supresiones.jsonl"
+)
+
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
+    "filters": {"sin_pii": {"()": "orienta.security.PIISanitizingFilter"}},
     "formatters": {
         "technical": {
             "format": "{asctime} {levelname} {name} env=" + DJANGO_ENV + " {message}",
             "style": "{",
         }
     },
-    "handlers": {"console": {"class": "logging.StreamHandler", "formatter": "technical"}},
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "formatter": "technical",
+            "filters": ["sin_pii"],
+        }
+    },
     "loggers": {
         "orienta": {"handlers": ["console"], "level": os.environ.get("ORIENTA_LOG_LEVEL", "INFO")},
         # Los errores 4xx/5xx los registra ResponsePolicy sin URL ni query string.

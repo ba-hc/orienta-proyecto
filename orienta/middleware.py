@@ -16,6 +16,11 @@ class ResponsePolicy:
         )
         # Los formularios deben conservar un Origin verificable para CSRF.
         response["Referrer-Policy"] = "same-origin"
+        response["Permissions-Policy"] = (
+            "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        )
+        response["Cross-Origin-Opener-Policy"] = "same-origin"
+        response["Cross-Origin-Resource-Policy"] = "same-origin"
         response["Cache-Control"] = "no-store"
         response["X-Request-ID"] = correlation
         if response.status_code >= 400:

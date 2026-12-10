@@ -59,6 +59,22 @@ ITEMS = [
 ]
 
 
+def payload_keys() -> list[bytes]:
+    """Clave vigente primero y luego las anteriores aún aceptadas para descifrar (rotación)."""
+    return [settings.PAYLOAD_KEY, *getattr(settings, "PAYLOAD_KEYS_PREVIOUS", [])]
+
+
+def _decrypt_with_rotation(blob: bytes, aad: bytes) -> bytes:
+    from cryptography.exceptions import InvalidTag
+
+    for key in payload_keys():
+        try:
+            return AESGCM(key).decrypt(blob[:12], blob[12:], aad)
+        except InvalidTag:
+            continue
+    raise InvalidTag()
+
+
 def encrypt_response(process_id, item, value):
     nonce = os.urandom(12)
     aad = f"{process_id}:{item}:ORIENTA-EXPLORA-1".encode()
@@ -68,7 +84,7 @@ def encrypt_response(process_id, item, value):
 def decrypt_response(response):
     blob = bytes(response.encrypted_value)
     aad = f"{response.process_id}:{response.item}:ORIENTA-EXPLORA-1".encode()
-    value = int(AESGCM(settings.PAYLOAD_KEY).decrypt(blob[:12], blob[12:], aad))
+    value = int(_decrypt_with_rotation(blob, aad))
     if not 1 <= value <= 5:
         raise ValueError("Respuesta fuera de escala")
     return value
@@ -128,7 +144,7 @@ def decrypt_riasec_response(
 ) -> int:
     blob = bytes(response.encrypted_value)
     aad = f"{response.process_id}:{response.item}:{version}".encode()
-    value = int(AESGCM(settings.PAYLOAD_KEY).decrypt(blob[:12], blob[12:], aad))
+    value = int(_decrypt_with_rotation(blob, aad))
     if not (0 <= value <= 4):
         raise RiasecValidationError("Respuesta descifrada fuera de escala (0..4).")
     return value
