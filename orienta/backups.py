@@ -83,7 +83,8 @@ def dump_bytes() -> tuple[str, bytes]:
             check=False,
         )
         if result.returncode != 0:
-            raise BackupError("pg_dump falló (revisa conexión y versión del cliente).")
+            detail = result.stderr.decode("utf-8", "replace").strip()[-400:]
+            raise BackupError(f"pg_dump falló: {detail}")
         return engine, result.stdout
     source = settings.DATABASES["default"]["NAME"]
     with tempfile.TemporaryDirectory() as temp:
@@ -169,7 +170,8 @@ def restore(path: str) -> str:
             check=False,
         )
         if result.returncode != 0:
-            raise BackupError("pg_restore falló.")
+            detail = result.stderr.decode("utf-8", "replace").strip()[-400:]
+            raise BackupError(f"pg_restore falló: {detail}")
     else:
         Path(settings.DATABASES["default"]["NAME"]).write_bytes(data)
     return engine
