@@ -10,7 +10,7 @@
 * **Fuentes primarias verificadas:**
   * Portal oficial en español *Mi Próximo Paso*: `https://www.miproximopaso.org/explore/ip`
   * Documentación técnica O*NET Resource Center: `https://www.onetcenter.org/IP.html` (actualizado al 2026-10-06)
-  * Licencia oficial O*NET Career Exploration Tools: `https://www.onetcenter.org/license_cet.html`
+  * Licencia oficial O*NET Career Exploration Tools: `https://www.onetcenter.org/license_tools.html` (verificado el 10-12-2026; la URL `license_cet.html` responde 404)
 * **Versión fijada en repositorio:** `onet-mini-ip-es` (`1.0-official-es`).
 * **Artefacto canónico:** `data/instrumento_mini_ip_es_v1.json`
 * **SHA-256 del artefacto:** `a7c1f6a7a5a9f7560a45fd58fef1bca583fb24a9ec2214581bd5780ba1d44d7e`, sobre el archivo con finales de línea **LF**, que es lo que fija `.gitattributes` (`*.json eol=lf`) y verifica `orienta/riasec.py`. El valor `5d97758…` que figuraba antes corresponde al mismo contenido con finales CRLF (checkout en Windows). Se corrigió en SCI-04 (#28).
@@ -18,7 +18,7 @@
 
 ## 2. Licencia y atribución
 
-Conforme a *O*NET® Career Exploration Tools Content License* (`https://www.onetcenter.org/license_cet.html`), el O*NET® Interest Profiler™ se distribuye bajo dos modalidades:
+Conforme a *O*NET® Career Exploration Tools Content License* (`https://www.onetcenter.org/license_tools.html`), el O*NET® Interest Profiler™ se distribuye bajo dos modalidades:
 
 1. **CC BY-ND 4.0 (Uso sin modificaciones — modalidad aplicada en esta versión):** Permite copiar y redistribuir el instrumento verbatim siempre que se acredite la fuente original, se enlace la licencia (`https://creativecommons.org/licenses/by-nd/4.0/`) y no se redistribuyan versiones modificadas o extendidas.
 2. **O*NET Tools Developer License (Uso con modificaciones o extensiones):** Requerida si en el futuro (`SCI-03`) se adaptan ítems al español chileno (p. ej., ítem 28 *"high school"*), lo cual obliga a validar psicométricamente el instrumento derivado y declarar explícitamente las modificaciones.
