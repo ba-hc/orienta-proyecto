@@ -1,0 +1,21 @@
+digraph G { rankdir=LR; graph [bgcolor="white",fontname="Roboto",pad="0.3",ranksep="0.65",nodesep="0.35"]; node [shape=box,style="rounded,filled",fillcolor="#F3F6F9",color="#223C6A",fontname="Roboto",fontsize=12,margin="0.16"]; edge [color="#53677B",fontname="Roboto",fontsize=9]; node[shape=record];
+label="Orienta E4 · modelo de datos (orienta/models.py, migraciones 0001–0008)"; labelloc=t; fontsize=14;
+User[label="User Django|alias UNIQUE|hash PBKDF2"];
+Consent[label="ConsentRecord|usuario + aviso UNIQUE|tramo edad / base"];
+Process[label="Process|UUID PK|propietario 1:1|instrumento / scoring"];
+Resp[label="InterestResponse|proceso + ítem UNIQUE|valor cifrado AES-GCM"];
+Res[label="RiasecResult|proceso 1:1|R I A S E C 0..20 CHECK|clave idempotente"];
+Prio[label="Priority|proceso + dimensión UNIQUE|nivel 1..3 CHECK"];
+Saved[label="SavedOffer|proceso + oferta UNIQUE"];
+Comp[label="Comparison|proceso 1:1|A != B CHECK"];
+Offer[label="Offer|código + ciclo UNIQUE"]; Datum[label="Datum|oferta + dimensión UNIQUE|valor NULL / unidad / período"]; Source[label="Source|URL + SHA UNIQUE"]; Campus[label="Campus|región"]; Career[label="Career"];
+Batch[label="DataBatch|estado previo JSON|revertido"];
+Org[label="Organization|slug UNIQUE|cupos / activo"]; Mem[label="Membership|usuario + org UNIQUE|admin / orientador"]; Cohort[label="Cohort|org + nombre + año UNIQUE"]; Inv[label="Invitation|hash token UNIQUE|caducidad / un uso|autorización representante"]; Enr[label="Enrollment|usuario 1:1|comparte avance"];
+TOTP[label="TOTPDevice|usuario 1:1|secreto cifrado"]; Thr[label="ThrottleBucket|clave HMAC UNIQUE"]; Tomb[label="DeletionTombstone|seudónimo HMAC UNIQUE"];
+Job[label="Job|clave idempotente UNIQUE|estado / intentos / DLQ"]; Beat[label="WorkerHeartbeat"]; Bkp[label="BackupRecord|SHA / verificado"]; Audit[label="AuditEvent|tipo / fecha / correlación"];
+Rel[label="OccupationDatasetRelease|1 vigente por proveedor"]; Occ[label="Occupation"]; Map[label="CareerOccupationMapping|carrera + ocupación UNIQUE|estado"]; Rev[label="MappingReview|mapping + revisor UNIQUE"];
+Consent->User; Process->User[label="1:1 CASCADE"]; Resp->Process; Res->Process; Prio->Process; Saved->Process; Saved->Offer; Comp->Process; Comp->Offer;
+Offer->Campus; Offer->Career; Offer->Source; Datum->Offer; Datum->Source;
+Mem->User; Mem->Org; Cohort->Org; Inv->Org; Inv->Cohort; Enr->User[label="1:1"]; Enr->Cohort; TOTP->User;
+Occ->Rel; Map->Career; Map->Occ; Rev->Map; Rev->User;
+}

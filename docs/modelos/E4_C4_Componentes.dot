@@ -1,0 +1,12 @@
+digraph G { rankdir=TB; graph [bgcolor="white",fontname="Roboto",pad="0.3",ranksep="0.65",nodesep="0.35"]; node [shape=box,style="rounded,filled",fillcolor="#F3F6F9",color="#223C6A",fontname="Roboto",fontsize=12,margin="0.16"]; edge [color="#53677B",fontname="Roboto",fontsize=9];
+label="Orienta E4 · C4 nivel 3 (componentes de la aplicación Django)"; labelloc=t; fontsize=14;
+subgraph cluster_http { label="Capa HTTP"; style="rounded,dashed"; color="#53677B";
+ Views[label="views.py\nestudiante, privacidad, MFA,\nsugerencias"]; ViewsInst[label="views_institution.py\npanel, cursos, invitaciones,\nreportes firmados"]; Ops[label="operations.py\n/health/ready, /ops/metrics"]; MW[label="middleware.py\nCSP, COOP/CORP, correlación,\nlog sin PII"]; }
+subgraph cluster_dom { label="Dominio"; style="rounded,dashed"; color="#53677B";
+ Domain[label="domain.py\ncifrado AES-GCM con rotación,\ncomparación factual"]; Riasec[label="riasec.py\nMini-IP 30 ítems,\nscoring versionado, Pearson"]; Occ[label="occupations.py\nsugerencias, doble revisión"]; Inst[label="institutions.py\ninvitaciones, cupos,\nagregados k≥10, baja"]; Sec[label="security.py\nlímite HMAC, TOTP,\nlápidas, enlaces firmados"]; }
+subgraph cluster_data { label="Datos y operación"; style="rounded,dashed"; color="#53677B";
+ Cat[label="catalogue.py\nimportación atómica"]; Enr[label="enrichment.py\ncontrato, lotes revertibles"]; Jobs[label="jobs.py\ncola durable, reintentos, DLQ"]; Bk[label="backups.py\nrespaldo/restauración cifrados"]; PDF[label="report_pdf.py\ninforme versionado + atribución"]; }
+Models[label="models.py (ORM)",shape=cylinder];
+MW->Views; MW->ViewsInst; Views->Domain; Views->Riasec; Views->Occ; Views->Sec; Views->PDF; ViewsInst->Inst; ViewsInst->Jobs; ViewsInst->Sec; Ops->Jobs; Ops->Bk;
+Jobs->Cat; Jobs->Enr; Jobs->Inst; Domain->Models; Riasec->Models; Occ->Models; Inst->Models; Sec->Models; Cat->Models; Enr->Models; Jobs->Models; Bk->Models;
+}
