@@ -106,11 +106,20 @@ jobs:
       - name: Prueba de humo
         run: |
           for i in $(seq 1 30); do
-            if curl -fsS -H 'Host: localhost' http://127.0.0.1:8000/health/; then exit 0; fi
+            if curl -fsS -H 'Host: localhost' http://127.0.0.1:8000/health/ready/; then exit 0; fi
             sleep 2
           done
           docker compose logs web
           exit 1
+      - name: Cola, respaldo cifrado y restauración en la imagen
+        run: |
+          echo "ORIENTA_BACKUP_KEY=$(python3 -c 'import base64,secrets;print(base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())')" >> .env
+          docker compose run --rm web manage encolar retention_purge
+          docker compose run --rm web manage procesar_trabajos --una-vez
+          docker compose run --rm web manage respaldar
+          latest=$(docker compose run --rm web sh -c 'ls -1 /var/lib/orienta/respaldos/*.orbk | tail -1' | tr -d '\r')
+          docker compose run --rm web manage restaurar "$latest" --aplicar
+          docker compose run --rm web manage revisar_alertas
       - name: Detener
         if: always()
         run: docker compose down -v

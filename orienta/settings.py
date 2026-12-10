@@ -108,7 +108,7 @@ INSTALLED_APPS = [
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
-    "whitenoise.middleware.WhiteNoiseMiddleware",
+    *(["whitenoise.middleware.WhiteNoiseMiddleware"] if IS_DEPLOYED else []),
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -185,7 +185,7 @@ X_FRAME_OPTIONS = "DENY"
 if IS_DEPLOYED:
     SECURE_SSL_REDIRECT = _env_bool("DJANGO_SECURE_SSL_REDIRECT", True)
     # La sonda interna del contenedor consulta /health/ por HTTP en loopback.
-    SECURE_REDIRECT_EXEMPT = [r"^health/$"]
+    SECURE_REDIRECT_EXEMPT = [r"^health/$", r"^health/ready/$"]
     SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "31536000"))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = _env_bool("DJANGO_HSTS_INCLUDE_SUBDOMAINS", True)
     SECURE_HSTS_PRELOAD = _env_bool("DJANGO_HSTS_PRELOAD", False)
@@ -224,6 +224,18 @@ ORIENTA_TRUST_X_FORWARDED_FOR = _env_bool("ORIENTA_TRUST_X_FORWARDED_FOR", False
 ORIENTA_TOMBSTONE_LOG = os.environ.get("ORIENTA_TOMBSTONE_LOG") or str(
     RUNTIME / "supresiones.jsonl"
 )
+
+# ENG-03 · operación
+ORIENTA_METRICS_TOKEN = _secret("ORIENTA_METRICS_TOKEN") or ""
+ORIENTA_ALERT_WEBHOOK = _secret("ORIENTA_ALERT_WEBHOOK") or ""
+ORIENTA_BACKUP_DIR = os.environ.get("ORIENTA_BACKUP_DIR") or str(RUNTIME / "respaldos")
+ORIENTA_BACKUP_RETENTION_DAYS = int(os.environ.get("ORIENTA_BACKUP_RETENTION_DAYS", "30"))
+ORIENTA_JOB_LOCK_SECONDS = int(os.environ.get("ORIENTA_JOB_LOCK_SECONDS", "600"))
+ORIENTA_ALERTS = {
+    "backup_max_age_seconds": 26 * 3600,
+    "worker_max_silence_seconds": 300,
+    "job_max_wait_seconds": 900,
+}
 
 LOGGING = {
     "version": 1,

@@ -1,122 +1,83 @@
-import hashlib
-import json
-import time
-from dataclasses import dataclass, field
-from datetime import datetime, timezone
+"""Sondas y métricas operativas (ENG-03). Sin datos personales: solo conteos y edades."""
+
+from __future__ import annotations
+
+import hmac
+
+from django.conf import settings
 from django.db import connection
-from django.http import JsonResponse
+from django.db.migrations.executor import MigrationExecutor
+from django.http import Http404, HttpResponse, JsonResponse
+from django.utils import timezone
+from django.views.decorators.http import require_GET
+
+from .jobs import queue_stats
+from .models import BackupRecord
 
 
-@dataclass
-class DurableJob:
-    job_id: str
-    tenant_id: str
-    task_type: str
-    idempotency_key: str
-    status: str = "PENDING"
-    attempts: int = 0
-    max_attempts: int = 3
-    backoff_seconds: tuple[int, ...] = (10, 60, 300)
-    error_code: str = ""
-    created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
-    updated_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+def _pending_migrations() -> int:
+    executor = MigrationExecutor(connection)
+    return len(executor.migration_plan(executor.loader.graph.leaf_nodes()))
 
 
-class IdempotentTaskQueue:
-    """Cola durable idempotente para PDF/ETL con reintentos exponenciales y DLQ sin PII."""
-
-    def __init__(self):
-        self._jobs: dict[str, DurableJob] = {}
-        self._dlq: list[dict] = []
-        self._processed_count: int = 0
-
-    @staticmethod
-    def build_idempotency_key(tenant_id: str, task_type: str, params: dict) -> str:
-        canonical = json.dumps(
-            {"tenant_id": tenant_id, "task_type": task_type, "params": params},
-            sort_keys=True,
-        )
-        return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
-
-    def enqueue(self, tenant_id: str, task_type: str, params: dict) -> tuple[DurableJob, bool]:
-        key = self.build_idempotency_key(tenant_id, task_type, params)
-        if key in self._jobs:
-            return self._jobs[key], False
-
-        job = DurableJob(
-            job_id=key[:12],
-            tenant_id=tenant_id,
-            task_type=task_type,
-            idempotency_key=key,
-        )
-        self._jobs[key] = job
-        return job, True
-
-    def process_with_retry(self, key: str, worker_fn) -> DurableJob:
-        job = self._jobs[key]
-        while job.attempts < job.max_attempts:
-            job.attempts += 1
-            job.updated_at = datetime.now(timezone.utc).isoformat()
-            try:
-                worker_fn()
-                job.status = "COMPLETED"
-                self._processed_count += 1
-                return job
-            except Exception as exc:
-                job.error_code = type(exc).__name__
-
-        job.status = "DLQ"
-        # DLQ almacena exclusivamente metadatos tecnicos sin payload ni datos personales (PII)
-        self._dlq.append(
-            {
-                "job_id": job.job_id,
-                "tenant_id": job.tenant_id,
-                "task_type": job.task_type,
-                "error_code": job.error_code,
-                "attempts": job.attempts,
-                "failed_at": job.updated_at,
-            }
-        )
-        return job
-
-    @property
-    def dlq_items(self) -> list[dict]:
-        return list(self._dlq)
-
-    def stats(self) -> dict:
-        return {
-            "total_enqueued": len(self._jobs),
-            "completed": self._processed_count,
-            "dlq_depth": len(self._dlq),
-        }
+def last_backup_age_seconds() -> int | None:
+    created = (
+        BackupRecord.objects.filter(verified=True)
+        .order_by("-created_at")
+        .values_list("created_at", flat=True)
+        .first()
+    )
+    return int((timezone.now() - created).total_seconds()) if created else None
 
 
-DEFAULT_QUEUE = IdempotentTaskQueue()
-
-
-def healthz_view(request):
-    """Sonda de disponibilidad (uptime), latencia de BD y estado de cola para monitoreo."""
-    start = time.perf_counter()
-    db_ok = False
+def readiness() -> tuple[bool, dict]:
+    checks: dict = {"database": "down"}
     try:
         with connection.cursor() as cursor:
-            cursor.execute("SELECT 1;")
-            db_ok = cursor.fetchone()[0] == 1
-    except Exception:
-        db_ok = False
+            cursor.execute("SELECT 1")
+            cursor.fetchone()
+        checks["database"] = "up"
+        checks["pending_migrations"] = _pending_migrations()
+        checks["queue"] = queue_stats()
+        checks["backup_age_seconds"] = last_backup_age_seconds()
+    except Exception as error:  # se informa la clase, no el mensaje
+        checks["error"] = type(error).__name__
+        return False, checks
+    ready = checks["database"] == "up" and checks["pending_migrations"] == 0
+    return ready, checks
 
-    latency_ms = round((time.perf_counter() - start) * 1000, 2)
-    queue_stats = DEFAULT_QUEUE.stats()
-    healthy = db_ok and queue_stats["dlq_depth"] < 50
 
+@require_GET
+def health_ready(request):
+    ready, checks = readiness()
     return JsonResponse(
-        {
-            "status": "ok" if healthy else "degraded",
-            "database": "up" if db_ok else "down",
-            "db_latency_ms": latency_ms,
-            "queue": queue_stats,
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-        },
-        status=200 if healthy else 503,
+        {"status": "ready" if ready else "not_ready", "env": settings.DJANGO_ENV, **checks},
+        status=200 if ready else 503,
     )
-    
+
+
+@require_GET
+def metrics(request):
+    """Métricas en formato Prometheus. Requiere ORIENTA_METRICS_TOKEN; sin él no existe."""
+    token = getattr(settings, "ORIENTA_METRICS_TOKEN", "")
+    supplied = request.headers.get("Authorization", "").removeprefix("Bearer ").strip()
+    if not token or not hmac.compare_digest(token, supplied):
+        raise Http404()
+    from django.contrib.auth.models import User
+
+    stats = queue_stats()
+    backup_age = last_backup_age_seconds()
+    lines = [
+        "# HELP orienta_jobs Trabajos por estado.",
+        "# TYPE orienta_jobs gauge",
+        *(f'orienta_jobs{{status="{k}"}} {stats[k]}' for k in ("pending", "running", "dead")),
+        "# TYPE orienta_job_oldest_pending_seconds gauge",
+        f"orienta_job_oldest_pending_seconds {stats['oldest_pending_seconds']}",
+        "# TYPE orienta_worker_last_seen_seconds gauge",
+        f"orienta_worker_last_seen_seconds {stats['worker_last_seen_seconds'] or -1}",
+        "# TYPE orienta_backup_age_seconds gauge",
+        f"orienta_backup_age_seconds {backup_age if backup_age is not None else -1}",
+        "# TYPE orienta_accounts gauge",
+        f"orienta_accounts {User.objects.count()}",
+    ]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; version=0.0.4")

@@ -38,6 +38,21 @@ services:
       - orienta_state:/var/lib/orienta
     restart: unless-stopped
 
+  worker:
+    image: orienta:local
+    command: ["worker"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-orienta}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-orienta}
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - orienta_state:/var/lib/orienta
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+
 volumes:
   postgres_data:
   orienta_state:
