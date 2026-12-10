@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 import secrets
 from pathlib import Path
 from playwright.sync_api import sync_playwright
@@ -15,7 +16,10 @@ args = parser.parse_args()
 axe = args.axe.read_text()
 results = []
 with sync_playwright() as p:
-    browser = p.chromium.launch()
+    launch = {}
+    if os.environ.get("ORIENTA_E2E_CHROMIUM"):
+        launch["executable_path"] = os.environ["ORIENTA_E2E_CHROMIUM"]
+    browser = p.chromium.launch(**launch)
     for width in (360, 1440):
         context = browser.new_context(
             viewport={"width": width, "height": 1000}, reduced_motion="reduce"
@@ -81,10 +85,19 @@ with sync_playwright() as p:
         page.locator("#confirm").fill("ELIMINAR")
         page.get_by_role("button", name="Eliminar definitivamente").click()
         context.close()
+    browser_version = browser.version
     browser.close()
 (ROOT / "evidencia/auditoria_web.json").write_text(
     json.dumps(
         {
+            "commit": __import__("subprocess")
+            .run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+            .stdout.strip(),
+            "fecha": __import__("datetime")
+            .datetime.now(__import__("datetime").timezone.utc)
+            .isoformat(),
+            "axe": "4.14.1",
+            "navegador": browser_version,
             "results": results,
             "limits": "Axe automático no sustituye lector de pantalla/inspección de todos los criterios. LCP/CLS son laboratorio local n=1 por ruta/ancho; no INP ni p75 de campo.",
         },

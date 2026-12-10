@@ -30,7 +30,11 @@ commit = subprocess.run(
 ).stdout.strip()
 with sync_playwright() as p:
     for engine in [name.strip() for name in args.navegadores.split(",") if name.strip()]:
-        browser = getattr(p, engine).launch(headless=True)
+        launch = {"headless": True}
+        if engine == "chromium" and os.environ.get("ORIENTA_E2E_CHROMIUM"):
+            # Navegador local ya instalado cuando la descarga de Playwright no es posible.
+            launch["executable_path"] = os.environ["ORIENTA_E2E_CHROMIUM"]
+        browser = getattr(p, engine).launch(**launch)
         for width in (1440, 360):
             context = browser.new_context(viewport={"width": width, "height": 1000})
             page = context.new_page()
@@ -55,7 +59,7 @@ with sync_playwright() as p:
             page.screenshot(path=str(out / f"{engine}-{width}-intereses.png"), full_page=True)
             assert "USDOL/ETA" in page.locator("main").inner_text()
             page.goto(BASE + "/ocupaciones/sugerencias/")
-            page.get_by_role("heading", name="Tu perfil").wait_for()
+            page.get_by_role("heading", name="Tu perfil", exact=True).wait_for()
             assert "ONET-MINI-IP-ES-V1" in page.locator("main").inner_text()
             page.screenshot(path=str(out / f"{engine}-{width}-sugerencias.png"), full_page=True)
             page.goto(BASE + "/prioridades/")
@@ -69,6 +73,9 @@ with sync_playwright() as p:
             page.locator("article.offer form button").click()
             page.goto(BASE + "/catalogo/?q=13086")
             page.locator("article.offer form button").click()
+            page.goto(BASE + "/catalogo/?campus=Chill%C3%A1n")
+            assert page.locator("article.offer").count() == 7
+            page.goto(BASE + "/guardados/")
             assert page.locator("article.offer").count() == 2
             page.goto(BASE + "/comparar/")
             options = page.locator("#id_offer_a option").evaluate_all(

@@ -1,0 +1,26 @@
+[
+  {
+    "engine": "chromium",
+    "version": "158.0.8127.107",
+    "width": 1440,
+    "status": "pass",
+    "seconds": 5.5,
+    "page_errors": [],
+    "horizontal_page_overflow": false,
+    "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+    "commit": "fec1db2",
+    "fecha": "2026-12-10T18:36:51.751466+00:00"
+  },
+  {
+    "engine": "chromium",
+    "version": "158.0.8127.107",
+    "width": 360,
+    "status": "pass",
+    "seconds": 5.17,
+    "page_errors": [],
+    "horizontal_page_overflow": false,
+    "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+    "commit": "fec1db2",
+    "fecha": "2026-12-10T18:36:56.972060+00:00"
+  }
+]
