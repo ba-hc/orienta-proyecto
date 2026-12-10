@@ -1,5 +1,5 @@
 # Imagen de producción de Orienta (ENG-01). Sin secretos: todo llega por entorno o *_FILE.
-FROM python:3.13-slim
+FROM python:3.13-slim-trixie
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -8,11 +8,18 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     DJANGO_ENV=prod \
     DJANGO_STATIC_ROOT=/app/staticfiles \
     ORIENTA_RUNTIME_DIR=/app/.runtime \
-    ORIENTA_TOMBSTONE_LOG=/var/lib/orienta/supresiones.jsonl
+    ORIENTA_TOMBSTONE_LOG=/var/lib/orienta/supresiones.jsonl \
+    ORIENTA_BACKUP_DIR=/var/lib/orienta/respaldos
 
 WORKDIR /app
 RUN groupadd --system --gid 10001 orienta \
     && useradd --system --uid 10001 --gid orienta --home-dir /app --no-create-home orienta
+
+# Cliente PostgreSQL 17 (Debian trixie) para respaldos. pg_dump/pg_restore deben tener la
+# misma versión mayor que el servidor: compose y CI usan postgres:17.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt ./
 RUN pip install -r requirements.txt

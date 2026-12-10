@@ -2,6 +2,7 @@
 
 import json
 import logging
+from io import StringIO
 import tempfile
 from datetime import timedelta
 from pathlib import Path
@@ -277,9 +278,9 @@ class RetentionAndTombstoneTests(TestCase):
     def test_purge_is_dry_run_by_default_and_removes_only_inactive(self):
         stale = self._user("inactiva_1", 31)
         self._user("activa_1", 2)
-        call_command("purgar_datos")
+        call_command("purgar_datos", stdout=StringIO())
         self.assertTrue(User.objects.filter(pk=stale.pk).exists())
-        call_command("purgar_datos", "--aplicar")
+        call_command("purgar_datos", "--aplicar", stdout=StringIO())
         self.assertFalse(User.objects.filter(username="inactiva_1").exists())
         self.assertTrue(User.objects.filter(username="activa_1").exists())
         self.assertEqual(DeletionTombstone.objects.count(), 1)
@@ -308,9 +309,9 @@ class RetentionAndTombstoneTests(TestCase):
         revived.set_password(PASSWORD)
         revived.save()
         Process.objects.create(owner_id=user_pk)
-        call_command("reaplicar_supresiones")
+        call_command("reaplicar_supresiones", stdout=StringIO())
         self.assertTrue(User.objects.filter(pk=user_pk).exists())
-        call_command("reaplicar_supresiones", "--aplicar")
+        call_command("reaplicar_supresiones", "--aplicar", stdout=StringIO())
         self.assertFalse(User.objects.filter(pk=user_pk).exists())
         self.assertFalse(Process.objects.filter(owner_id=user_pk).exists())
 
@@ -334,12 +335,12 @@ class KeyRotationTests(TestCase):
         self.assertTrue(base64.urlsafe_b64encode(new_key))
         with override_settings(PAYLOAD_KEY=new_key, PAYLOAD_KEYS_PREVIOUS=[old_key]):
             self.assertEqual(decrypt_riasec_response(response, "ONET-MINI-IP-ES-V1"), 2)
-            call_command("rotar_clave_respuestas")  # en seco: no cambia nada
+            call_command("rotar_clave_respuestas", stdout=StringIO())  # en seco: no cambia nada
             response.refresh_from_db()
             with override_settings(PAYLOAD_KEYS_PREVIOUS=[]):
                 with self.assertRaises(Exception):
                     decrypt_riasec_response(response, "ONET-MINI-IP-ES-V1")
-            call_command("rotar_clave_respuestas", "--aplicar")
+            call_command("rotar_clave_respuestas", "--aplicar", stdout=StringIO())
             response.refresh_from_db()
             with override_settings(PAYLOAD_KEYS_PREVIOUS=[]):
                 self.assertEqual(decrypt_riasec_response(response, "ONET-MINI-IP-ES-V1"), 2)

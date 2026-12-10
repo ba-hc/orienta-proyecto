@@ -451,3 +451,51 @@ class DeletionTombstone(models.Model):
 
     subject = models.CharField(max_length=64, unique=True)
     deleted_at = models.DateTimeField(auto_now_add=True)
+
+
+# --------------------------------------------------------------------------- ENG-03
+class Job(models.Model):
+    """Trabajo durable e idempotente. El payload solo admite identificadores, nunca PII."""
+
+    STATUS = [
+        ("pending", "Pendiente"),
+        ("running", "En ejecución"),
+        ("done", "Terminado"),
+        ("dead", "Agotó reintentos (DLQ)"),
+    ]
+    kind = models.CharField(max_length=40)
+    idempotency_key = models.CharField(max_length=64, unique=True)
+    payload = models.JSONField(default=dict)
+    status = models.CharField(max_length=10, choices=STATUS, default="pending")
+    attempts = models.PositiveSmallIntegerField(default=0)
+    max_attempts = models.PositiveSmallIntegerField(default=4)
+    run_after = models.DateTimeField()
+    locked_by = models.CharField(max_length=64, blank=True)
+    locked_at = models.DateTimeField(null=True, blank=True)
+    # Solo la clase de la excepción: los mensajes pueden contener datos personales.
+    last_error = models.CharField(max_length=80, blank=True)
+    result = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["status", "run_after"], name="job_status_run_after")]
+        ordering = ["created_at"]
+
+
+class WorkerHeartbeat(models.Model):
+    """Último latido de cada worker, para alertar si la cola deja de procesarse."""
+
+    worker = models.CharField(max_length=64, unique=True)
+    seen_at = models.DateTimeField()
+    processed = models.PositiveIntegerField(default=0)
+
+
+class BackupRecord(models.Model):
+    """Registro de cada respaldo verificado (RPO observable)."""
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    file_name = models.CharField(max_length=200)
+    sha256 = models.CharField(max_length=64)
+    size_bytes = models.BigIntegerField()
+    verified = models.BooleanField(default=False)

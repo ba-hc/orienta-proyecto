@@ -1,5 +1,5 @@
 #!/bin/sh
-# Punto de entrada de la imagen. Uso: web | migrate | release | manage <args>
+# Punto de entrada de la imagen. Uso: web | worker | migrate | release | manage <args>
 set -eu
 case "${1:-web}" in
   web)
@@ -10,6 +10,9 @@ case "${1:-web}" in
       --timeout "${GUNICORN_TIMEOUT:-30}" \
       --max-requests 2000 --max-requests-jitter 200 \
       --forwarded-allow-ips "${FORWARDED_ALLOW_IPS:-127.0.0.1}"
+    ;;
+  worker)
+    exec python manage.py procesar_trabajos
     ;;
   migrate)
     exec python manage.py migrate --noinput
