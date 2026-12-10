@@ -1,0 +1,27 @@
+# Rama Diego, paquete E4 y documentos · 2026-12-10T18:20:15-03:00
+## Rama Diego
+  origin/Diego
+eb41bb9 Merge branch 'main' into Diego
+02f9497 Merge PR #37: PROD-02 panel institucional, cursos, invitaciones, cupos y agregados k>=10
+e7f5fd3 Merge remote-tracking branch 'origin/main' into feat/prod-02-panel-institucional
+adelante de main: 2
+atras de main: 33
+ docs/E4/validacion.md           | 24 ++++++++----------------
+ docs/E4/validacion_usuarios.csv | 26 ++++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+), 16 deletions(-)
+
+## Paquete E4
+Informe_Final.md: OK
+Informe_Final.docx: OK
+Informe_Final.pdf: OK
+SRS_v3_Final.md: OK
+SRS_v3_Final.docx: OK
+SRS_v3_Final.pdf: OK
+Matriz_R4.md: OK
+
+## Documentos E4/E5 presentes
+-rw-rw-r-- 1 server server  4240 Dec 10 17:08 docs/E4/Matriz_R4.md
+-rw-rw-r-- 1 server server 10923 Dec 10 17:08 docs/E4/SRS_v3_Final.md
+-rw-rw-r-- 1 server server  2376 Dec 10 17:08 docs/E5/Acta_Ensayo.md
+-rw-rw-r-- 1 server server  1619 Dec 10 17:08 docs/E5/Actualizacion_v1.md
+-rw-rw-r-- 1 server server  4018 Dec 10 17:08 docs/E5/Checklist_Ensayo.md

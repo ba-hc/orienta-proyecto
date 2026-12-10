@@ -1,0 +1,35 @@
+# Merge del PR #41 · 2026-12-10T18:15:54-03:00
+## Estado previo
+{"headRefOid":"bea09a473c0fbe852599f395d79e8d0c2ac0887d","mergeStateStatus":"CLEAN","mergeable":"MERGEABLE","state":"OPEN"}
+
+## Merge
+
+## Estado posterior
+{"mergeCommit":{"oid":"93a478ff018dfafb20e3ebb34ec705cd09b48ece"},"mergedAt":"2026-12-10T21:15:58Z","mergedBy":{"id":"U_kgDOCZHqOA","is_bot":false,"login":"JorshSlimming","name":"Jorge Slimming"},"state":"MERGED"}
+
+## Actualización de main
+Already on 'main'
+Your branch is up to date with 'origin/main'.
+From https://github.com/ba-hc/orienta-proyecto
+   a883e19..93a478f  main       -> origin/main
+Updating a883e19..93a478f
+Fast-forward
+ CHANGELOG.md                              |    5 +
+ Dockerfile                                |    2 +-
+ README.md                                 |    4 +-
+ data/atributos_verificados.json           | 1204 +++++++++++++++++++++++++++++
+ data/extracto_duraciones_udec_2026.txt    |   94 +++
+ docs/commercial/consulta-onet-licencia.md |   61 ++
+ docs/commercial/legal-checklist.md        |    2 +-
+ docs/science/instrument.md                |    4 +-
+ tests/test_data01.py                      |   15 +-
+ 9 files changed, 1382 insertions(+), 9 deletions(-)
+ create mode 100644 data/extracto_duraciones_udec_2026.txt
+ create mode 100644 docs/commercial/consulta-onet-licencia.md
+
+## HEAD de main
+93a478ff018dfafb20e3ebb34ec705cd09b48ece
+93a478f Merge pull request #41 from ba-hc/feat/data-01-duraciones-onet
+bea09a4 docs(DATA-01, BIZ-01): actualizar el README a duraciones 89/91 y consulta O*NET en borrador
+46ce19d Merge origin/main (README v1.0.0, #40) into feat/data-01-duraciones-onet
+741ac46 fix(DATA-01): incluir el extracto de duraciones en la imagen Docker

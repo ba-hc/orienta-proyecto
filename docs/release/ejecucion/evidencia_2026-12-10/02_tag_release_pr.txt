@@ -1,0 +1,24 @@
+# Tag, release y PR · 2026-12-10T18:05:46-03:00
+
+## Tag local (pelado a commit)
+a883e191934568f745f69ca6b5984146642b899c
+
+## Tag remoto
+99d9ede0cb48c8fd359a1d145bb04f0400a1f06e	refs/tags/v1.0.0
+a883e191934568f745f69ca6b5984146642b899c	refs/tags/v1.0.0^{}
+
+## Release v1.0.0
+release not found
+
+## PR #41
+{"baseRefName":"main","headRefOid":"bea09a473c0fbe852599f395d79e8d0c2ac0887d","mergeStateStatus":"CLEAN","mergeable":"MERGEABLE","number":41,"state":"OPEN","url":"https://github.com/ba-hc/orienta-proyecto/pull/41"}
+
+## Checks del PR
+verificar	COMPLETED	SUCCESS
+verificar	COMPLETED	SUCCESS
+sqlite	COMPLETED	SUCCESS
+sqlite	COMPLETED	SUCCESS
+docker	COMPLETED	SUCCESS
+docker	COMPLETED	SUCCESS
+e2e	COMPLETED	SUCCESS
+e2e	COMPLETED	SUCCESS

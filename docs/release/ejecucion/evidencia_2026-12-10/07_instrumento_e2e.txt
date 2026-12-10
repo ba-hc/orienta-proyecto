@@ -1,0 +1,14 @@
+# Instrumento, SHA y evidencia E2E · 2026-12-10T18:05:52-03:00
+a7c1f6a7a5a9f7560a45fd58fef1bca583fb24a9ec2214581bd5780ba1d44d7e  data/instrumento_mini_ip_es_v1.json
+a7c1f6a7a5a9f7560a45fd58fef1bca583fb24a9ec2214581bd5780ba1d44d7e  -
+orienta/riasec.py:14:EXPECTED_SHA256 = "a7c1f6a7a5a9f7560a45fd58fef1bca583fb24a9ec2214581bd5780ba1d44d7e"
+docs/science/instrument.md:16:* **SHA-256 del artefacto:** `a7c1f6a7a5a9f7560a45fd58fef1bca583fb24a9ec2214581bd5780ba1d44d7e`, sobre el archivo con finales de línea **LF**, que es lo que fija `.gitattributes` (`*.json eol=lf`) y verifica `orienta/riasec.py`. El valor `5d97758…` que figuraba antes corresponde al mismo contenido con finales CRLF (checkout en Windows). Se corrigió en SCI-04 (#28).
+docs/science/technical-manual.md:5:- **Integridad del artefacto:** `data/instrumento_mini_ip_es_v1.json` verificado mediante SHA-256 `a7c1f6a7a5a9f7560a45fd58fef1bca583fb24a9ec2214581bd5780ba1d44d7e` (normalizado a `LF`).
+
+auditoria_web.json:
+commit= 51a1201 fecha= 2026-12-10T19:14:24.781086+00:00
+e2e[0] keys= ['engine', 'horizontal_page_overflow', 'page_errors', 'seconds', 'status', 'steps', 'version', 'width']
+e2e registra commit/fecha= False
+
+51a1201 ancestro de a883e19:
+si

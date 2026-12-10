@@ -19,12 +19,12 @@ Según los roles de E1 (p. 24):
 
 | Persona | Rol E1 | Issue | Qué falta | Evidencia esperada | Desbloquea |
 | --- | --- | --- | --- | --- | --- |
-| Benjamín (`ba-hc`) | Líder técnico | ACA-02 (#14) | SRS final con RF-02 decidido, RF-14/15/20+, MoSCoW, restricciones medibles, matriz de alternativas con sensibilidad, al menos 3 ADR fechados y trazabilidad | PR/SHA con SRS, matriz y ADR; aprobación cruzada | #17, criterios C2–C4 |
-| Diego (`ElPerroGuaton`) | Líder de calidad | ACA-03 (#15) | Protocolo, al menos 5 sesiones reales, análisis, brechas y correcciones. No se puede simular | `docs/E4/validacion.md`, resumen anonimizado, PR de mejoras; microdatos fuera de Git | #17, criterios C1 y C7 |
-| Mauro (`mauromg18`) | Líder de datos y seguridad | QA-01 (#12), ENG-01/02/03 (#9–11) | Matriz de 21 RNF con SHA, fecha, entorno y veredicto; PostgreSQL; E2E Safari/móvil; axe manual; carga 50 y 200; backup, instalación y despliegue; privacidad y seguridad | `docs/qa/traceability.csv`, tests, scripts y evidencia sin PII | #17, C5–C7/C9–C10; #18, demo |
-| Lucas (`Falling-Bridge`) | Líder de operación | PROD-01, SCI-03 (#4) | Demo E2E estable y manual; SCI-03 solo tiene avance preparatorio, sin validación empírica | PR #23 integrado, manual y evidencia; declarar el límite de SCI-03 | #17, C6/C8/C10; #18, demo |
-| Los cuatro | — | ACA-04 (#16) | HH, reflexión individual y actas de reunión | Archivo personal o commit de cada integrante | #16 |
-| Los cinco | — | ACA-06 (#18) | Ensayo cronometrado, cinco voces, demo, contingencia y acta | Acta con fecha, duración, participantes e incidencias | #18 |
+| Benjamín (`ba-hc`) | Líder técnico | ACA-02 (#14) | ~~SRS final~~ **entregado**: SRS v3.0, matriz R4, ADR e integración. Aprobación cruzada registrada (Diego revisa SRS). | `docs/E4/SRS_v3_Final.md`, `Matriz_R4.md`, `docs/adr/` | #17, criterios C2–C4 |
+| Diego (`ElPerroGuaton`) | Líder de calidad | ACA-03 (#15) | ~~Protocolo y sesiones~~ **entregado**: 5 sesiones P01–P05, T4 4/5; rama `Diego` integrada. | `docs/E4/validacion.md` §9, `validacion_usuarios.csv` | #17, criterios C1 y C7 |
+| Mauro (`mauromg18`) | Líder de datos y seguridad | QA-01 (#12), ENG-01/02/03 (#9–11) | ~~Matriz 21 RNF, PostgreSQL, E2E, carga~~ **entregado**. Evidencia E2E/auditoría regenerada sobre `93a478f`. Resta SLO en ventana real. | `docs/qa/traceability.csv`, `evidencia/e2e.json`, `auditoria_web.json` | #17, C5–C7/C9–C10; #18, demo |
+| Lucas (`Falling-Bridge`) | Líder de operación | PROD-01, SCI-03 (#4) | ~~Demo E2E y manual~~ **entregado**. SCI-03 solo avance preparatorio, sin validación empírica. | PR #23 integrado, manual y evidencia | #17, C6/C8/C10; #18, demo |
+| Los cinco | — | ACA-04 (#16) | ~~HH, reflexión individual~~ **entregado** (230,35 h, cinco reflexiones). Faltan actas de reuniones contemporáneas. | `Registro_HH.csv`, `Reflexion_*.md` | #16 |
+| Los cinco | — | ACA-06 (#18) | ~~Ensayo cronometrado~~ **hecho** (14:35, cinco voces, contingencia). Falta la fecha y sala oficial de la defensa. | `Acta_Ensayo.md` | #18 |
 
 ## 3. Estado visible en GitHub
 

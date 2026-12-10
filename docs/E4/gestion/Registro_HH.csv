@@ -1,7 +1,7 @@
 integrante_github,rol,horas_planificadas,reserva_hh,horas_declaradas,periodo,evidencia,validado_por,estado,nota
-JorshSlimming,Jefe de proyecto / Product Owner,80,,88,2026-09-10/2026-12-09,Registro_HH_Jorge.csv,Jorge,registrado,"Total personal; +8 h sobre el plan de 80 HH"
-Falling-Bridge,Producto y ciencias,,,,"",,,"pendiente","Completar con registro propio; no inferir de commits"
-mauromg18,Ingeniería y QA,,,,"",,,"pendiente","Completar con registro propio; no inferir de commits"
-ElPerroGuaton,Datos y validación,,,,"",,,"pendiente","Completar con registro propio; no inferir de commits"
-ba-hc,Requisitos y coordinación,,,,"",,,"pendiente","Completar con registro propio; no inferir de commits"
-TOTAL,Línea base E1,400,100,,2026,,,pendiente,"No es tiempo ejecutado; falta el desglose por integrante"
+JorshSlimming,Jefe de proyecto / Product Owner,80,,88,2026-09-10/2026-12-10,Registro_HH_Jorge.csv,Jorge,registrado,"Total personal; +8 h sobre el plan de 80 HH"
+ba-hc,Requisitos y coordinación,,,37.17,2026-09-10/2026-12-10,Registro_HH_Benjamin.csv,Jorge,registrado,"SRS v3.0, matriz R4, ADR e integración"
+mauromg18,Ingeniería y QA,,,37.67,2026-09-10/2026-12-10,Registro_HH_Mauro.csv,Jorge,registrado,"PostgreSQL, Docker, CI, QA-01 y E2E"
+ElPerroGuaton,Datos y validación,,,32.17,2026-09-10/2026-12-10,Registro_HH_Diego.csv,Jorge,registrado,"Catálogo, DATA-01/02, validación de usuarios"
+Falling-Bridge,Operación y producto,,,35.34,2026-09-10/2026-12-10,Registro_HH_Lucas.csv,Jorge,registrado,"Runbook, PROD-01/02, SCI-01/02, demo y defensa"
+TOTAL,Línea base E1,400,100,230.35,2026,,,registrado,"Suma de los cinco registros; cada integrante valida su propio detalle"

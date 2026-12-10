@@ -1,0 +1,5 @@
+# CI del merge 93a478f · 2026-12-10T18:18:35-03:00
+{"conclusion":"success","headSha":"93a478ff018dfafb20e3ebb34ec705cd09b48ece","jobs":[{"conclusion":"success","name":"sqlite","status":"completed"},{"conclusion":"success","name":"docker","status":"completed"},{"conclusion":"success","name":"e2e","status":"completed"},{"conclusion":"success","name":"verificar","status":"completed"}],"status":"completed"}
+
+## Artefactos
+{"archive_download_url":"https://api.github.com/repos/ba-hc/orienta-proyecto/actions/artifacts/16457297652/zip","expired":false,"name":"evidencia-e2e","size_in_bytes":5927024}

@@ -1,0 +1,10 @@
+# Gates: tabla de decisión vigente · 2026-12-10T18:20:15-03:00
+## Decisión registrada
+
+| Fecha | Gate | Decisión | Responsable | Fundamento |
+| --- | --- | --- | --- | --- |
+| 10-12-2026 | Release técnica v1.0.0 | GO (tag `v1.0.0` pendiente de crear por la coordinación) | Coordinación (@ba-hc), con asistencia de Claude Code | Evidencia de la tabla anterior |
+| — | G1 | _Pendiente_: la registra el equipo tras el ensayo | Equipo | — |
+| — | G3/G4 | NO-GO hasta cerrar los bloqueos listados | Equipo y asesoría | Checklist legal sin aprobaciones |
+
+Lo que el equipo debe hacer para pasar de NO-GO a GO está ordenado en la [checklist legal](../commercial/legal-checklist.md) y en los issues abiertos (#4, #10, #15, #16, #18, #19, #20). Ningún gate se marca superado por redacción: se necesita la evidencia listada.

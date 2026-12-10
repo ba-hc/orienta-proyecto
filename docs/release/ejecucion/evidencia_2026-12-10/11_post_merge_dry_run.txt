@@ -1,0 +1,21 @@
+# Verificación posterior al merge · 2026-12-10T18:16:08-03:00
+## HEAD
+93a478ff018dfafb20e3ebb34ec705cd09b48ece
+
+## Documento O*NET en main
+-rw-rw-r-- 1 server server 8774 Dec 10 18:16 docs/commercial/consulta-onet-licencia.md
+
+## Hash del archivo de atributos
+1cb7d1d90e179e993215e350a920fc04ac86c6e610f4d40fa72175fce9473d94  data/atributos_verificados.json
+
+## Validación en seco
+Validación en seco: 180 filas válidas; no se modificó la base.
+Concepción · ofertas activas: 73
+  duracion: 71/73 (97.3%)
+  arancel: 73/73 (100.0%)
+Chillán · ofertas activas: 7
+  duracion: 7/7 (100.0%)
+  arancel: 7/7 (100.0%)
+Los Ángeles · ofertas activas: 11
+  duracion: 11/11 (100.0%)
+  arancel: 11/11 (100.0%)

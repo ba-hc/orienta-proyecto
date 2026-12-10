@@ -1,0 +1,6 @@
+# Lote de enriquecimiento en la base local · 2026-12-10T18:05:51-03:00
+lote=1 kind=enriquecimiento rows=180 applied_at=2026-12-10 20:23:45.001211+00:00 reverted_at=None
+input_sha256=1cb7d1d90e179e993215e350a920fc04ac86c6e610f4d40fa72175fce9473d94
+datums_duracion= 89
+datums_arancel= 91
+offers_2027_activas= 91

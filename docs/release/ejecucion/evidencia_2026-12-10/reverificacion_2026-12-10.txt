@@ -1,0 +1,88 @@
+# Re-verificación de la Fase 0 · sesión de re-ejecución
+Fecha de re-verificación: 10-12-2026 18:53 -03:00
+Sesión: re-ejecución del prompt; la sesión previa del mismo día ya había cerrado
+la Fase 0 y dejado evidencia en evidencia_2026-12-10/. Esta corrida comprueba en
+vivo que nada cambió desde entonces y no re-ejecuta release, merge ni ETL.
+
+## 1. Estado de git
+- git fetch --all → sin cambios; main al día con origin/main.
+- git status → solo `?? docs/release/ejecucion/` (material de trabajo sin versionar).
+- git rev-parse HEAD → 93a478ff018dfafb20e3ebb34ec705cd09b48ece (merge de #41).
+- a883e19..HEAD → 6 commits; 9 archivos, +1382/-9 (CHANGELOG, Dockerfile, README,
+  data/atributos_verificados.json, data/extracto_duraciones_udec_2026.txt,
+  docs/commercial/consulta-onet-licencia.md, docs/commercial/legal-checklist.md,
+  docs/science/instrument.md, tests/test_data01.py).
+
+## 2. PR #41
+- gh pr view 41 → state=MERGED, mergedAt=2026-12-10T21:15:58Z,
+  mergedBy=JorshSlimming, mergeCommit=93a478ff018dfafb20e3ebb34ec705cd09b48ece.
+- mergeable/mergeStateStatus=UNKNOWN (el PR ya está cerrado; normal tras merge).
+
+## 3. Tag y release
+- git rev-parse v1.0.0^{} → a883e191934568f745f69ca6b5984146642b899c (no se recreó).
+- git ls-remote --tags origin → 99d9ede… (tag anotado), ^{} a883e19…
+- gh release view v1.0.0 → name="Orienta v1.0.0", isDraft=false, isPrerelease=false,
+  publishedAt=2026-12-10T21:15:46Z, targetCommitish=main.
+- diff cuerpo-release vs git show v1.0.0:docs/release/notas_v1.0.0.md → solo un
+  salto de línea final añadido por GitHub. Notas siguen describiendo a883e19.
+
+## 4. CI de main
+- gh run list --branch main --limit 2:
+  48649389426 success (merge #41, 93a478f)  2026-12-10T21:16:01Z
+  48638713933 success (a883e19)             2026-12-10T20:20:08Z
+- Run 48649389426 → jobs verificar/sqlite/docker/e2e en success (evidencia 13_ci_merge.json).
+- Artifact `evidencia-e2e` del run del merge: 5.927.024 bytes, creado
+  2026-12-10T21:18:13Z, no expirado. Contiene e2e_ci.json y auditoria_web.json
+  con commit 93a478f, pero NO está versionado en el repositorio.
+
+## 5. Verificación en seco (en vivo, sobre 93a478f)
+.venv/bin/python herramientas/enriquecer_catalogo.py
+  → Validación en seco: 180 filas válidas; no se modificó la base.
+  → Concepción 71/73 + Chillán 7/7 + Los Ángeles 11/11 = 89/91 (duración).
+  → arancel 91/91.
+La instrucción esperaba "88 filas"; el 180 es el archivo completo data/atributos_verificados.json
+(91 arancel + 89 duración = 88 del extracto nuevo + 3 ya existentes 13067/13073/13086).
+La cobertura coincide con lo esperado.
+
+## 6. Lote en la base local (.runtime/orienta.sqlite3)
+- orienta_databatch: id=1, kind=enriquecimiento, rows=180,
+  applied_at=2026-12-10 20:23:45.001211, reverted_at=None,
+  input_sha256=1cb7d1d90e179e993215e350a920fc04ac86c6e610f4d40fa72175fce9473d94
+  (coincide con data/atributos_verificados.json del merge).
+- orientas_datum por dimensión: arancel 91, duración 91, empleabilidad 91.
+- orienta_offer: 91 ofertas activas 2027.
+- Lote preexistente (aplicado a las 20:23, antes del merge a las 21:15);
+  no se re-aplicó. El criterio de 0.5 (89/91 + 91/91 con lote identificado) se cumple.
+
+## 7. Documento O*NET y notas
+- docs/commercial/consulta-onet-licencia.md presente en main (entra con #41).
+- Campos a completar por una persona: [Full name], [Role…], [Institutional email]
+  (país Chile ya está). Destinatario onet@onetcenter.org; asunto ya redactado.
+
+## 8. #28 (SCI-04)
+- sha256sum data/instrumento_mini_ip_es_v1.json → a7c1f6a7a5a9f7560a45fd58fef1bca583fb24a9ec2214581bd5780ba1d44d7e.
+- orienta/riasec.py:14 EXPECTED_SHA256 = a7c1f6a7… (mismo). instrument.md y
+  technical-manual.md citan el mismo valor. SHA único.
+- evidencia/auditoria_web.json → commit=51a1201, fecha=2026-12-10T19:14:24Z;
+  51a1201 es ancestro de a883e19 → evidencia anterior al commit de la release.
+- evidencia/e2e.json → lista de 4 motores, sin campo commit/fecha. No acredita SHA posterior.
+- Regeneración (cuando haya segunda persona): herramientas/e2e_navegadores.py +
+  herramientas/auditar_web.py, sobre el main a entregar.
+
+## 9. Gates
+- docs/release/gates.md: definiciones G0–G5; decisión registrada con fila de
+  release técnica (GO, texto desactualizado: dice "tag pendiente de crear").
+- G1 sigue "_Pendiente_: la registra el equipo tras el ensayo". No se firmó nada nuevo.
+
+## 10. Issues
+- gh issue list --state open → 16 abiertos (ninguno cerrado en esta sesión).
+
+## 11. Rama Diego (#15)
+- origin/Diego: 2 commits adelante, 33 atrás de main; toca docs/E4/validacion.md
+  y docs/E4/validacion_usuarios.csv. Decisión de retomar o no: del equipo.
+
+## Conclusión
+Fase 0 verificada en vivo: release existe y apunta a a883e19, PR #41 mergeado
+(93a478f), en seco 89/91 + 91/91 con lote 1 identificado. No hubo acciones
+destructivas ni push. Pendientes: envíos, cotejos, E4/E5, gates, datos O*NET,
+legal, servidor, pentest, psicometría, oferta y segundo operador.

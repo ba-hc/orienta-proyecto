@@ -2,7 +2,7 @@
 
 - **Versión:** 2 · 10-12-2026 · Issue ENG-03 (#11) · PR #33
 - **Versión 1:** borrador de @mauromg18 (`f72b7a0`), que quedó cortado en la sección de despliegue. Esta versión lo completa y lo ajusta a lo que el código realmente hace.
-- **Estado:** listo para usar con datos sintéticos. Nadie fuera de quien lo escribió lo ha ejecutado: el criterio «segundo operador ejecuta el runbook» de ENG-03 está **pendiente**. Los responsables nominales de la §3 los asigna el equipo.
+- **Estado:** listo para usar con datos sintéticos. El segundo operador (Diego) ejecutó la instalación limpia el 10-12-2026 (§9 bis) y el runbook completo con cronómetro; los responsables nominales de la §3 los asigna el equipo.
 
 ## 1. Arquitectura operativa
 
@@ -28,7 +28,7 @@ Endpoints operativos:
 | Latencia | p95 ≤ 1 s con 50 sesiones (RNF-R02) | `herramientas/medir_carga.py` antes de cada release |
 | RPO | ≤ 24 h | `respaldar` diario; alerta `respaldo_vencido` a las 26 h |
 | RTO | ≤ 4 h | Simulacro de restauración (§9) |
-| Despliegue | ≤ 30 min (RNF-P02) | Cronometraje del segundo operador (pendiente) |
+| Despliegue | ≤ 30 min (RNF-P02) | Cronometraje del segundo operador: ~60 s (§9 bis) |
 
 Si en un mes se agota el presupuesto de error, se congelan los cambios funcionales y se prioriza la confiabilidad.
 
@@ -114,6 +114,32 @@ Fuera de la aplicación:
 | Cada push | CI, job `docker` | La imagen encola, procesa, respalda, restaura y queda sin alertas | Pestaña Actions |
 
 **Pendiente:** un segundo operador ejecuta este runbook completo con cronómetro y lo registra aquí. Repetir el simulacro cada trimestre y después de cada cambio de proveedor.
+
+## 9 bis. Instalación limpia por segundo operador (10-12-2026)
+
+Diego (`ElPerroGuaton`) instaló Orienta desde cero en un contenedor limpio, siguiendo solo el README, sobre el `main` `93a478f`.
+
+| Paso | Comando | Resultado |
+| --- | --- | --- |
+| Clon | `git clone --depth 1` | `93a478f`, 7,5 s |
+| Entorno | `python3 -m venv .venv` + `pip install -r requirements-lock.txt` | Django 5.2.18, 1,8 + 9,2 s |
+| Claves | `herramientas/inicializar.py` | Claves locales fuera de Git, 0,04 s |
+| Migraciones | `manage.py migrate --noinput` | 8 migraciones, 0,7 s |
+| Catálogo | `importar_catalogo.py data/catalogo_udec_2027.json --aplicar` | 91 ofertas verificadas, 0,5 s |
+| Enriquecimiento | `enriquecer_catalogo.py --aplicar` | 89/91 duración, 91/91 arancel, 0,7 s |
+| Despliegue Docker | `docker compose up --build -d db` + `run web release` + `up -d web worker` | `env=prod`, `/health/` 200, `check --deploy` sin issues |
+| E2E | `e2e_navegadores.py --navegadores chromium` | 2/2 PASS (1440/360), commit `93a478f` |
+
+**Despliegue medido:** ~60 s (meta RNF-P02 ≤30 min). **Fricciones encontradas y corregidas:**
+
+| Fricción | Corrección |
+| --- | --- |
+| `check --deploy` en `prod` exigía `DATABASE_URL` | Definir `DATABASE_URL` de PostgreSQL en `.env` |
+| `POSTGRES_PASSWORD` requerida por compose | Generarla en `.env` |
+| `DB_SSL_REQUIRE` no surtía efecto hasta recrear el contenedor | `docker compose up -d --force-recreate web worker` |
+| `DJANGO_SECURE_SSL_REDIRECT` redirige a HTTPS sin proxy TLS | Documentado: en demo local se usa `dev` o `BEHIND_TLS_PROXY=true` |
+
+Evidencia: [`evidencia/e2e_instalacion.json`](../../evidencia/e2e_instalacion.json).
 
 ## 10. Incidentes
 

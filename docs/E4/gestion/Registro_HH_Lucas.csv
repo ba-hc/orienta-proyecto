@@ -1,0 +1,13 @@
+fecha,inicio,fin,horas,actividad,issue,modalidad,nota
+2026-09-10,19:00,20:10,1.17,Reunión C-01 y operación,E1,remoto,SRS E1
+2026-10-08,18:00,21:00,3.00,Runbook y operación local,E1,remoto,Runbook E1
+2026-10-25,17:00,20:00,3.00,Diseño E2: operación y despliegue,E2,remoto,Preparación E2
+2026-10-27,17:00,20:30,3.50,Exposición E2 y operación,E2,mixto,Incluye exposición
+2026-11-15,18:00,21:30,3.50,Cola durable y respaldos cifrados,E3,remoto,ENG-03
+2026-11-16,18:00,20:00,2.00,Reuniones y revisión de corte E3,E3,mixto,Incluye reuniones
+2026-12-04,18:00,21:30,3.50,Restauración PostgreSQL y respaldos,E3,remoto,"restauracion_postgresql.json"
+2026-12-06,18:00,21:00,3.00,Flujo estudiante PROD-01 y demo,E3,remoto,"PR #23, `824ccd4`"
+2026-12-07,18:50,22:00,3.17,Cierre SCI-01/SCI-02 y avance SCI-03,E3,remoto,"Commits `824ccd4` #2/#3"
+2026-12-08,18:00,21:30,3.50,Panel institucional y cupos PROD-02,E3,remoto,"PR #37, `02f9497`"
+2026-12-09,18:00,22:00,4.00,Integración PR #23 y #37: merge,PROD-02,remoto,"PR #23, `824ccd4`"
+2026-12-10,18:00,20:00,2.00,Preparación de la demo de la defensa,E5,remoto,Guion y contingencia

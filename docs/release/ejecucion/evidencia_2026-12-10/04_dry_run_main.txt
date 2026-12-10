@@ -1,0 +1,11 @@
+# Validación en seco sobre main (a883e19) · 2026-12-10T18:05:51-03:00
+Validación en seco: 94 filas válidas; no se modificó la base.
+Concepción · ofertas activas: 73
+  duracion: 71/73 (97.3%)
+  arancel: 73/73 (100.0%)
+Chillán · ofertas activas: 7
+  duracion: 7/7 (100.0%)
+  arancel: 7/7 (100.0%)
+Los Ángeles · ofertas activas: 11
+  duracion: 11/11 (100.0%)
+  arancel: 11/11 (100.0%)

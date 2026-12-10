@@ -1,0 +1,21 @@
+# Comparación de las notas de la release con el archivo del tag · 2026-12-10T18:16:08-03:00
+--- /tmp/opencode/notas_tag.txt	2026-12-10 18:16:14.625269767 -0300
++++ /tmp/opencode/release_body.txt	2026-12-10 18:16:14.621269717 -0300
+@@ -39,3 +39,4 @@
+ ```
+ 
+ Antes de crear el tag, confirma que los cuatro jobs de la CI (`verificar`, `sqlite`, `docker`, `e2e`) están en verde en ese commit.
++
+DIFERENCIA detectada.
+
+## Archivos añadidos por el merge
+ CHANGELOG.md                              |    5 +
+ Dockerfile                                |    2 +-
+ README.md                                 |    4 +-
+ data/atributos_verificados.json           | 1204 +++++++++++++++++++++++++++++
+ data/extracto_duraciones_udec_2026.txt    |   94 +++
+ docs/commercial/consulta-onet-licencia.md |   61 ++
+ docs/commercial/legal-checklist.md        |    2 +-
+ docs/science/instrument.md                |    4 +-
+ tests/test_data01.py                      |   15 +-
+ 9 files changed, 1382 insertions(+), 9 deletions(-)
