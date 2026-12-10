@@ -1,58 +1,60 @@
 # Manifiesto del paquete E4
 
-Corte: 09/12/2026. Paquete documental consolidado por Jorge. No sustituye la entrega oficial ni el paquete E3.
+**Versión 2.0 · 10/12/2026.** Actualiza el manifiesto de Jorge (09/12/2026) al corte de la release `v1.0.0`. No sustituye la entrega oficial ni el paquete E3. Los hashes de los archivos exportados están en [`Paquete_E4.sha256`](Paquete_E4.sha256).
 
 ## 1. Documentos del informe
 
 | Documento | Ruta | Estado |
 | --- | --- | --- |
-| Informe final (versión consolidada) | [Informe_Final.md](Informe_Final.md) | En revisión: capítulos de otras áreas |
-| Matriz R4 | [Matriz_R4.md](Matriz_R4.md) | 12 criterios trazados; revisión por área en curso |
-| Gestión, riesgos y costos | [gestion/](gestion/README.md) | Jorge registró 88 h; faltan los otros cuatro y las actas |
-| Declaración de IA | [Declaracion_IA_E4.md](Declaracion_IA_E4.md) | Preparada para revisión |
-| Este manifiesto | [Manifiesto_Paquete.md](Manifiesto_Paquete.md) | Vigente |
+| Informe final v2.0 | [Markdown](Informe_Final.md) · [DOCX](Informe_Final.docx) · [PDF](Informe_Final.pdf) | Listo; validación de usuarios declarada pendiente |
+| SRS v3.0 | [Markdown](SRS_v3_Final.md) · [DOCX](SRS_v3_Final.docx) · [PDF](SRS_v3_Final.pdf) | Listo; falta la aprobación cruzada |
+| Matriz R4 | [Matriz_R4.md](Matriz_R4.md) | Actualizada con la evidencia E4 |
+| ADR | [ADR-001..004](../adr/) | Aceptadas |
+| QA | [QA_Gates_Report](../qa/QA_Gates_Report.md), [traceability.csv](../qa/traceability.csv) | 21 RNF con SHA, fecha y veredicto |
+| Privacidad y seguridad | [DPIA](../privacy/DPIA_Inventario_Bases_Juridicas.md), [ASVS 5.0](../security/ASVS_5_L2.md) | Borradores técnicos; falta revisión profesional |
+| Operación | [Runbook](../operations/runbook.md) | Listo; falta el segundo operador |
+| Comercial y legal | [Checklist legal](../commercial/legal-checklist.md), [oferta](../commercial/offer.md), [costos](../commercial/modelo_costos.md), [onboarding](../commercial/onboarding_y_soporte.md) | Sin aprobaciones legales |
+| Release | [Gates G0–G5](../release/gates.md), [SBOM](../release/sbom-runtime.cdx.json), [CHANGELOG](../../CHANGELOG.md) | `v1.0.0` |
+| Gestión, riesgos y costos | [gestion/](gestion/README.md) | Faltan HH, actas y reflexiones de cuatro integrantes |
+| Declaración de IA | [Declaracion_IA_E4.md](Declaracion_IA_E4.md) | Vigente |
 
 ## 2. Siete artefactos
 
 | # | Artefacto | Ubicación sustantiva | Qué demuestra | Límite |
 | --- | --- | --- | --- | --- |
-| 1 | Caso y stakeholders | [SRS E3 §2.3–2.4](../E3/SRS_IEEE830_E3.md), [encuestas](../E3/Encuestas_Reanalisis.md), [fuentes](../E3/Fuentes_Publicas.md) | Problema, afectados y evidencia del contexto | Encuesta de conveniencia; no representa al país |
-| 2 | Requisitos priorizados | [SRS E3 §3–4 y §9.1](../E3/SRS_IEEE830_E3.md), [trazabilidad](../E3/Trazabilidad_RF_RB.md), [matriz H1](../H1/Matriz_Requisitos.md) | RF, RNF, restricciones y prioridad | RF-02 no conforme; congelamiento pendiente |
-| 3 | Modelos y memoria de cálculos | [Ciencias](../E3/Ciencias_Ingenieria.md), [modelo de datos](../modelos/Modelo_Datos.png), [modelos E2](../antecedentes/modelos/) | 3FN/BCNF, AES-GCM, dimensionamiento y límites | Sin prueba formal de normalización ni certificación criptográfica |
-| 4 | Tres soluciones | [Dossier E2 §3](../antecedentes/Dossier_E2_Completo.md), [SRS E3 §8](../E3/SRS_IEEE830_E3.md) | Tres arquitecturas comparables | Sin benchmark ni cotización |
-| 5 | Matriz ponderada | [CSV](../antecedentes/Matriz_Decision_E2.csv), [XLSX](../antecedentes/Matriz_Decision_E2.xlsx), [dossier §4](../antecedentes/Dossier_E2_Completo.md) | Pesos, notas, descartes y sensibilidad | Juicios de ingeniería, no mediciones |
-| 6 | Riesgos | [Matriz E4](gestion/Matriz_Riesgos.md), [costos y riesgos E3](../E3/Costos_Riesgos_Plan.md) | Riesgos, disparadores, mitigación y residual | P/I ordinales; sin frecuencias |
-| 7 | Trade-offs | [Respuesta docente e iteraciones](../E3/Respuesta_Docente_Iteraciones.md), [dossier §8.1](../antecedentes/Dossier_E2_Completo.md) | Tres formulaciones con costo y restricción | Efecto verificado solo donde hay prueba |
+| 1 | Caso y stakeholders | [Informe §2](Informe_Final.md), [SRS E3 §2.3–2.4](../E3/SRS_IEEE830_E3.md), [encuestas](../E3/Encuestas_Reanalisis.md) | Problema, afectados y factores del entorno | Encuesta de conveniencia |
+| 2 | Requisitos priorizados | [SRS v3.0](SRS_v3_Final.md) | RF-01..27 con MoSCoW, estado y prueba; 21 RNF trazados | Falta la aprobación cruzada |
+| 3 | Modelos y memoria de cálculos | [Informe §4](Informe_Final.md), [modelos E4](../modelos/), [Ciencias](../E3/Ciencias_Ingenieria.md) | 3FN/BCNF, AES-GCM, scoring 0..20, Pearson, carga | Sin prueba formal de normalización ni certificación criptográfica |
+| 4 | Tres soluciones | [Dossier E2 §3](../antecedentes/Dossier_E2_Completo.md) | Tres arquitecturas comparables | Sin benchmark |
+| 5 | Matriz ponderada y sensibilidad | [CSV](../antecedentes/Matriz_Decision_E2.csv), [sensibilidad](../../evidencia/sensibilidad_matriz.json) | ALT-1 robusta: ±10 puntos, umbral EVO 20, Monte Carlo 10 000/10 000 | Pesos como juicios |
+| 6 | Riesgos | [Matriz E4](gestion/Matriz_Riesgos.md), [DPIA §4](../privacy/DPIA_Inventario_Bases_Juridicas.md) | Riesgos con mitigación y residual | P/I ordinales |
+| 7 | Trade-offs | [ADR-001..004](../adr/), [Informe §3.3](Informe_Final.md) | Costo → beneficio → restricción por decisión | — |
 
-## 3. Evidencia técnica enlazada
+## 3. Evidencia técnica E4
 
-- [Pruebas](../../evidencia/pruebas.log), [cobertura](../../evidencia/cobertura.json), [E2E](../../evidencia/e2e.json), [accesibilidad](../../evidencia/auditoria_web.json), [carga](../../evidencia/carga.json), [restauración](../../evidencia/restauracion.json).
-- [RNF](../E3/RNF_Mediciones.md) con método, resultado y veredicto por identificador.
-- [Defectos](../E3/Defectos.csv) con estado y evidencia.
-- [Paquete E3](../../entrega/manifest.json) y [ZIP](../../entrega/Orienta_E3_Completo.zip); no cubren H1, ACA-01 ni E4.
-- [Paquete E2](../antecedentes/README.md) con [inventario](../antecedentes/INVENTARIO.csv) y [procedencia](../antecedentes/PROCEDENCIA_E2.md).
+- **Pruebas y cobertura:** [`cobertura_e4.json`](../../evidencia/cobertura_e4.json) (181 pruebas en la release; 88 % global; 90,8 % de ramas críticas).
+- **E2E:** [`e2e_ci.json`](../../evidencia/e2e_ci.json) (CI, tres motores × dos anchos) y [`e2e_local_chromium.json`](../../evidencia/e2e_local_chromium.json).
+- **Accesibilidad:** [`auditoria_web.json`](../../evidencia/auditoria_web.json).
+- **Carga:** [50 sesiones](../../evidencia/carga_postgresql.json) y [200 sesiones](../../evidencia/carga_postgresql_200.json) en PostgreSQL, con operaciones crudas comprimidas.
+- **Restauración:** [`restauracion_postgresql.json`](../../evidencia/restauracion_postgresql.json).
+- **Dependencias:** [`pip_audit.json`](../../evidencia/pip_audit.json) y el [SBOM](../release/sbom-runtime.cdx.json).
+- **Históricos E3:** `pruebas.log`, `cobertura.json`, `e2e.json`, `carga.json` y `restauracion.json`. Se conservan, pero no se reutilizan como evidencia E4.
 
 ## 4. Reproducibilidad
 
 ```bash
-# Enlaces y hashes del paquete E2
-python3 herramientas/verificar_antecedentes.py
-
-# Enlaces del paquete E4
-python3 herramientas/verificar_e4.py
-
-# Suite y cobertura del producto
+python3 herramientas/verificar_e4.py                 # enlaces del paquete E4
+python3 herramientas/verificar_antecedentes.py       # paquete E2 y hashes
+sha256sum -c docs/E4/Paquete_E4.sha256               # exportaciones E4
 .venv/bin/coverage run --branch --source=orienta manage.py test tests --noinput
-.venv/bin/coverage report
+python herramientas/exportar_documentos.py docs/E4/Informe_Final.md docs/E4/SRS_v3_Final.md --pdf
 ```
-
-El manifiesto E3 no se regenera: certifica el corte `e04eb2d`, no este documento. El paquete E4 se versiona en Git y se exporta a PDF/DOCX solo cuando el contenido esté revisado.
 
 ## 5. Qué falta para declararlo completo
 
-- [ ] Capítulos de SRS/validación/operación revisados por sus responsables.
-- [ ] Matriz R4 sin filas `pendiente` o con limitación declarada.
-- [ ] Tabla ABET F.2 completa y verificable.
-- [ ] Referencias uniformes y revisión de estilo.
-- [ ] Exportación final a PDF/DOCX y hash del paquete.
-- [ ] Revisión independiente y aprobación humana.
+- [x] Capítulos de SRS, validación y operación consolidados (la validación, declarada pendiente).
+- [x] Matriz R4 sin filas «pendiente»; las parciales tienen su brecha declarada.
+- [x] Exportación a DOCX/PDF y hash del paquete.
+- [ ] Tabla ABET F.2 cotejada con el enunciado del curso.
+- [ ] Revisión de estilo y aprobación humana de cada área.
+- [ ] Validación con usuarios (ACA-03), pendiente por decisión.

@@ -20,10 +20,10 @@ En E4 el producto pasó de una demo local a un servicio desplegable:
 
 La verificación es reproducible y quedó registrada con SHA, fecha y entorno ([QA_Gates_Report](../qa/QA_Gates_Report.md)):
 
-- **Pruebas:** {{TESTS}} automatizadas, con cobertura global de {{COV_GLOBAL}} % y {{COV_CRIT}} % de ramas en los módulos críticos.
+- **Pruebas:** 181 automatizadas, con cobertura global de 88 % y 90,8 % de ramas en los módulos críticos.
 - **E2E en la CI:** pasa en Chromium, Firefox y WebKit, a 1440 y 360 px, sobre PostgreSQL 17.
 - **Accesibilidad:** 18 pantallas sin violaciones automáticas de axe.
-- **Carga en PostgreSQL:** 50 sesiones durante 10 minutos con p95 de {{P95_50}} ms y {{FAIL_50}} % de fallas; 200 sesiones con p95 de {{P95_200}} ms y {{FAIL_200}} % de fallas.
+- **Carga en PostgreSQL:** 50 sesiones durante 10 minutos con p95 de 281,6 ms y 0 % de fallas; 200 sesiones con p95 de 1638 ms y 0 % de fallas, que no alcanza el objetivo comercial de 1,5 s en un equipo local de 2 CPU compartido con el cliente.
 - **Restauración:** un simulacro con 360 procesos restauró la base en 0,188 s y reaplicó las supresiones.
 
 Los límites principales siguen abiertos:
@@ -158,8 +158,8 @@ El escenario de 8 cursos × 45 = 360 procesos se mantiene como supuesto. Las med
 
 | Escenario | Operaciones | p95 | Fallas | Umbral |
 | --- | --- | --- | --- | --- |
-| 50 sesiones, 600 s | {{OPS_50}} | {{P95_50}} ms | {{FAIL_50}} % | p95 ≤ 1000 ms, fallas ≤ 1 % |
-| 200 sesiones, 600 s | {{OPS_200}} | {{P95_200}} ms | {{FAIL_200}} % | p95 ≤ 1500 ms (objetivo comercial) |
+| 50 sesiones, 600 s | 30 000 | 281,6 ms | 0 % | p95 ≤ 1000 ms, fallas ≤ 1 %: **cumple** |
+| 200 sesiones, 600 s | 120 000 | 1638 ms | 0 % | p95 ≤ 1500 ms (objetivo comercial): **no cumple en local**; repetir en la infraestructura contratada |
 
 Son mediciones locales con datos sintéticos. No reemplazan una prueba en la infraestructura contratada.
 
@@ -182,15 +182,15 @@ Los cuatro PR de ENG-01/02/03 y QA-01 que llegaron fallando la CI se corrigieron
 
 | Comprobación | Resultado | Límite |
 | --- | --- | --- |
-| Suite Django | {{TESTS}} pruebas en SQLite y en PostgreSQL | Alcance versionado |
-| Cobertura | {{COV_GLOBAL}} % global; {{COV_CRIT}} % de ramas en módulos críticos | No mide la calidad de los casos |
+| Suite Django | 181 pruebas en SQLite y en PostgreSQL | Alcance versionado |
+| Cobertura | 88 % global; 90,8 % de ramas en módulos críticos | No mide la calidad de los casos |
 | E2E (CI) | 6/6 PASS: Chromium 159, Firefox 159, WebKit 27.2 × 1440/360 px, PostgreSQL 17 ([evidencia](../../evidencia/e2e_ci.json)) | Navegadores de la CI; no Safari en hardware Apple |
 | Accesibilidad | 18 pantallas, 0 violaciones axe 4.14.1 | No reemplaza un lector de pantalla ni la revisión manual WCAG 2.2 |
 | Carga | Ver §4.4 ([50](../../evidencia/carga_postgresql.json), [200](../../evidencia/carga_postgresql_200.json)) | Local, sintético |
 | Restauración | RTO 0,188 s, 360 procesos, 3 supresiones reaplicadas ([evidencia](../../evidencia/restauracion_postgresql.json)) | No incluye aprovisionamiento ni decisión humana |
 | Dependencias | SBOM CycloneDX de 12 componentes; `pip-audit` sin vulnerabilidades conocidas | A la fecha del corte |
 
-La matriz de los 21 RNF, con umbral, entorno, SHA, fecha, evidencia y veredicto, está en [`docs/qa/traceability.csv`](../qa/traceability.csv). En resumen: {{RNF_CUMPLE}} cumplen en el alcance medido, {{RNF_PARCIAL}} son parciales y {{RNF_PEND}} quedan pendientes o no acreditados (ver [QA_Gates_Report](../qa/QA_Gates_Report.md)).
+La matriz de los 21 RNF, con umbral, entorno, SHA, fecha, evidencia y veredicto, está en [`docs/qa/traceability.csv`](../qa/traceability.csv). En resumen: 12 cumplen en el alcance medido, 7 son parciales y 2 quedan pendientes o no acreditados (ver [QA_Gates_Report](../qa/QA_Gates_Report.md)).
 
 ### 5.2 Defectos encontrados en E4
 
