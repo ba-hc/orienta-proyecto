@@ -157,6 +157,12 @@ def own_process(request, process_id=None):
 
 @login_required
 def dashboard(request):
+    from .models import Enrollment, Membership
+
+    membership = Membership.objects.filter(user=request.user).select_related("organization")
+    membership = membership.first()
+    if membership and not Enrollment.objects.filter(user=request.user).exists():
+        return redirect("institution_panel", slug=membership.organization.slug)
     process = own_process(request)
     is_legacy = process.instrument_version == "ORIENTA-EXPLORA-1" and process.responses.exists()
     return render(
@@ -171,6 +177,9 @@ def dashboard(request):
             "saved_count": process.saved.count(),
             "comparison": Comparison.objects.filter(process=process).first(),
             "has_riasec": RiasecResult.objects.filter(process=process).exists(),
+            "enrollment": Enrollment.objects.filter(user=request.user)
+            .select_related("cohort__organization")
+            .first(),
         },
     )
 

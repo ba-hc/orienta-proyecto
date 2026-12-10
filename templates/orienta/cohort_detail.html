@@ -1,0 +1,19 @@
+{% extends 'orienta/base.html' %}{% block title %}{{ cohort }} · {{ organization.name }} · Orienta{% endblock %}{% block content %}
+<a href="{% url 'institution_panel' organization.slug %}">Volver al panel</a>
+<h1>Curso {{ cohort }}</h1>
+<p class="lead">{{ report.enrolled }} estudiantes vinculados · {{ report.authorized }} autorizaron compartir su avance.</p>
+<h2>Avance del grupo</h2>
+{% if not report.visible %}
+<div class="note" role="status"><p>Hay menos de {{ report.k }} estudiantes que autorizaron compartir su avance, así que no se muestran estadísticas: podrían identificar a alguien.</p></div>
+{% else %}
+<div class="table-wrap" role="region" aria-label="Avance agregado" tabindex="0"><table><thead><tr><th scope="col">Etapa</th><th scope="col">Estudiantes</th><th scope="col">Porcentaje</th></tr></thead><tbody>
+{% for stage in report.stages %}<tr><th scope="row">{{ stage.label }}</th>{% if stage.suppressed %}<td colspan="2">Oculto: grupo menor que {{ report.k }}</td>{% else %}<td>{{ stage.count }} de {{ report.authorized }}</td><td>{{ stage.percent }} %</td>{% endif %}</tr>{% endfor %}
+</tbody></table></div>
+{% endif %}
+<p class="hint">Sin ranking de estudiantes ni de cursos. Orienta no muestra respuestas, perfiles ni comparaciones individuales.</p>
+<h2>Exportar</h2>
+<form method="post" action="{% url 'request_report' organization.slug cohort.pk %}">{% csrf_token %}<button>Generar reporte CSV</button></form>
+{% if reports %}<ul>{% for item in reports %}<li>{{ item.job.created_at|date:"d-m-Y H:i" }} · {% if item.job.status == "done" %}<a href="{% url 'download_report' organization.slug item.job.pk %}?firma={{ item.token|urlencode }}">Descargar CSV</a> (enlace válido 15 min){% elif item.job.status == "dead" %}No se pudo generar{% else %}En preparación{% endif %}</li>{% endfor %}</ul>{% endif %}
+<h2>Invitar estudiantes</h2>
+<form method="post" action="{% url 'cohort_invitations' organization.slug cohort.pk %}" class="readable">{% csrf_token %}{% with form=invite_form %}{% include 'orienta/_form.html' %}{% endwith %}<div class="actions"><button>Generar enlaces</button></div></form>
+{% endblock %}

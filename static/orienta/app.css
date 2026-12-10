@@ -3,3 +3,4 @@
 
 .prose{max-width:70ch}.prose h2{margin-top:1.5rem}.prose ul{padding-left:1.25rem}code.secret{font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all;background:#F3F6F9;padding:.1rem .3rem;border-radius:4px}
 .attribution{margin-top:2rem;font-size:.85rem}
+.token-list{padding-left:1.25rem}.token-list li{margin:.35rem 0}
