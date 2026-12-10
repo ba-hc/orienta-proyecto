@@ -47,9 +47,18 @@ class EnrichmentTests(TestCase):
         total = sum(entry["ofertas"] for entry in report.values())
         self.assertEqual(total, 91)
         self.assertEqual(sum(e["arancel"]["con_dato"] for e in report.values()), 91)
-        self.assertEqual(sum(e["duracion"]["con_dato"] for e in report.values()), 3)
-        offer = Offer.objects.exclude(code__in=["13073", "13086", "13067"]).first()
-        self.assertIsNone(Datum.objects.get(offer=offer, dimension="duracion").value)
+        self.assertEqual(sum(e["duracion"]["con_dato"] for e in report.values()), 89)
+        # Sin duración nominal única en la ficha: Traducción (varios totales según el
+        # título) e Ingeniería Civil Primer Año Común (sin campo Duración). El faltante
+        # queda explícito y nunca se convierte en cero (DATA-01, extracto 2026-12-10).
+        for code in ("13058", "13068"):
+            offer = Offer.objects.get(code=code)
+            self.assertIsNone(Datum.objects.get(offer=offer, dimension="duracion").value)
+        # Con etapas intermedias se registra el total hasta el título profesional:
+        # Artes Visuales (Productor/a y Gestor/a Cultural, 10) y Astronomía (5 años).
+        for code in ("13054", "13055"):
+            offer = Offer.objects.get(code=code)
+            self.assertEqual(int(Datum.objects.get(offer=offer, dimension="duracion").value), 10)
 
     def test_apply_is_idempotent(self):
         apply_rows(self.rows, self.digest)
