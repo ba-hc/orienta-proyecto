@@ -19,11 +19,54 @@ class AccountForm(forms.Form):
         widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}),
     )
 
+    age_band = forms.ChoiceField(
+        label="Tu edad (solo para crear un proceso nuevo)",
+        required=False,
+        choices=[
+            ("", "Selecciona un tramo"),
+            ("18+", "18 años o más"),
+            ("14-17", "Entre 14 y 17 años"),
+            ("<14", "Menos de 14 años"),
+        ],
+        help_text="No pedimos tu fecha de nacimiento. El tramo define qué autorización se necesita.",
+    )
+    accept_privacy = forms.BooleanField(
+        label="Leí el aviso de privacidad y acepto que Orienta trate mis respuestas para esta exploración",
+        required=False,
+    )
+
     def clean_password(self):
         value = self.cleaned_data["password"]
         if self.data.get("mode") == "create":
             validate_password(value)
         return value
+
+    def clean(self):
+        cleaned = super().clean()
+        if self.data.get("mode") == "create":
+            band = cleaned.get("age_band")
+            if not band:
+                self.add_error("age_band", "Indica tu tramo de edad para crear un proceso.")
+            elif band == "<14":
+                self.add_error(
+                    "age_band",
+                    "Si tienes menos de 14 años, tu establecimiento debe invitarte con la "
+                    "autorización de tu apoderado o apoderada.",
+                )
+            if not cleaned.get("accept_privacy"):
+                self.add_error(
+                    "accept_privacy", "Debes aceptar el aviso de privacidad para crear un proceso."
+                )
+        return cleaned
+
+
+class TOTPForm(forms.Form):
+    code = forms.RegexField(
+        r"^\s*\d{3}\s?\d{3}\s*$",
+        label="Código de 6 dígitos de tu aplicación autenticadora",
+        max_length=8,
+        widget=forms.TextInput(attrs={"autocomplete": "one-time-code", "inputmode": "numeric"}),
+    )
 
 
 class InterestForm(forms.Form):

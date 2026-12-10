@@ -75,7 +75,13 @@ class WorkflowTests(TestCase):
         self.client.logout()
         result = self.client.post(
             reverse("account"),
-            {"alias": "nuevo_sintetico", "password": "Otra-clave-prueba-97!", "mode": "create"},
+            {
+                "alias": "nuevo_sintetico",
+                "password": "Otra-clave-prueba-97!",
+                "mode": "create",
+                "age_band": "18+",
+                "accept_privacy": "on",
+            },
             follow=True,
         )
         self.assertEqual(result.status_code, 200)
@@ -93,7 +99,13 @@ class WorkflowTests(TestCase):
         self.client.logout()
         for data in [
             {"alias": "xx", "password": "short", "mode": "create"},
-            {"alias": self.user.username, "password": "Clave-de-prueba-95!", "mode": "create"},
+            {
+                "alias": self.user.username,
+                "password": "Clave-de-prueba-95!",
+                "mode": "create",
+                "age_band": "18+",
+                "accept_privacy": "on",
+            },
             {"alias": self.user.username, "password": "Incorrecta-clave-99!", "mode": "login"},
         ]:
             with self.subTest(data={k: v for k, v in data.items() if k != "password"}):
@@ -403,7 +415,13 @@ class WorkflowTests(TestCase):
         pwd = "Clave-e2e-segura-99!"
         create_resp = self.client.post(
             reverse("account"),
-            {"alias": alias, "password": pwd, "mode": "create"},
+            {
+                "alias": alias,
+                "password": pwd,
+                "mode": "create",
+                "age_band": "14-17",
+                "accept_privacy": "on",
+            },
             follow=True,
         )
         self.assertEqual(create_resp.status_code, 200)

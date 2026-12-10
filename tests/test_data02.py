@@ -246,6 +246,11 @@ class Data02Tests(TestCase):
         )
 
         self.client.force_login(self.reviewer_a)
+        # ENG-02: el personal con privilegios necesita el segundo factor verificado.
+        self.assertEqual(self.client.get("/ocupaciones/revisiones/").status_code, 302)
+        session = self.client.session
+        session["orienta_mfa_ok"] = True
+        session.save()
         self.assertEqual(self.client.get("/ocupaciones/revisiones/").status_code, 200)
         self.assertEqual(
             self.client.post(
