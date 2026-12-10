@@ -1,4 +1,8 @@
 {
+  "commit": "51a1201",
+  "fecha": "2026-12-10T19:14:24.781086+00:00",
+  "axe": "4.14.1",
+  "navegador": "158.0.8127.107",
   "results": [
     {
       "width": 360,
@@ -7,8 +11,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 16,
-      "lcp_lab_ms": 52,
-      "cls_lab": 0.20357377061631943,
+      "lcp_lab_ms": 68,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -19,8 +23,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 24,
-      "lcp_lab_ms": 52,
-      "cls_lab": 0.20357377061631943,
+      "lcp_lab_ms": 72,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -31,8 +35,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 36,
-      "cls_lab": 0.20357377061631943,
+      "lcp_lab_ms": 72,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -43,8 +47,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 21,
-      "lcp_lab_ms": 92,
-      "cls_lab": 0.20357377061631943,
+      "lcp_lab_ms": 76,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -56,7 +60,7 @@
       "incomplete_checks": 0,
       "passes": 16,
       "lcp_lab_ms": 52,
-      "cls_lab": 0.20386177061631944,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -67,8 +71,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 52,
-      "cls_lab": 0.20357377061631943,
+      "lcp_lab_ms": 88,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -79,8 +83,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 44,
-      "cls_lab": 0.20357377061631943,
+      "lcp_lab_ms": 60,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -91,8 +95,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 21,
-      "lcp_lab_ms": 36,
-      "cls_lab": 0.20357377061631943,
+      "lcp_lab_ms": 56,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -103,8 +107,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 36,
-      "cls_lab": 0.20357377061631943,
+      "lcp_lab_ms": 52,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -115,8 +119,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 16,
-      "lcp_lab_ms": 80,
-      "cls_lab": 0.0017368972137827932,
+      "lcp_lab_ms": 64,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -128,7 +132,7 @@
       "incomplete_checks": 0,
       "passes": 24,
       "lcp_lab_ms": 88,
-      "cls_lab": 0.001860923484519676,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -139,8 +143,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 44,
-      "cls_lab": 0.0006639323218074846,
+      "lcp_lab_ms": 52,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -151,8 +155,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 21,
-      "lcp_lab_ms": 60,
-      "cls_lab": 0.001362921300817419,
+      "lcp_lab_ms": 80,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -163,8 +167,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 16,
-      "lcp_lab_ms": 52,
-      "cls_lab": 0.0008967021725501543,
+      "lcp_lab_ms": 56,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -175,8 +179,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 56,
-      "cls_lab": 0.000863895565080054,
+      "lcp_lab_ms": 68,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -187,8 +191,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 44,
-      "cls_lab": 0.0035602698582778746,
+      "lcp_lab_ms": 52,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -200,7 +204,7 @@
       "incomplete_checks": 0,
       "passes": 21,
       "lcp_lab_ms": 44,
-      "cls_lab": 0.0065480597601996525,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     },
@@ -211,8 +215,8 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 40,
-      "cls_lab": 0.0014322228325737848,
+      "lcp_lab_ms": 48,
+      "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
     }

@@ -141,7 +141,10 @@ try:
                         timeout=15,
                         allow_redirects=False,
                     )
-                    valid = response.status_code == 302 and response.headers.get("Location") == "/"
+                    valid = (
+                        response.status_code == 302
+                        and response.headers.get("Location") == "/prioridades/"
+                    )
                 else:
                     response = session.get(
                         base + "/catalogo/?campus=Chill%C3%A1n", timeout=15, allow_redirects=False
