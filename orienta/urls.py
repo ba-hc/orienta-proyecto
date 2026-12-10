@@ -1,8 +1,11 @@
-from django.urls import path, re_path
-from django.contrib.staticfiles.views import serve
-from . import views
+from django.contrib import admin
+from django.urls import path
+from orienta import views
+from orienta.operations import healthz_view
 
 urlpatterns = [
+    path("admin/", admin.site.urls),
+    path("healthz/", healthz_view, name="healthz"),
     path("", views.dashboard, name="dashboard"),
     path("acceso/", views.account, name="account"),
     path("intereses/", views.interests, name="interests"),
