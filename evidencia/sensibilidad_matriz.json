@@ -1,0 +1,153 @@
+{
+  "fuente": "docs/antecedentes/Matriz_Decision_E2.csv",
+  "pesos": {
+    "COV": 25.0,
+    "CAL": 20.0,
+    "CST": 15.0,
+    "PRI": 15.0,
+    "EXP": 10.0,
+    "OPS": 10.0,
+    "EVO": 5.0
+  },
+  "puntajes_base": {
+    "ALT1": 3.95,
+    "ALT2": 3.6,
+    "ALT3": 2.2
+  },
+  "variacion_un_criterio": [
+    {
+      "criterio": "COV",
+      "delta": -10,
+      "ALT1": 3.9433,
+      "ALT2": 3.5467,
+      "ALT3": 2.2267,
+      "gana": "ALT1"
+    },
+    {
+      "criterio": "COV",
+      "delta": 10,
+      "ALT1": 3.9567,
+      "ALT2": 3.6533,
+      "ALT3": 2.1733,
+      "gana": "ALT1"
+    },
+    {
+      "criterio": "CAL",
+      "delta": -10,
+      "ALT1": 3.9438,
+      "ALT2": 3.675,
+      "ALT3": 2.225,
+      "gana": "ALT1"
+    },
+    {
+      "criterio": "CAL",
+      "delta": 10,
+      "ALT1": 3.9562,
+      "ALT2": 3.525,
+      "ALT3": 2.175,
+      "gana": "ALT1"
+    },
+    {
+      "criterio": "CST",
+      "delta": -10,
+      "ALT1": 3.9441,
+      "ALT2": 3.6706,
+      "ALT3": 2.3412,
+      "gana": "ALT1"
+    },
+    {
+      "criterio": "CST",
+      "delta": 10,
+      "ALT1": 3.9559,
+      "ALT2": 3.5294,
+      "ALT3": 2.0588,
+      "gana": "ALT1"
+    },
+    {
+      "criterio": "PRI",
+      "delta": -10,
+      "ALT1": 3.9441,
+      "ALT2": 3.5529,
+      "ALT3": 2.2235,
+      "gana": "ALT1"
+    },
+    {
+      "criterio": "PRI",
+      "delta": 10,
+      "ALT1": 3.9559,
+      "ALT2": 3.6471,
+      "ALT3": 2.1765,
+      "gana": "ALT1"
+    },
+    {
+      "criterio": "EXP",
+      "delta": -10,
+      "ALT1": 3.9444,
+      "ALT2": 3.5556,
+      "ALT3": 2.1111,
+      "gana": "ALT1"
+    },
+    {
+      "criterio": "EXP",
+      "delta": 10,
+      "ALT1": 3.9556,
+      "ALT2": 3.6444,
+      "ALT3": 2.2889,
+      "gana": "ALT1"
+    },
+    {
+      "criterio": "OPS",
+      "delta": -10,
+      "ALT1": 3.9444,
+      "ALT2": 3.6667,
+      "ALT3": 2.0,
+      "gana": "ALT1"
+    },
+    {
+      "criterio": "OPS",
+      "delta": 10,
+      "ALT1": 3.9556,
+      "ALT2": 3.5333,
+      "ALT3": 2.4,
+      "gana": "ALT1"
+    },
+    {
+      "criterio": "EVO",
+      "delta": -10,
+      "ALT1": 4.0,
+      "ALT2": 3.5263,
+      "ALT3": 2.1579,
+      "gana": "ALT1"
+    },
+    {
+      "criterio": "EVO",
+      "delta": 10,
+      "ALT1": 3.85,
+      "ALT2": 3.7474,
+      "ALT3": 2.2842,
+      "gana": "ALT1"
+    }
+  ],
+  "umbral_para_cambiar_ganador": {
+    "COV": null,
+    "CAL": null,
+    "CST": null,
+    "PRI": null,
+    "EXP": null,
+    "OPS": null,
+    "EVO": {
+      "peso": 20,
+      "gana": "ALT2"
+    }
+  },
+  "monte_carlo": {
+    "corridas": 10000,
+    "semilla": 20261210,
+    "perturbacion": "±50 % por peso",
+    "gana": {
+      "ALT1": 10000,
+      "ALT2": 0,
+      "ALT3": 0
+    }
+  }
+}

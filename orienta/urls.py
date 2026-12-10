@@ -79,6 +79,7 @@ urlpatterns = [
     path("ops/metrics", operations.metrics, name="metrics"),
     path("privacidad/", views.privacy_notice, name="privacy"),
     path("terminos/", views.terms, name="terms"),
+    path("para-establecimientos/", views.for_institutions, name="for_institutions"),
     path("mis-datos/exportar/", views.export_my_data, name="export_my_data"),
     path("seguridad/mfa/", views.mfa_verify, name="mfa_verify"),
     path("seguridad/mfa/configurar/", views.mfa_setup, name="mfa_setup"),
