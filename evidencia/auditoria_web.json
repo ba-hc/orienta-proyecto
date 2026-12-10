@@ -1,6 +1,6 @@
 {
-  "commit": "4bad589",
-  "fecha": "2026-12-10T19:05:41.384220+00:00",
+  "commit": "51a1201",
+  "fecha": "2026-12-10T19:14:24.781086+00:00",
   "axe": "4.14.1",
   "navegador": "158.0.8127.107",
   "results": [
@@ -11,7 +11,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 16,
-      "lcp_lab_ms": 76,
+      "lcp_lab_ms": 68,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -23,7 +23,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 24,
-      "lcp_lab_ms": 104,
+      "lcp_lab_ms": 72,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -35,7 +35,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 76,
+      "lcp_lab_ms": 72,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -47,7 +47,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 21,
-      "lcp_lab_ms": 172,
+      "lcp_lab_ms": 76,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -59,7 +59,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 16,
-      "lcp_lab_ms": 80,
+      "lcp_lab_ms": 52,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -71,7 +71,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 92,
+      "lcp_lab_ms": 88,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -83,7 +83,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 72,
+      "lcp_lab_ms": 60,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -95,7 +95,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 21,
-      "lcp_lab_ms": 48,
+      "lcp_lab_ms": 56,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -107,7 +107,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 72,
+      "lcp_lab_ms": 52,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -119,7 +119,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 16,
-      "lcp_lab_ms": 104,
+      "lcp_lab_ms": 64,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -131,7 +131,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 24,
-      "lcp_lab_ms": 104,
+      "lcp_lab_ms": 88,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -143,7 +143,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 76,
+      "lcp_lab_ms": 52,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -155,7 +155,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 21,
-      "lcp_lab_ms": 116,
+      "lcp_lab_ms": 80,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -167,7 +167,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 16,
-      "lcp_lab_ms": 80,
+      "lcp_lab_ms": 56,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -179,7 +179,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 80,
+      "lcp_lab_ms": 68,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -191,7 +191,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 84,
+      "lcp_lab_ms": 52,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -203,7 +203,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 21,
-      "lcp_lab_ms": 80,
+      "lcp_lab_ms": 44,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
@@ -215,7 +215,7 @@
       "violations": [],
       "incomplete_checks": 0,
       "passes": 19,
-      "lcp_lab_ms": 80,
+      "lcp_lab_ms": 48,
       "cls_lab": 0,
       "page_overflow": false,
       "keyboard_skip": "Saltar al contenido"
