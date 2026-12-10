@@ -31,7 +31,7 @@ El código de la v1.0.0 está terminado. Lo pendiente depende de personas, de as
 **Para vender ([#19](https://github.com/ba-hc/orienta-proyecto/issues/19), [#20](https://github.com/ba-hc/orienta-proyecto/issues/20))**
 
 - Acuerdo de titularidad entre los cinco integrantes y vehículo legal para facturar.
-- Consulta a O*NET sobre si el cálculo del perfil y las sugerencias requieren la Developer License.
+- Consulta a O*NET sobre si el cálculo del perfil y las sugerencias requieren la Developer License: borrador preparado en [`docs/commercial/consulta-onet-licencia.md`](docs/commercial/consulta-onet-licencia.md), aún sin enviar.
 - Revisión legal del aviso de privacidad, los términos, la DPIA, el contrato y el anexo de tratamiento.
 - Hosting con TLS en la región decidida, pentest y segundo operador.
 - Validación de la oferta y del precio con establecimientos reales.
@@ -45,7 +45,7 @@ El código de la v1.0.0 está terminado. Lo pendiente depende de personas, de as
 
 **Datos ([#5](https://github.com/ba-hc/orienta-proyecto/issues/5), [#6](https://github.com/ba-hc/orienta-proyecto/issues/6))**
 
-- Duración de carrera: hay 3 de 91 ofertas.
+- Duración de carrera: hay 89 de 91 ofertas. Faltan Traducción/Interpretación (13058) e Ingeniería Civil Primer Año Común (13068), sin duración nominal única en la ficha.
 - Puntajes RIASEC de O*NET por ocupación y mapping del catálogo nacional.
 - Cotejo humano del extracto de aranceles contra el decreto en PDF.
 
