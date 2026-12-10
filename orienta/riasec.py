@@ -69,7 +69,8 @@ def load_official_items(base_dir: Path | None = None) -> list[dict]:
     """Carga y verifica integridad SHA-256 del artefacto oficial Mini-IP en español."""
     root = base_dir or Path(__file__).resolve().parent.parent
     artifact_path = root / "data" / "instrumento_mini_ip_es_v1.json"
-    raw_bytes = artifact_path.read_bytes()
+    # El hash se calcula sobre LF: un checkout con CRLF (Windows) no debe romper la verificación.
+    raw_bytes = artifact_path.read_bytes().replace(b"\r\n", b"\n")
     digest = hashlib.sha256(raw_bytes).hexdigest()
     if digest != EXPECTED_SHA256:
         raise RuntimeError(

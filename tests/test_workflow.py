@@ -75,7 +75,13 @@ class WorkflowTests(TestCase):
         self.client.logout()
         result = self.client.post(
             reverse("account"),
-            {"alias": "nuevo_sintetico", "password": "Otra-clave-prueba-97!", "mode": "create"},
+            {
+                "alias": "nuevo_sintetico",
+                "password": "Otra-clave-prueba-97!",
+                "mode": "create",
+                "age_band": "18+",
+                "accept_privacy": "on",
+            },
             follow=True,
         )
         self.assertEqual(result.status_code, 200)
@@ -93,7 +99,13 @@ class WorkflowTests(TestCase):
         self.client.logout()
         for data in [
             {"alias": "xx", "password": "short", "mode": "create"},
-            {"alias": self.user.username, "password": "Clave-de-prueba-95!", "mode": "create"},
+            {
+                "alias": self.user.username,
+                "password": "Clave-de-prueba-95!",
+                "mode": "create",
+                "age_band": "18+",
+                "accept_privacy": "on",
+            },
             {"alias": self.user.username, "password": "Incorrecta-clave-99!", "mode": "login"},
         ]:
             with self.subTest(data={k: v for k, v in data.items() if k != "password"}):
@@ -250,7 +262,7 @@ class WorkflowTests(TestCase):
             d.value, d.period = Decimal(value), "Plan vigente"
             d.save()
         rows = compare(self.a, self.b, {})
-        self.assertIn("2.00 semestres", rows[0]["reason"])
+        self.assertIn("2 semestres", rows[0]["reason"])
         b.period = "Plan histórico"
         b.save()
         self.assertIn("no son homologables", compare(self.a, self.b, {})[0]["reason"])
@@ -403,7 +415,13 @@ class WorkflowTests(TestCase):
         pwd = "Clave-e2e-segura-99!"
         create_resp = self.client.post(
             reverse("account"),
-            {"alias": alias, "password": pwd, "mode": "create"},
+            {
+                "alias": alias,
+                "password": pwd,
+                "mode": "create",
+                "age_band": "14-17",
+                "accept_privacy": "on",
+            },
             follow=True,
         )
         self.assertEqual(create_resp.status_code, 200)
@@ -464,3 +482,47 @@ class WorkflowTests(TestCase):
         self.assertNotContains(resp, "Perfil RIASEC registrado")
         self.assertContains(resp, "Saltar al contenido")
         self.assertContains(resp, 'id="contenido"')
+
+
+class TemplateContextRegressionTests(TestCase):
+    """Las plantillas de catálogo, ficha, guardados y comparación reciben su contexto."""
+
+    @classmethod
+    def setUpTestData(cls):
+        import_catalogue(sample_catalogue())
+        cls.user = User.objects.create_user("contexto_1", password="Clave-de-prueba-95!")
+        cls.process = Process.objects.create(owner=cls.user)
+
+    def setUp(self):
+        self.client.force_login(self.user)
+        self.a, self.b = list(Offer.objects.order_by("code"))
+
+    def test_catalog_lists_campuses_count_and_saved_state(self):
+        SavedOffer.objects.create(process=self.process, offer=self.a)
+        page = self.client.get(reverse("catalog"))
+        self.assertContains(page, f"{Offer.objects.count()} ofertas encontradas")
+        self.assertContains(page, f'<option value="{self.a.campus.name}"')
+        self.assertContains(page, "Ver en guardados")
+        filtered = self.client.get(reverse("catalog"), {"campus": self.b.campus.name})
+        self.assertContains(filtered, "selected")
+
+    def test_detail_knows_when_offer_is_saved(self):
+        self.assertContains(self.client.get(reverse("detail", args=[self.a.pk])), "Guardar oferta")
+        SavedOffer.objects.create(process=self.process, offer=self.a)
+        self.assertContains(
+            self.client.get(reverse("detail", args=[self.a.pk])), "Ya está guardada"
+        )
+
+    def test_saved_page_lists_entries(self):
+        SavedOffer.objects.create(process=self.process, offer=self.a)
+        page = self.client.get(reverse("saved"))
+        self.assertContains(page, self.a.career.name)
+        self.assertNotContains(page, "Aún no tienes ofertas guardadas")
+
+    def test_comparison_page_renders_saved_pair_with_priorities(self):
+        Priority.objects.create(process=self.process, dimension="ubicacion", level=3)
+        Comparison.objects.create(process=self.process, offer_a=self.a, offer_b=self.b)
+        page = self.client.get(reverse("comparison"))
+        self.assertContains(page, "Tu comparación guardada")
+        self.assertContains(page, "Prioridad alta")
+        self.assertContains(page, self.b.career.name)

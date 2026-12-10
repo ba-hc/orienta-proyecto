@@ -1,0 +1,44 @@
+{
+  "inicio": "2026-12-10T18:13:56.286989+00:00",
+  "carga_sintetica_segundos": 14.514,
+  "antes_del_respaldo": {
+    "cuentas": 360,
+    "procesos": 360,
+    "respuestas_cifradas": 10800,
+    "perfiles_riasec": 360,
+    "comparaciones": 360,
+    "ofertas_activas": 91
+  },
+  "respaldo_segundos": 0.102,
+  "respaldo_bytes": 606118,
+  "despues_de_restaurar": {
+    "cuentas": 357,
+    "procesos": 357,
+    "respuestas_cifradas": 10710,
+    "perfiles_riasec": 357,
+    "comparaciones": 357,
+    "ofertas_activas": 91
+  },
+  "esperado_despues": {
+    "cuentas": 357,
+    "procesos": 357,
+    "respuestas_cifradas": 10710,
+    "perfiles_riasec": 357,
+    "comparaciones": 357,
+    "ofertas_activas": 91
+  },
+  "coincide": true,
+  "muestras_descifradas_ok": "50/50",
+  "rto_segundos": 0.188,
+  "rto_objetivo_segundos": 14400,
+  "antiguedad_respaldo_al_fallo_segundos": 0.06,
+  "rpo_objetivo_segundos": 86400,
+  "supresiones_reaplicadas": 3,
+  "altas_perdidas_en_ventana_rpo": 2,
+  "postgresql_servidor": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "pg_dump": "pg_dump (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+  "python": "3.13.18",
+  "commit": "97bdcfe",
+  "limites": "Simulacro local con datos sintéticos y un único equipo. El RTO mide la restauración de la base, no el aprovisionamiento de infraestructura ni la decisión humana de restaurar. El RPO de 24 h depende de programar `respaldar` al menos una vez al día; aquí se observa solo la ventana de este ejercicio.",
+  "fin": "2026-12-10T18:14:12.013127+00:00"
+}

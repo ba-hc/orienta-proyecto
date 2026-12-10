@@ -1,24 +1,56 @@
 {% extends "orienta/base.html" %}
-{% block title %}Sugerencias por perfil RIASEC · Orienta{% endblock %}
+{% block title %}Ocupaciones afines a tu perfil · Orienta{% endblock %}
 {% block content %}
-<h1>Ocupaciones afines a un perfil RIASEC</h1>
+<h1>{% if manual %}Verificar afinidad con un perfil manual{% else %}Ocupaciones afines a tu perfil RIASEC{% endif %}</h1>
 <div class="note">
-  <strong>Esto no usa tus respuestas de Orienta Explora ni tus prioridades.</strong>
-  La ficha de intereses de Orienta no es RIASEC y no se convierte a RIASEC. Aquí solo se calcula
-  la correlación de Pearson entre un perfil RIASEC que ingreses tú (de un instrumento externo
-  válido) y los perfiles O*NET de ocupaciones con correspondencia aprobada y de confianza alta.
-  Es un punto de partida para explorar, no una recomendación ni un diagnóstico.
+  <strong>Un punto de partida para explorar, no una recomendación ni un diagnóstico.</strong>
+  La afinidad es la correlación de Pearson entre tu perfil RIASEC y el perfil O*NET de cada ocupación con correspondencia aprobada por dos revisores. No usa tus prioridades académicas ni ordena carreras con un ganador.
 </div>
-<form method="get" class="readable">
-  {% for key, label, value in fields %}
-    <div class="field">
-      <label for="riasec-{{ key }}">{{ label }} ({{ key }})</label>
-      <input id="riasec-{{ key }}" name="{{ key }}" type="text" inputmode="decimal" maxlength="20" value="{{ value }}" required>
+
+{% if manual %}
+  <p class="hint">Modo de personal: sirve para revisar cómo se comportan los mappings con un perfil de prueba. Los estudiantes ven solo el suyo.</p>
+  <form method="get" class="readable">
+    <input type="hidden" name="modo" value="manual">
+    {% for key, label, value in fields %}
+      <div class="field">
+        <label for="riasec-{{ key }}">{{ label }} ({{ key }})</label>
+        <input id="riasec-{{ key }}" name="{{ key }}" type="text" inputmode="decimal" maxlength="20" value="{{ value }}" required>
+      </div>
+    {% endfor %}
+    <button type="submit">Calcular afinidad</button>
+  </form>
+  {% if error %}<div class="error-summary" role="alert"><strong>{{ error }}</strong></div>{% endif %}
+{% else %}
+  {% if profile_state == "incomplete" %}
+    <div class="note" role="status">
+      <h2>Tu perfil aún no está completo</h2>
+      <p>Las sugerencias se calculan solo cuando respondes los 30 ítems del cuestionario de intereses. Con respuestas parciales no se estima un perfil.</p>
+      <p><a href="{% url 'interests' %}">Completar mis intereses</a></p>
     </div>
-  {% endfor %}
-  <button type="submit">Calcular afinidad</button>
-</form>
-{% if error %}<div class="error-summary" role="alert"><strong>{{ error }}</strong></div>{% endif %}
+  {% elif profile_state == "legacy" %}
+    <div class="note" role="status">
+      <h2>Tu ficha usa la versión anterior del cuestionario</h2>
+      <p>La ficha de 12 ítems (ORIENTA-EXPLORA-1) no es RIASEC y no se convierte. Para ver ocupaciones afines, responde el cuestionario actual de 30 ítems.</p>
+      <p><a href="{% url 'interests' %}">Ir a mis intereses</a></p>
+    </div>
+  {% elif profile_state == "unsupported" %}
+    <div class="note" role="status">
+      <h2>Tu perfil se calculó con otra versión</h2>
+      <p>No se compara con esta versión de las correspondencias. Vuelve a confirmar tus respuestas en <a href="{% url 'interests' %}">intereses</a>.</p>
+    </div>
+  {% elif profile %}
+    <section aria-labelledby="perfil">
+      <h2 id="perfil">Tu perfil</h2>
+      <p class="hint">Instrumento {{ profile.instrument_version }} · Puntuación {{ profile.scoring_version }} · Calculado el {{ profile.computed_at|date:"d-m-Y H:i" }}</p>
+      <div class="table-wrap" role="region" aria-label="Puntajes RIASEC" tabindex="0">
+        <table><thead><tr>{% for scale in profile.scales %}<th scope="col">{{ scale.label }} ({{ scale.dimension }})</th>{% endfor %}</tr></thead>
+        <tbody><tr>{% for scale in profile.scales %}<td>{{ scale.score }} / 20</td>{% endfor %}</tr></tbody></table>
+      </div>
+    </section>
+  {% endif %}
+  {% if can_manual %}<p class="hint"><a href="?modo=manual">Modo de verificación con perfil manual (personal)</a></p>{% endif %}
+{% endif %}
+
 {% if result %}
   {% if result.reason %}
     <div class="note" role="status">
@@ -47,6 +79,8 @@
         </article>
       {% endfor %}
     </div>
+    <p class="hint">El catálogo completo de ocupaciones sigue disponible: <a href="{% url 'occupation_catalog' %}">explorar todas</a>.</p>
+    {% with release=result.suggestions.0.occupation.release %}<p class="hint attribution" lang="en">This page includes information from the O*NET {{ release.version }} Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the <a href="{{ release.license_url }}" rel="license noopener">{{ release.license_name }}</a> license. O*NET® is a trademark of USDOL/ETA.</p>{% endwith %}
   {% endif %}
 {% endif %}
 {% endblock %}

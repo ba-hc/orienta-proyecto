@@ -1,0 +1,12 @@
+{% extends 'orienta/base.html' %}{% block title %}Invitación · Orienta{% endblock %}{% block content %}
+<h1>{{ invitation.organization.name }} te invita a Orienta</h1>
+{% if is_student %}
+<p class="lead">Vas a quedar en el curso <strong>{{ invitation.cohort }}</strong>. Tu establecimiento <strong>no</strong> verá tus respuestas, tu perfil ni tus comparaciones.</p>
+<ul class="journey"><li>Si autorizas compartir tu avance, solo se cuenta si completaste cada etapa, dentro de estadísticas de grupos de 10 o más.</li><li>Puedes cambiar esa autorización cuando quieras desde «Mi proceso».</li></ul>
+{% else %}
+<p class="lead">Rol: <strong>{{ invitation.get_role_display }}</strong>. Al entrar configurarás un segundo factor de autenticación.</p>
+{% endif %}
+<form method="post" class="readable">{% csrf_token %}{% include 'orienta/_form.html' %}
+<p class="hint">Lee el <a href="/privacidad/">aviso de privacidad</a> y los <a href="/terminos/">términos de uso</a>.{% if not user.is_authenticated %} No pedimos nombre, RUT ni correo.{% endif %}</p>
+<div class="actions"><button>Aceptar invitación</button></div></form>
+{% endblock %}

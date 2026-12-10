@@ -1,0 +1,21 @@
+{% extends 'orienta/base.html' %}{% block title %}{{ organization.name }} · Panel · Orienta{% endblock %}{% block content %}
+<h1>{{ organization.name }}</h1>
+<p class="lead">Panel institucional · Tu rol: {% if role == "admin" %}administración{% else %}orientación{% endif %}</p>
+<div class="overview">
+<section><h2>Cupos</h2><p>{{ seats_used }} de {{ organization.seats }} estudiantes vinculados.</p></section>
+<section><h2>Invitaciones vigentes</h2><p>{{ pending_invitations }} sin usar.</p></section>
+<section><h2>Privacidad</h2><p>Solo verás estadísticas de grupos de 10 o más estudiantes que autorizaron compartir su avance. Nunca respuestas ni perfiles.</p></section>
+</div>
+<h2>Cursos</h2>
+{% if cohorts %}<div class="table-wrap" role="region" aria-label="Cursos" tabindex="0"><table><thead><tr><th scope="col">Curso</th><th scope="col">Año</th><th scope="col">Estudiantes vinculados</th></tr></thead><tbody>
+{% for row in cohorts %}<tr><td><a href="{% url 'cohort_detail' organization.slug row.cohort.pk %}">{{ row.cohort.name }}</a></td><td>{{ row.cohort.year }}</td><td>{{ row.enrolled }}</td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>Aún no hay cursos.</p>{% endif %}
+{% if role == "admin" %}
+<h2>Crear curso</h2>
+<form method="post" class="readable">{% csrf_token %}{% include 'orienta/_form.html' %}<div class="actions"><button>Crear curso</button></div></form>
+<h2>Invitar personal</h2>
+<form method="post" action="{% url 'staff_invitation' organization.slug %}" class="readable">{% csrf_token %}
+<div class="field"><label for="staff-role">Rol</label><select id="staff-role" name="staff-role"><option value="orientador">Orientación</option><option value="admin">Administración</option></select></div>
+{% with form=staff_form %}{% include 'orienta/_form.html' %}{% endwith %}<div class="actions"><button>Generar invitación</button></div></form>
+{% endif %}
+{% endblock %}

@@ -397,3 +397,225 @@ class MappingReview(models.Model):
             models.UniqueConstraint(fields=["mapping", "reviewer"], name="mapping_reviewer_unique")
         ]
         ordering = ["reviewed_at"]
+
+
+# --------------------------------------------------------------------------- ENG-02
+class ConsentRecord(models.Model):
+    """Aceptación versionada del aviso de privacidad. Solo tramo de edad, nunca la fecha."""
+
+    AGE_BANDS = [("18+", "18 años o más"), ("14-17", "Entre 14 y 17 años"), ("<14", "Menos de 14")]
+    BASES = [
+        ("titular", "Consentimiento del titular"),
+        ("representante", "Autorización del representante registrada por el establecimiento"),
+    ]
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, related_name="consents", on_delete=models.CASCADE
+    )
+    notice_version = models.CharField(max_length=40)
+    age_band = models.CharField(max_length=5, choices=AGE_BANDS)
+    basis = models.CharField(max_length=15, choices=BASES, default="titular")
+    accepted_at = models.DateTimeField(auto_now_add=True)
+    revoked_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-accepted_at"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "notice_version"], name="consent_user_version_unique"
+            )
+        ]
+
+
+class ThrottleBucket(models.Model):
+    """Contador de intentos fallidos por clave seudonimizada (HMAC de IP o alias)."""
+
+    key = models.CharField(max_length=64, unique=True)
+    window_start = models.DateTimeField()
+    count = models.PositiveIntegerField(default=0)
+
+
+class TOTPDevice(models.Model):
+    """Segundo factor de cuentas con privilegios. El secreto se guarda cifrado (AES-GCM)."""
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, related_name="totp_device", on_delete=models.CASCADE
+    )
+    encrypted_secret = models.BinaryField()
+    confirmed = models.BooleanField(default=False)
+    last_counter = models.BigIntegerField(null=True, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
+class DeletionTombstone(models.Model):
+    """Seudónimo HMAC de una cuenta suprimida; permite reaplicar la supresión tras restaurar."""
+
+    subject = models.CharField(max_length=64, unique=True)
+    deleted_at = models.DateTimeField(auto_now_add=True)
+
+
+# --------------------------------------------------------------------------- ENG-03
+class Job(models.Model):
+    """Trabajo durable e idempotente. El payload solo admite identificadores, nunca PII."""
+
+    STATUS = [
+        ("pending", "Pendiente"),
+        ("running", "En ejecución"),
+        ("done", "Terminado"),
+        ("dead", "Agotó reintentos (DLQ)"),
+    ]
+    kind = models.CharField(max_length=40)
+    idempotency_key = models.CharField(max_length=64, unique=True)
+    payload = models.JSONField(default=dict)
+    status = models.CharField(max_length=10, choices=STATUS, default="pending")
+    attempts = models.PositiveSmallIntegerField(default=0)
+    max_attempts = models.PositiveSmallIntegerField(default=4)
+    run_after = models.DateTimeField()
+    locked_by = models.CharField(max_length=64, blank=True)
+    locked_at = models.DateTimeField(null=True, blank=True)
+    # Solo la clase de la excepción: los mensajes pueden contener datos personales.
+    last_error = models.CharField(max_length=80, blank=True)
+    result = models.JSONField(default=dict, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    finished_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        indexes = [models.Index(fields=["status", "run_after"], name="job_status_run_after")]
+        ordering = ["created_at"]
+
+
+class WorkerHeartbeat(models.Model):
+    """Último latido de cada worker, para alertar si la cola deja de procesarse."""
+
+    worker = models.CharField(max_length=64, unique=True)
+    seen_at = models.DateTimeField()
+    processed = models.PositiveIntegerField(default=0)
+
+
+class BackupRecord(models.Model):
+    """Registro de cada respaldo verificado (RPO observable)."""
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    file_name = models.CharField(max_length=200)
+    sha256 = models.CharField(max_length=64)
+    size_bytes = models.BigIntegerField()
+    verified = models.BooleanField(default=False)
+
+
+# --------------------------------------------------------------------------- DATA-01
+class DataBatch(models.Model):
+    """Lote publicado de atributos, con el estado previo para poder revertirlo (rollback)."""
+
+    kind = models.CharField(max_length=30)
+    input_sha256 = models.CharField(max_length=64)
+    rows = models.PositiveIntegerField()
+    previous = models.JSONField(default=list)
+    applied_at = models.DateTimeField(auto_now_add=True)
+    reverted_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-applied_at"]
+
+
+# --------------------------------------------------------------------------- PROD-02
+class Organization(models.Model):
+    """Establecimiento cliente (tenant). Los cupos limitan los estudiantes vinculados."""
+
+    name = models.CharField(max_length=160)
+    slug = models.SlugField(max_length=60, unique=True)
+    seats = models.PositiveIntegerField(default=0)
+    active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    offboarded_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self):
+        return self.name
+
+    def seats_used(self) -> int:
+        return Enrollment.objects.filter(cohort__organization=self).count()
+
+
+class Membership(models.Model):
+    """Rol institucional de una cuenta de personal del establecimiento."""
+
+    ROLES = [("admin", "Administración"), ("orientador", "Orientación")]
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, related_name="memberships", on_delete=models.CASCADE
+    )
+    organization = models.ForeignKey(
+        Organization, related_name="memberships", on_delete=models.CASCADE
+    )
+    role = models.CharField(max_length=12, choices=ROLES)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "organization"], name="membership_unique")
+        ]
+
+
+class Cohort(models.Model):
+    organization = models.ForeignKey(Organization, related_name="cohorts", on_delete=models.CASCADE)
+    name = models.CharField(max_length=80)
+    year = models.PositiveSmallIntegerField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["organization", "name", "year"], name="cohort_org_name_year_unique"
+            )
+        ]
+        ordering = ["-year", "name"]
+
+    def __str__(self):
+        return f"{self.name} {self.year}"
+
+
+class Invitation(models.Model):
+    """Invitación de un solo uso. Solo se guarda el hash del token, nunca el token."""
+
+    ROLES = [
+        ("estudiante", "Estudiante"),
+        ("orientador", "Orientación"),
+        ("admin", "Administración"),
+    ]
+    organization = models.ForeignKey(
+        Organization, related_name="invitations", on_delete=models.CASCADE
+    )
+    cohort = models.ForeignKey(
+        Cohort, null=True, blank=True, related_name="invitations", on_delete=models.CASCADE
+    )
+    role = models.CharField(max_length=12, choices=ROLES)
+    token_hash = models.CharField(max_length=64, unique=True)
+    expires_at = models.DateTimeField()
+    # El establecimiento declara haber obtenido la autorización del representante legal
+    # (menores de 14 años, art. 16 quáter Ley 19.628 modificada por Ley 21.719).
+    guardian_authorization = models.BooleanField(default=False)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        related_name="+",
+        on_delete=models.SET_NULL,
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=~models.Q(role="estudiante") | models.Q(cohort__isnull=False),
+                name="student_invitation_requires_cohort",
+            )
+        ]
+
+
+class Enrollment(models.Model):
+    """Vínculo estudiante–curso. Compartir el avance requiere autorización explícita."""
+
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL, related_name="enrollment", on_delete=models.CASCADE
+    )
+    cohort = models.ForeignKey(Cohort, related_name="enrollments", on_delete=models.CASCADE)
+    joined_at = models.DateTimeField(auto_now_add=True)
+    share_progress = models.BooleanField(default=False)
+    share_changed_at = models.DateTimeField(null=True, blank=True)
