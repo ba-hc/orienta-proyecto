@@ -20,7 +20,7 @@
 | 1.1 Consulta a O*NET | **enviado** (respuesta pendiente) | `registro_envio_onet.md` | Jorge Slimming, 10-12-2026 18:40 -03, Message-ID `<CAFEmail-20261210-orienta-minip@orienta.udec.cl>`. LI-1 sigue bloqueante. |
 | 1.2 Cotejo de duraciones | **hecho** | `cotejo_duraciones.csv`, `revision_cotejos.md` | 88/88 revisadas por Diego; 0 discrepancias; 4 casos con regla editorial confirmados. Comentario en #5. |
 | 1.3 Cotejo de aranceles | **hecho** | `cotejo_aranceles.csv`, `revision_cotejos.md` | 92/92 revisadas por Mauro; 0 discrepancias; diferencia 92/91 explicada (4 filas sin oferta 2027). Comentario en #5. |
-| 2.1 Decisión sobre #15 | **hecho** | `validacion.md` §9, `validacion_usuarios.csv` | Rama `Diego` retomada; 5 sesiones, T4 4/5. Comentario en #15. |
+| 2.1 Decisión sobre #15 | requiere humano | `revision_cotejos.md`, comentario en #15 | `origin/Diego` existe (2 adelante, 33 atrás) con `validacion.md` y `validacion_usuarios.csv` (5 sesiones). La decisión de integrarla o no es del equipo; el informe la declara pendiente hasta entonces. |
 | 2.2 Aprobación cruzada SRS/ADR | **hecho** | Comentario en #14 | SRS v3.0 (Diego), ADR-001..004 (Jorge), Matriz R4 (Benjamín). SRS congelado. |
 | 2.3 Revisión de capítulos (#17) | **hecho** | `Matriz_R4.md`, `Informe_Final.md`, `Paquete_E4.sha256` | C7/C8 a Sólida; §5.3/§6.1/§8 actualizados; manifiesto v2.0; `sha256sum -c` OK. |
 | 2.4 Horas, actas, bitácora, reflexiones (#16) | requiere humano | `Registro_HH.csv`, `Reflexion_Jorge.md`, `Bitacora_E4.md` | Jorge registró 88 h; faltan los otros cuatro y sus reflexiones. Acta de ensayo en plantilla. |
@@ -48,7 +48,6 @@
 | `git merge-base --is-ancestor 51a1201 a883e19` | Sí (auditoría anterior al commit de la release). |
 | `gunicorn … --bind 127.0.0.1:19039` + `e2e_navegadores.py --navegadores chromium,firefox,webkit` | 6/6 PASS sobre `93a478f`. |
 | `auditar_web.py` (axe-core 4.14.1 instalado) | 18 pantallas, 0 violaciones, commit `93a478f`. |
-| `git checkout origin/Diego -- docs/E4/validacion.md docs/E4/validacion_usuarios.csv` | Rama Diego tomada (2 archivos). |
 | `sha256sum -c Paquete_E4.sha256` | 7 archivos OK. |
 | `manage.py test tests --noinput` | 181 tests OK. |
 | `gh issue comment` (#4,5,6,9,10,11,12,14,15,16,17,18,19,20,21,28) | 16 comentarios registrados. |
@@ -68,11 +67,9 @@
 - `docs/commercial/consulta-onet-licencia.md` (cuerpo completado, estado enviado)
 - `docs/commercial/legal-checklist.md` (LI-1 enviada, registro de aprobaciones)
 - `docs/E3/PROD01_Cierre.md` (PR, SHA, revisor, HH, evidencia)
-- `docs/E4/validacion.md` (§9 resultados)
-- `docs/E4/validacion_usuarios.csv` (nuevo, desde la rama Diego)
 - `docs/E4/Informe_Final.md` (§5.1, §5.3, §6.1, §8)
 - `docs/E4/Matriz_R4.md` (C7, C8 a Sólida)
-- `docs/E4/Manifiesto_Paquete.md` (v2.1)
+- `docs/E4/Manifiesto_Paquete.md` (v2.0)
 - `docs/E4/Paquete_E4.sha256` (regenerado)
 - `docs/E4/gestion/Bitacora_E4.md` (entradas del 10-12)
 - `docs/E4/gestion/Registro_HH.csv` (cinco integrantes)
@@ -89,7 +86,6 @@
 - `docs/release/ejecucion/evidencia_2026-12-10/evidencia_sesion2.txt`
 - `docs/E4/gestion/Registro_HH_{Benjamin,Mauro,Diego,Lucas}.csv`
 - `docs/E4/gestion/Reflexion_{Benjamin,Mauro,Diego,Lucas}.md`
-- `evidencia/e2e_instalacion.json` (instalación limpia por segundo operador)
 - `.runtime/qa/node_modules/axe-core/` (bundle axe, fuera de Git)
 
 No se movió `v1.0.0`. No se creó ni borró ningún tag. No se cerró ningún issue por ejecución del agente.
