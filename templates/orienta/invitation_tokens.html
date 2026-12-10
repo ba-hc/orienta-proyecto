@@ -1,0 +1,7 @@
+{% extends 'orienta/base.html' %}{% block title %}Invitaciones generadas · Orienta{% endblock %}{% block content %}
+<h1>Invitaciones generadas</h1>
+<p class="warning" role="note"><strong>Copia estos enlaces ahora.</strong> Por seguridad no se vuelven a mostrar: Orienta solo guarda una huella de cada uno. Cada enlace sirve para una sola persona y vence en {{ days }} días.</p>
+<p>{{ organization.name }}{% if cohort %} · Curso {{ cohort }}{% endif %}{% if staff_role %} · Rol {{ staff_role }}{% endif %}</p>
+<ol class="token-list">{% for link in links %}<li><code class="secret">{{ link }}</code></li>{% endfor %}</ol>
+<p><a href="{% if cohort %}{% url 'cohort_detail' organization.slug cohort.pk %}{% else %}{% url 'institution_panel' organization.slug %}{% endif %}">Volver</a></p>
+{% endblock %}

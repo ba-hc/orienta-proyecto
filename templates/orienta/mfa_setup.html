@@ -1,0 +1,5 @@
+{% extends 'orienta/base.html' %}{% block title %}Configurar segundo factor · Orienta{% endblock %}{% block content %}<h1>Configura tu segundo factor</h1>
+<p class="lead">Tu cuenta tiene privilegios, así que necesita un código temporal además de la contraseña.</p>
+<ol class="journey"><li>Abre una aplicación autenticadora compatible con TOTP.</li><li>Agrega una cuenta con esta clave: <code class="secret">{{ secret }}</code></li><li>Escribe el código de 6 dígitos que muestra la aplicación.</li></ol>
+<p class="hint">Si tu aplicación acepta enlaces: <code class="secret">{{ uri }}</code></p>
+<form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">{% include 'orienta/_form.html' %}<div class="actions"><button>Confirmar código</button></div></form>{% endblock %}

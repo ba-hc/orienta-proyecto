@@ -8,6 +8,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import HttpResponse, HttpResponseNotAllowed, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.views.decorators.http import require_GET, require_POST
 from .domain import (
     compare,
@@ -22,6 +23,7 @@ from .forms import AccountForm, InterestForm, PairForm, PriorityForm, RiasecInte
 from .models import (
     AuditEvent,
     Comparison,
+    ConsentRecord,
     InterestResponse,
     Offer,
     Priority,
@@ -44,7 +46,39 @@ from .riasec import (
 logger = logging.getLogger("orienta")
 
 
+def mfa_required(view):
+    """Exige segundo factor verificado en la sesión a cuentas con privilegios."""
+    from functools import wraps
+
+    from .security import MFA_SESSION_KEY, requires_mfa
+
+    @wraps(view)
+    def wrapper(request, *args, **kwargs):
+        if requires_mfa(request.user) and not request.session.get(MFA_SESSION_KEY):
+            return redirect(f"{reverse('mfa_verify')}?next={request.path}")
+        return view(request, *args, **kwargs)
+
+    return wrapper
+
+
+def _account_error(request, form, mode, notice, status):
+    return render(
+        request,
+        "orienta/account.html",
+        {"form": form, "mode": mode, "notice": notice, "privacy_version": _privacy_version()},
+        status=status,
+    )
+
+
+def _privacy_version():
+    from django.conf import settings
+
+    return settings.ORIENTA_PRIVACY_NOTICE_VERSION
+
+
 def account(request):
+    from .security import clear_failures, is_throttled, register_failure
+
     if request.user.is_authenticated:
         return redirect("dashboard")
     if request.method not in ("GET", "POST"):
@@ -52,18 +86,18 @@ def account(request):
     form = AccountForm(request.POST if request.method == "POST" else None)
     attempts = request.session.get("login_attempts", 0)
     if request.method == "POST":
-        if attempts >= 10:
-            return render(
-                request,
-                "orienta/account.html",
-                {
-                    "form": form,
-                    "mode": request.POST.get("mode", "login"),
-                    "notice": "Demasiados intentos en esta sesión. Espera o abre una nueva ventana.",
-                },
-                status=429,
-            )
         mode = request.POST.get("mode", "login")
+        alias_raw = request.POST.get("alias", "")[:32]
+        # Doble barrera: contador de la sesión y contador persistente por IP y alias
+        # (seudonimizados por HMAC, compartido entre procesos del servidor).
+        if attempts >= 10 or is_throttled(request, alias_raw):
+            return _account_error(
+                request,
+                form,
+                mode,
+                "Demasiados intentos. Espera 15 minutos antes de volver a intentarlo.",
+                429,
+            )
         if form.is_valid():
             alias = form.cleaned_data["alias"]
             password = form.cleaned_data["password"]
@@ -72,17 +106,17 @@ def account(request):
                     with transaction.atomic():
                         user = User.objects.create_user(username=alias, password=password)
                         Process.objects.create(owner=user)
+                        ConsentRecord.objects.create(
+                            user=user,
+                            notice_version=_privacy_version(),
+                            age_band=form.cleaned_data["age_band"],
+                            basis="titular",
+                        )
                 except IntegrityError:
                     request.session["login_attempts"] = attempts + 1
-                    return render(
-                        request,
-                        "orienta/account.html",
-                        {
-                            "form": form,
-                            "mode": mode,
-                            "notice": "No fue posible crear el proceso con ese alias.",
-                        },
-                        status=400,
+                    register_failure(request, alias)
+                    return _account_error(
+                        request, form, mode, "No fue posible crear el proceso con ese alias.", 400
                     )
                 login(request, user)
                 request.session.pop("login_attempts", None)
@@ -92,22 +126,21 @@ def account(request):
             if user is not None:
                 login(request, user)
                 request.session.pop("login_attempts", None)
+                clear_failures(request, alias)
                 AuditEvent.objects.create(kind="process_resumed")
                 return redirect("dashboard")
             request.session["login_attempts"] = attempts + 1
-            return render(
-                request,
-                "orienta/account.html",
-                {"form": form, "mode": mode, "notice": "Alias o contraseña incorrectos."},
-                status=400,
-            )
+            register_failure(request, alias)
+            return _account_error(request, form, mode, "Alias o contraseña incorrectos.", 400)
         request.session["login_attempts"] = attempts + 1
+        register_failure(request, alias_raw)
     return render(
         request,
         "orienta/account.html",
         {
             "form": form,
             "mode": request.POST.get("mode", "login") if request.method == "POST" else "login",
+            "privacy_version": _privacy_version(),
         },
         status=400 if request.method == "POST" else 200,
     )
@@ -124,6 +157,12 @@ def own_process(request, process_id=None):
 
 @login_required
 def dashboard(request):
+    from .models import Enrollment, Membership
+
+    membership = Membership.objects.filter(user=request.user).select_related("organization")
+    membership = membership.first()
+    if membership and not Enrollment.objects.filter(user=request.user).exists():
+        return redirect("institution_panel", slug=membership.organization.slug)
     process = own_process(request)
     is_legacy = process.instrument_version == "ORIENTA-EXPLORA-1" and process.responses.exists()
     return render(
@@ -137,6 +176,10 @@ def dashboard(request):
             "priority_count": process.priorities.count(),
             "saved_count": process.saved.count(),
             "comparison": Comparison.objects.filter(process=process).first(),
+            "has_riasec": RiasecResult.objects.filter(process=process).exists(),
+            "enrollment": Enrollment.objects.filter(user=request.user)
+            .select_related("cohort__organization")
+            .first(),
         },
     )
 
@@ -354,30 +397,50 @@ def priorities(request):
 
 @login_required
 def catalog(request):
+    from .models import Campus
+
     process = own_process(request)
-    q = request.GET.get("q", "").strip()
+    q = request.GET.get("q", "")[:120].strip()
+    campus = request.GET.get("campus", "")[:70].strip()
     offers = Offer.objects.filter(active=True).select_related("career", "campus", "source")
     if q:
         offers = offers.filter(
             Q(code__icontains=q) | Q(career__name__icontains=q) | Q(campus__name__icontains=q)
         )
-    saved_ids = set(process.saved.values_list("offer_id", flat=True))
+    if campus:
+        offers = offers.filter(campus__name=campus)
+    offers = list(offers)
     return render(
         request,
         "orienta/catalog.html",
-        {"offers": offers, "q": q, "saved_ids": saved_ids},
+        {
+            "offers": offers,
+            "query": q,
+            "count": len(offers),
+            "campuses": Campus.objects.order_by("name"),
+            "selected_campus": campus,
+            "saved": set(process.saved.values_list("offer_id", flat=True)),
+        },
     )
 
 
 @login_required
 def detail(request, offer_id):
-    own_process(request)
+    process = own_process(request)
     offer = get_object_or_404(
         Offer.objects.select_related("career", "campus", "source").prefetch_related("data__source"),
         pk=offer_id,
         active=True,
     )
-    return render(request, "orienta/detail.html", {"offer": offer, "data": offer.data.all()})
+    return render(
+        request,
+        "orienta/detail.html",
+        {
+            "offer": offer,
+            "data": offer.data.all(),
+            "saved": process.saved.filter(offer=offer).exists(),
+        },
+    )
 
 
 @login_required
@@ -402,8 +465,10 @@ def remove_offer(request, offer_id):
 @login_required
 def saved(request):
     process = own_process(request)
-    items = process.saved.select_related("offer__career", "offer__campus", "offer__source")
-    return render(request, "orienta/saved.html", {"items": items})
+    entries = process.saved.select_related(
+        "offer__career", "offer__campus", "offer__source"
+    ).order_by("offer__career__name", "offer__campus__name")
+    return render(request, "orienta/saved.html", {"entries": entries})
 
 
 @login_required
@@ -429,22 +494,16 @@ def comparison(request):
         Comparison.objects.update_or_create(process=process, defaults=form.cleaned_data)
         AuditEvent.objects.create(kind="comparison_saved")
         return redirect("comparison")
-    rows = (
-        compare(
-            current.offer_a,
-            current.offer_b,
-            dict(process.priorities.values_list("dimension", "level")),
-        )
-        if current
-        else []
-    )
+    priorities = dict(process.priorities.values_list("dimension", "level"))
+    rows = compare(current.offer_a, current.offer_b, priorities) if current else []
     return render(
         request,
         "orienta/comparison.html",
         {
             "form": form,
-            "current": current,
+            "comparison": current,
             "rows": rows,
+            "location_priority": priorities.get("ubicacion"),
         },
         status=400 if request.method == "POST" and form.errors else 200,
     )
@@ -463,8 +522,11 @@ def delete_process(request, process_id):
                 {"process": process, "notice": "Escribe ELIMINAR para confirmar la supresión."},
                 status=400,
             )
+        from .security import record_tombstone
+
         user = request.user
         with transaction.atomic():
+            record_tombstone(user)
             user.delete()
             AuditEvent.objects.create(kind="account_deleted")
         logout(request)
@@ -506,12 +568,13 @@ def end_session(request):
 
 @require_GET
 def health(request):
+    from django.conf import settings
     from django.db import connection
 
     with connection.cursor() as cursor:
         cursor.execute("SELECT 1")
         cursor.fetchone()
-    return JsonResponse({"status": "ok", "mode": "academic-local"})
+    return JsonResponse({"status": "ok", "env": settings.DJANGO_ENV})
 
 
 @login_required
@@ -596,6 +659,7 @@ def regional_coverage(request):
 
 @login_required
 @require_GET
+@mfa_required
 def mapping_review_queue(request):
     from .models import CareerOccupationMapping
 
@@ -613,6 +677,7 @@ def mapping_review_queue(request):
 
 @login_required
 @require_POST
+@mfa_required
 def review_mapping(request, mapping_id):
     from django.core.exceptions import ObjectDoesNotExist
     from .occupations import record_mapping_review
@@ -644,30 +709,233 @@ RIASEC_FIELDS = [
 @login_required
 @require_GET
 def occupation_suggestions(request):
-    """Sugerencias por Pearson a partir de un perfil RIASEC ingresado explícitamente.
+    """PROD-03: sugerencias desde el RiasecResult persistido del estudiante.
 
-    No usa ORIENTA-EXPLORA-1 ni las prioridades académicas: esos datos no son RIASEC.
+    El puntaje es solo la afinidad de Pearson entre perfiles RIASEC; no lee prioridades
+    académicas ni respuestas individuales, y no ordena carreras con un ganador. La entrada
+    manual de un perfil queda solo para personal (verificación de mappings), porque un perfil
+    de otro instrumento no es comparable y el estudiante ya tiene el suyo.
     """
     from .occupations import build_suggestions
 
-    submitted = any(key in request.GET for key, _ in RIASEC_FIELDS)
-    values = {key: request.GET.get(key, "").strip()[:20] for key, _ in RIASEC_FIELDS}
+    process = own_process(request)
+    manual = request.user.is_staff and request.GET.get("modo") == "manual"
     context = {
-        "fields": [(key, label, values[key]) for key, label in RIASEC_FIELDS],
-        "submitted": submitted,
+        "manual": manual,
+        "can_manual": request.user.is_staff,
         "result": None,
         "error": None,
+        "profile_state": None,
+        "profile": None,
     }
-    if submitted:
-        profile, error = {}, None
-        for key, _ in RIASEC_FIELDS:
-            try:
-                profile[key] = float(values[key].replace(",", "."))
-            except ValueError:
-                error = "Completa las seis dimensiones con valores numéricos."
-                break
-        if error is None:
-            context["result"] = build_suggestions(profile)
-        else:
-            context["error"] = error
+    if manual:
+        submitted = any(key in request.GET for key, _ in RIASEC_FIELDS)
+        values = {key: request.GET.get(key, "").strip()[:20] for key, _ in RIASEC_FIELDS}
+        context["fields"] = [(key, label, values[key]) for key, label in RIASEC_FIELDS]
+        context["submitted"] = submitted
+        if submitted:
+            profile, error = {}, None
+            for key, _ in RIASEC_FIELDS:
+                try:
+                    profile[key] = float(values[key].replace(",", "."))
+                except ValueError:
+                    error = "Completa las seis dimensiones con valores numéricos."
+                    break
+            if error is None:
+                context["result"] = build_suggestions(profile)
+            else:
+                context["error"] = error
+        return render(request, "orienta/occupation_suggestions.html", context)
+
+    result_obj = RiasecResult.objects.filter(process=process).first()
+    if result_obj is None:
+        legacy = process.instrument_version == "ORIENTA-EXPLORA-1" and process.responses.exists()
+        context["profile_state"] = "legacy" if legacy else "incomplete"
+    elif (result_obj.instrument_version, result_obj.scoring_version) != (
+        RIASEC_INSTRUMENT_VERSION,
+        RIASEC_SCORING_VERSION,
+    ):
+        context["profile_state"] = "unsupported"
+    else:
+        scores = result_obj.as_dict()
+        context["profile_state"] = "complete"
+        context["profile"] = {
+            "instrument_version": result_obj.instrument_version,
+            "scoring_version": result_obj.scoring_version,
+            "computed_at": result_obj.computed_at,
+            "scales": [
+                {"dimension": key, "label": label, "score": scores[key]}
+                for key, label in RIASEC_FIELDS
+            ],
+        }
+        context["result"] = build_suggestions({key: float(v) for key, v in scores.items()})
     return render(request, "orienta/occupation_suggestions.html", context)
+
+
+# --------------------------------------------------------------------------- ENG-02
+@require_GET
+def privacy_notice(request):
+    from django.conf import settings
+
+    return render(
+        request,
+        "orienta/privacy.html",
+        {
+            "version": settings.ORIENTA_PRIVACY_NOTICE_VERSION,
+            "retention_days": settings.ORIENTA_RETENTION_DAYS,
+        },
+    )
+
+
+@require_GET
+def terms(request):
+    return render(request, "orienta/terms.html")
+
+
+@login_required
+@require_GET
+def export_my_data(request):
+    """Derecho de acceso y portabilidad: todo lo que Orienta guarda de esta cuenta, legible."""
+    from django.utils import timezone
+
+    process = own_process(request)
+    responses = []
+    for response in process.responses.order_by("item"):
+        try:
+            if process.instrument_version == "ORIENTA-EXPLORA-1":
+                value = decrypt_response(response)
+            else:
+                value = decrypt_riasec_response(response, process.instrument_version)
+        except (InvalidTag, ValueError, RiasecValidationError):
+            value = None
+        responses.append({"item": response.item, "valor": value})
+    result = RiasecResult.objects.filter(process=process).first()
+    comparison_obj = Comparison.objects.filter(process=process).first()
+    payload = {
+        "generado": timezone.now().isoformat(),
+        "cuenta": {
+            "alias": request.user.username,
+            "creada": request.user.date_joined.isoformat(),
+            "ultimo_acceso": request.user.last_login.isoformat()
+            if request.user.last_login
+            else None,
+        },
+        "consentimientos": [
+            {
+                "aviso": c.notice_version,
+                "tramo_edad": c.age_band,
+                "base": c.basis,
+                "aceptado": c.accepted_at.isoformat(),
+                "revocado": c.revoked_at.isoformat() if c.revoked_at else None,
+            }
+            for c in request.user.consents.all()
+        ],
+        "proceso": {
+            "id": str(process.pk),
+            "instrumento": process.instrument_version,
+            "scoring": process.scoring_version,
+            "respuestas": responses,
+            "perfil_riasec": result.as_dict() if result else None,
+            "prioridades": dict(process.priorities.values_list("dimension", "level")),
+            "guardados": list(process.saved.values_list("offer__code", flat=True)),
+            "comparacion": [comparison_obj.offer_a.code, comparison_obj.offer_b.code]
+            if comparison_obj
+            else None,
+        },
+    }
+    AuditEvent.objects.create(kind="data_exported")
+    response = JsonResponse(payload, json_dumps_params={"ensure_ascii": False, "indent": 2})
+    response["Content-Disposition"] = 'attachment; filename="orienta-mis-datos.json"'
+    return response
+
+
+def _safe_next(request, default="dashboard"):
+    from django.utils.http import url_has_allowed_host_and_scheme
+
+    target = request.POST.get("next") or request.GET.get("next") or ""
+    if target and url_has_allowed_host_and_scheme(target, {request.get_host()}, True):
+        return target
+    return reverse(default)
+
+
+@login_required
+def mfa_setup(request):
+    from .forms import TOTPForm
+    from .models import TOTPDevice
+    from .security import (
+        MFA_SESSION_KEY,
+        decrypt_secret,
+        encrypt_secret,
+        new_totp_secret,
+        provisioning_uri,
+        verify_totp,
+    )
+
+    if request.method not in ("GET", "POST"):
+        return HttpResponseNotAllowed(["GET", "POST"])
+    device = TOTPDevice.objects.filter(user=request.user).first()
+    if device and device.confirmed:
+        return redirect("mfa_verify")
+    if device is None:
+        secret = new_totp_secret()
+        device = TOTPDevice.objects.create(
+            user=request.user, encrypted_secret=encrypt_secret(request.user.pk, secret)
+        )
+    secret = decrypt_secret(request.user.pk, device.encrypted_secret)
+    form = TOTPForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        counter = verify_totp(secret, form.cleaned_data["code"], device.last_counter)
+        if counter is not None:
+            device.confirmed, device.last_counter = True, counter
+            device.save(update_fields=["confirmed", "last_counter"])
+            request.session.cycle_key()
+            request.session[MFA_SESSION_KEY] = True
+            AuditEvent.objects.create(kind="mfa_enrolled")
+            return redirect(_safe_next(request))
+        form.add_error("code", "El código no coincide. Revisa la hora de tu dispositivo.")
+    return render(
+        request,
+        "orienta/mfa_setup.html",
+        {
+            "form": form,
+            "secret": " ".join(secret[i : i + 4] for i in range(0, len(secret), 4)),
+            "uri": provisioning_uri(secret, request.user.username),
+            "next": request.GET.get("next", ""),
+        },
+        status=400 if request.method == "POST" else 200,
+    )
+
+
+@login_required
+def mfa_verify(request):
+    from .forms import TOTPForm
+    from .models import TOTPDevice
+    from .security import MFA_SESSION_KEY, decrypt_secret, verify_totp
+
+    if request.method not in ("GET", "POST"):
+        return HttpResponseNotAllowed(["GET", "POST"])
+    device = TOTPDevice.objects.filter(user=request.user, confirmed=True).first()
+    if device is None:
+        target = reverse("mfa_setup")
+        if request.GET.get("next"):
+            target += f"?next={request.GET['next']}"
+        return redirect(target)
+    form = TOTPForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and form.is_valid():
+        secret = decrypt_secret(request.user.pk, device.encrypted_secret)
+        counter = verify_totp(secret, form.cleaned_data["code"], device.last_counter)
+        if counter is not None:
+            device.last_counter = counter
+            device.save(update_fields=["last_counter"])
+            request.session.cycle_key()
+            request.session[MFA_SESSION_KEY] = True
+            AuditEvent.objects.create(kind="mfa_verified")
+            return redirect(_safe_next(request))
+        AuditEvent.objects.create(kind="mfa_failed")
+        form.add_error("code", "Código inválido o ya utilizado.")
+    return render(
+        request,
+        "orienta/mfa_verify.html",
+        {"form": form, "next": request.GET.get("next", "")},
+        status=400 if request.method == "POST" else 200,
+    )

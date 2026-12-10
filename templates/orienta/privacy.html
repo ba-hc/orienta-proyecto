@@ -1,0 +1,32 @@
+{% extends 'orienta/base.html' %}{% block title %}Aviso de privacidad · Orienta{% endblock %}{% block content %}<article class="prose">
+<h1>Aviso de privacidad</h1>
+<p class="warning" role="note"><strong>Versión {{ version }} · borrador.</strong> La revisión legal (BIZ-01) está pendiente. Hasta que se apruebe, este servicio solo admite alias y respuestas de prueba.</p>
+<h2>Quién trata tus datos</h2>
+<p>El equipo Orienta (Grupo 9, proyecto académico). Antes de operar con un establecimiento se publicarán aquí la identidad legal del responsable y su canal de contacto.</p>
+<h2>Qué datos guardamos</h2>
+<ul>
+<li>Tu alias y tu contraseña, guardada como hash irreversible.</li>
+<li>Tu tramo de edad (18+, 14–17) y la versión de este aviso que aceptaste. No pedimos nombre, RUT, correo ni fecha de nacimiento.</li>
+<li>Tus respuestas al cuestionario de intereses, cifradas con AES-256-GCM, y el perfil que se calcula con ellas.</li>
+<li>Tus prioridades, las ofertas que guardas y la comparación que eliges.</li>
+<li>Registros técnicos sin identidad: tipo de evento, fecha y un identificador de correlación.</li>
+</ul>
+<h2>Para qué</h2>
+<p>Solo para que explores tus intereses, ordenes prioridades y compares ofertas de educación superior. No usamos tus datos para publicidad, perfiles comerciales, ranking de estudiantes ni decisiones automatizadas que te afecten. El perfil de intereses es orientativo: no es un diagnóstico ni predice tu éxito.</p>
+<h2>Con qué base</h2>
+<p>Tu consentimiento, si tienes 14 años o más. Si tienes menos de 14, se requiere la autorización de tu madre, padre o representante legal, registrada por tu establecimiento al invitarte (artículo 16 quáter de la Ley 19.628, modificada por la Ley 21.719, cuya vigencia la Ley 21.855 fijó para el 15 de octubre de 2027).</p>
+<h2>Si te uniste con la invitación de tu establecimiento</h2>
+<p>Tu orientador u orientadora ve si completaste cada etapa y estadísticas del grupo. No ve tus respuestas, tu perfil ni tus comparaciones. Las estadísticas solo se muestran para grupos de al menos 10 estudiantes.</p>
+<h2>Cuánto tiempo</h2>
+<p>Eliminamos las cuentas sin actividad durante {{ retention_days }} días. Los registros técnicos duran como máximo 180 días. Si se restaura un respaldo, las cuentas que eliminaste se vuelven a eliminar.</p>
+<h2>Tus derechos</h2>
+<ul>
+<li><strong>Acceso y portabilidad:</strong> descarga todos tus datos desde «Mi proceso → Descargar mis datos».</li>
+<li><strong>Rectificación:</strong> puedes editar tus respuestas y prioridades cuando quieras.</li>
+<li><strong>Supresión y revocación:</strong> «Eliminar mi proceso y cuenta» borra tus datos y retira tu consentimiento.</li>
+</ul>
+<h2>Seguridad</h2>
+<p>Conexión cifrada (HTTPS), respuestas cifradas, sesiones que vencen en 30 minutos, límite de intentos de acceso y segundo factor para el personal con privilegios.</p>
+<h2>Proveedores</h2>
+<p>El proveedor de alojamiento y su país se informarán aquí antes de operar con datos reales.</p>
+</article>{% endblock %}

@@ -50,7 +50,7 @@
         {% endfor %}
       </p>
     {% endif %}
-    <p><a href="/prioridades/">Continuar con mis prioridades</a></p>
+    <p><a href="{% url 'occupation_suggestions' %}">Ver ocupaciones afines a mi perfil</a> · <a href="/prioridades/">Continuar con mis prioridades</a></p>
   </section>
 {% endif %}
 
@@ -75,4 +75,5 @@
     <button type="submit" name="action" value="complete">Completar y ver perfil</button>
   </div>
 </form>
+{% if is_riasec %}<p class="hint attribution">Cuestionario O*NET® Interest Profiler (Mini-IP) en español, sin modificaciones. <span lang="en">This page includes information from the O*NET Career Exploration Tools by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the <a href="https://creativecommons.org/licenses/by-nd/4.0/" rel="license noopener">CC BY-ND 4.0</a> license. O*NET® is a trademark of USDOL/ETA.</span></p>{% endif %}
 {% endblock %}

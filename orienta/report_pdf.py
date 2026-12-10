@@ -85,11 +85,36 @@ def build_report_lines(process: Process, answered_items: set[int] | None = None)
     else:
         lines.append("Comparacion activa: ninguna registrada.")
 
+    if is_riasec:
+        # Atribución exigida por la licencia CC BY-ND 4.0 de O*NET Career Exploration Tools.
+        lines.extend(ONET_CET_ATTRIBUTION)
     return lines
 
 
+ONET_CET_ATTRIBUTION = [
+    "Cuestionario: O*NET(R) Interest Profiler (Mini-IP) en espanol, sin modificaciones.",
+    "This page includes information from the O*NET Career Exploration Tools by the U.S. "
+    "Department of Labor, Employment and Training Administration (USDOL/ETA). Used under the "
+    "CC BY-ND 4.0 license (https://creativecommons.org/licenses/by-nd/4.0/). "
+    "O*NET(R) is a trademark of USDOL/ETA.",
+]
+
+
+def _wrap(line: str, width: int = 95) -> list[str]:
+    words, rows, current = line.split(" "), [], ""
+    for word in words:
+        candidate = f"{current} {word}".strip()
+        if len(candidate) > width and current:
+            rows.append(current)
+            current = word
+        else:
+            current = candidate
+    rows.append(current)
+    return rows
+
+
 def render_process_pdf(process: Process, answered_items: set[int] | None = None) -> bytes:
-    lines = build_report_lines(process, answered_items=answered_items)
+    lines = [row for line in build_report_lines(process, answered_items) for row in _wrap(line)]
 
     content_ops: list[str] = ["BT", "/F1 11 Tf", "50 750 Td", "15 TL"]
     for idx, line in enumerate(lines):
@@ -107,7 +132,10 @@ def render_process_pdf(process: Process, answered_items: set[int] | None = None)
         b"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
         b"/Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n"
     )
-    obj4 = b"4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n"
+    obj4 = (
+        b"4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica "
+        b"/Encoding /WinAnsiEncoding >>\nendobj\n"
+    )
     obj5 = (
         f"5 0 obj\n<< /Length {len(stream_data)} >>\nstream\n".encode("ascii")
         + stream_data

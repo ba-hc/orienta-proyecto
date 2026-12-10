@@ -19,11 +19,54 @@ class AccountForm(forms.Form):
         widget=forms.PasswordInput(attrs={"autocomplete": "current-password"}),
     )
 
+    age_band = forms.ChoiceField(
+        label="Tu edad (solo para crear un proceso nuevo)",
+        required=False,
+        choices=[
+            ("", "Selecciona un tramo"),
+            ("18+", "18 años o más"),
+            ("14-17", "Entre 14 y 17 años"),
+            ("<14", "Menos de 14 años"),
+        ],
+        help_text="No pedimos tu fecha de nacimiento. El tramo define qué autorización se necesita.",
+    )
+    accept_privacy = forms.BooleanField(
+        label="Leí el aviso de privacidad y acepto que Orienta trate mis respuestas para esta exploración",
+        required=False,
+    )
+
     def clean_password(self):
         value = self.cleaned_data["password"]
         if self.data.get("mode") == "create":
             validate_password(value)
         return value
+
+    def clean(self):
+        cleaned = super().clean()
+        if self.data.get("mode") == "create":
+            band = cleaned.get("age_band")
+            if not band:
+                self.add_error("age_band", "Indica tu tramo de edad para crear un proceso.")
+            elif band == "<14":
+                self.add_error(
+                    "age_band",
+                    "Si tienes menos de 14 años, tu establecimiento debe invitarte con la "
+                    "autorización de tu apoderado o apoderada.",
+                )
+            if not cleaned.get("accept_privacy"):
+                self.add_error(
+                    "accept_privacy", "Debes aceptar el aviso de privacidad para crear un proceso."
+                )
+        return cleaned
+
+
+class TOTPForm(forms.Form):
+    code = forms.RegexField(
+        r"^\s*\d{3}\s?\d{3}\s*$",
+        label="Código de 6 dígitos de tu aplicación autenticadora",
+        max_length=8,
+        widget=forms.TextInput(attrs={"autocomplete": "one-time-code", "inputmode": "numeric"}),
+    )
 
 
 class InterestForm(forms.Form):
@@ -104,3 +147,74 @@ class PairForm(forms.Form):
         ):
             raise forms.ValidationError("Elige exactamente dos ofertas distintas.")
         return values
+
+
+# --------------------------------------------------------------------------- PROD-02
+class CohortForm(forms.Form):
+    name = forms.CharField(label="Nombre del curso", max_length=80)
+    year = forms.IntegerField(label="Año", min_value=2024, max_value=2100)
+
+
+class InvitationBatchForm(forms.Form):
+    count = forms.IntegerField(label="Cantidad de invitaciones", min_value=1, max_value=200)
+    days = forms.IntegerField(label="Vigencia (días)", min_value=1, max_value=60, initial=14)
+    guardian_authorization = forms.BooleanField(
+        label=(
+            "Para menores de 14 años: el establecimiento obtuvo y conserva la autorización "
+            "de su madre, padre o representante legal"
+        ),
+        required=False,
+    )
+
+    def __init__(self, *args, allow_guardian=True, **kwargs):
+        super().__init__(*args, **kwargs)
+        if not allow_guardian:
+            del self.fields["guardian_authorization"]
+
+    def clean(self):
+        cleaned = super().clean()
+        cleaned.setdefault("guardian_authorization", False)
+        return cleaned
+
+
+class InvitationAcceptForm(forms.Form):
+    """Alta por invitación. Sin cuenta: alias, contraseña, tramo y aviso. Estudiante: compartir."""
+
+    def __init__(
+        self, *args, needs_account=True, is_student=True, guardian_authorization=False, **kwargs
+    ):
+        super().__init__(*args, **kwargs)
+        self.is_student = is_student
+        self.guardian_authorization = guardian_authorization
+        if needs_account:
+            base = AccountForm()
+            self.fields["alias"] = base.fields["alias"]
+            self.fields["password"] = forms.CharField(
+                label="Contraseña",
+                min_length=12,
+                max_length=128,
+                widget=forms.PasswordInput(attrs={"autocomplete": "new-password"}),
+            )
+            choices = [("", "Selecciona un tramo"), ("18+", "18 años o más")]
+            if is_student:
+                choices.append(("14-17", "Entre 14 y 17 años"))
+                if guardian_authorization:
+                    choices.append(("<14", "Menos de 14 años"))
+            self.fields["age_band"] = forms.ChoiceField(label="Tu edad", choices=choices)
+            self.fields["accept_privacy"] = forms.BooleanField(
+                label="Leí el aviso de privacidad y acepto el tratamiento descrito",
+                required=True,
+            )
+        if is_student:
+            self.fields["share_progress"] = forms.BooleanField(
+                label=(
+                    "Autorizo que mi establecimiento vea si completé cada etapa, solo dentro de "
+                    "estadísticas de grupos de 10 o más estudiantes (no ve mis respuestas)"
+                ),
+                required=False,
+            )
+
+    def clean_password(self):
+        value = self.cleaned_data["password"]
+        validate_password(value)
+        return value
