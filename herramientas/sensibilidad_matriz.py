@@ -12,7 +12,9 @@ import random
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-rows = list(csv.DictReader((ROOT / "docs/antecedentes/Matriz_Decision_E2.csv").open(encoding="utf-8")))
+rows = list(
+    csv.DictReader((ROOT / "docs/antecedentes/Matriz_Decision_E2.csv").open(encoding="utf-8"))
+)
 criteria = [r["id"] for r in rows]
 weights = {r["id"]: float(r["peso"]) for r in rows}
 scores = {alt: {r["id"]: float(r[alt]) for r in rows} for alt in ("ALT1", "ALT2", "ALT3")}
@@ -63,7 +65,12 @@ report = {
     "puntajes_base": base,
     "variacion_un_criterio": one_way,
     "umbral_para_cambiar_ganador": thresholds,
-    "monte_carlo": {"corridas": runs, "semilla": 20261210, "perturbacion": "±50 % por peso", "gana": wins},
+    "monte_carlo": {
+        "corridas": runs,
+        "semilla": 20261210,
+        "perturbacion": "±50 % por peso",
+        "gana": wins,
+    },
 }
 (ROOT / "evidencia/sensibilidad_matriz.json").write_text(
     json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
