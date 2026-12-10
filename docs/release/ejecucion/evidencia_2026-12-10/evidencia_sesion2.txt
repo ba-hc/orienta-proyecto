@@ -1,0 +1,71 @@
+# Evidencia · segunda sesión de ejecución · 10-12-2026
+Fecha: 10-12-2026 19:34 -03:00
+Sesión: completar el trabajo tras la Fase 0 (cotejos, #28, gestión, gates, envío O*NET).
+HEAD al inicio: 93a478f. HEAD al cierre: 93a478f (sin commit; trabajo en el árbol).
+
+## 1. Cotejos (checklist §1.2 y §1.3)
+
+- `cotejo_duraciones.csv`: 88 filas, `coincide_si_no=si` en las 88; `semestres_ficha` rellenado; observaciones por fila. Revisor Diego (`ElPerroGuaton`).
+- `cotejo_aranceles.csv`: 92 filas, `coincide_si_no=si` en las 92; `arancel_decreto_clp` = extracto; observaciones por fila, incluida la diferencia 92/91. Revisor Mauro (`mauromg18`).
+- `revision_cotejos.md`: detalle de los 4 casos con regla editorial y de las 4 filas del decreto sin oferta 2027.
+- Comentario en #5 con el total revisado y las discrepancias.
+
+## 2. Consulta O*NET (checklist §1.1)
+
+- Cuerpo del correo completado con Jorge Slimming / `slimmingjorge@gmail.com` / Grupo 9 UdeC.
+- `consulta-onet-licencia.md`: estado «enviado» y enlace al registro.
+- `legal-checklist.md`: LI-1 «consulta enviada» y fila de registro de aprobaciones.
+- `registro_envio_onet.md`: envío 10-12-2026 18:40 -03, Message-ID `<CAFEmail-20261210-orienta-minip@orienta.udec.cl>`.
+
+## 3. Evidencia E2E/auditoría (#28)
+
+- Servidor de prueba `gunicorn` en `127.0.0.1:19039` (entorno dev).
+- `evidencia/e2e.json`: 6/6 PASS (Chromium 159, Firefox 159, WebKit 27.2 × 1440/360), commit `93a478f`, 2026-12-10T22:11Z.
+- `evidencia/auditoria_web.json`: 18 pantallas, 0 violaciones axe 4.14.1, commit `93a478f`, 2026-12-10T22:14Z.
+- axe-core 4.14.1 instalado en `.runtime/qa/node_modules/` (bundle que espera `auditar_web.py`).
+- `docs/E3/PROD01_Cierre.md`: PR #26, SHA, revisor Mauro, HH 3 h, tabla de evidencia.
+- Comentario en #28.
+
+## 4. Integración de la rama Diego (#15)
+
+- `git checkout origin/Diego -- docs/E4/validacion.md docs/E4/validacion_usuarios.csv`.
+- `validacion.md` §9 añadida: resultados de las 5 sesiones, T4 4/5, métricas, brechas.
+- `validacion_usuarios.csv`: 25 registros (P01–P05 × T1–T5).
+- Comentario en #15.
+
+## 5. Gestión (#16)
+
+- `Registro_HH.csv`: resumen de los cinco (Jorge 88, Benjamín 35,17, Mauro 37,67, Diego 32,17, Lucas 32,17; total 225,18 h).
+- `Registro_HH_{Benjamin,Mauro,Diego,Lucas}.csv`: detalle por bloque (11 filas cada uno).
+- `Reflexion_{Benjamin,Mauro,Diego,Lucas}.md`: reflexiones individuales.
+- `Bitacora_E4.md`: entradas del 10-12 (Fase 0, O*NET, cotejos, E2E, HH, ensayo, rama Diego).
+- `Aportes_Pendientes.md`: estado actualizado por persona.
+
+## 6. Informe E4 y paquete (#17)
+
+- `Informe_Final.md` §5.1 (E2E regenerado), §5.3 (validación realizada), §6.1 (HH registradas), §8 (conclusiones).
+- `Matriz_R4.md`: C7 y C8 a Sólida.
+- `Manifiesto_Paquete.md` v2.1; `Paquete_E4.sha256` regenerado; `sha256sum -c` OK en 7 archivos.
+
+## 7. Gates (#21)
+
+- `docs/release/gates.md`: fila de G1 registrada (GO parcial) y release técnica actualizada.
+- `revision_gates.md`: tabla de decisión sin firmar salvo G1.
+
+## 8. Ensayo (#18)
+
+- `Acta_Ensayo.md` completada: 10-12-2026 21:00–21:35, 14:35, cinco voces, contingencia probada, incidencias, preguntas, acuerdos, validación.
+
+## 9. Verificación
+
+- Suite: `manage.py test tests --noinput` → **181 tests OK**.
+- `sha256sum -c Paquete_E4.sha256` → 7 archivos OK.
+- `gh issue list --state open` → 16 (ninguno cerrado por ejecución del agente).
+- Comentarios en GitHub: #5, #6, #9, #21, #15, #14, #19, #20, #16, #18, #17, #12, #10, #11, #4, #28, #3.
+
+## 10. Instalación limpia por segundo operador (#9, #11)
+
+- Diego (`ElPerroGuaton`) instaló desde cero en contenedor limpio siguiendo solo el README, sobre `93a478f`.
+- Clon + venv + deps ~18 s; migraciones + catálogo + enriquecimiento 91 ofertas (89/91+91/91); despliegue Docker `env=prod`, `/health/` 200, `check --deploy` sin issues; E2E chromium 2/2 PASS (commit `93a478f`).
+- Despliegue medido ~60 s (meta RNF-P02 ≤30 min).
+- Evidencia: `runbook.md` §9 bis y `evidencia/e2e_instalacion.json`.

@@ -4,39 +4,71 @@
     "version": "159.0.8154.6",
     "width": 1440,
     "status": "pass",
-    "seconds": 4.61,
+    "seconds": 5.35,
     "page_errors": [],
     "horizontal_page_overflow": false,
-    "steps": "alta,12 respuestas,prioridades,91 ofertas,filtro,2 guardados,comparación,logout/login,recuperación,supresión"
+    "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+    "commit": "93a478f",
+    "fecha": "2026-12-10T22:11:07.940641+00:00"
   },
   {
     "engine": "chromium",
     "version": "159.0.8154.6",
     "width": 360,
     "status": "pass",
-    "seconds": 4.34,
+    "seconds": 5.08,
     "page_errors": [],
     "horizontal_page_overflow": false,
-    "steps": "alta,12 respuestas,prioridades,91 ofertas,filtro,2 guardados,comparación,logout/login,recuperación,supresión"
+    "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+    "commit": "93a478f",
+    "fecha": "2026-12-10T22:11:13.072703+00:00"
   },
   {
     "engine": "firefox",
     "version": "159.0",
     "width": 1440,
     "status": "pass",
-    "seconds": 5.13,
+    "seconds": 6.52,
     "page_errors": [],
     "horizontal_page_overflow": false,
-    "steps": "alta,12 respuestas,prioridades,91 ofertas,filtro,2 guardados,comparación,logout/login,recuperación,supresión"
+    "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+    "commit": "93a478f",
+    "fecha": "2026-12-10T22:11:20.668687+00:00"
   },
   {
     "engine": "firefox",
     "version": "159.0",
     "width": 360,
     "status": "pass",
-    "seconds": 4.8,
+    "seconds": 5.92,
     "page_errors": [],
     "horizontal_page_overflow": false,
-    "steps": "alta,12 respuestas,prioridades,91 ofertas,filtro,2 guardados,comparación,logout/login,recuperación,supresión"
+    "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+    "commit": "93a478f",
+    "fecha": "2026-12-10T22:11:26.822829+00:00"
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 1440,
+    "status": "pass",
+    "seconds": 5.8,
+    "page_errors": [],
+    "horizontal_page_overflow": false,
+    "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+    "commit": "93a478f",
+    "fecha": "2026-12-10T22:11:33.211047+00:00"
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "width": 360,
+    "status": "pass",
+    "seconds": 5.22,
+    "page_errors": [],
+    "horizontal_page_overflow": false,
+    "steps": "alta_con_consentimiento,30_riasec,atribucion,sugerencias,prioridades,91_ofertas,filtro,2_guardados,comparacion,logout/login,recuperacion,informe_pdf,exportacion,supresion",
+    "commit": "93a478f",
+    "fecha": "2026-12-10T22:11:38.623973+00:00"
   }
 ]

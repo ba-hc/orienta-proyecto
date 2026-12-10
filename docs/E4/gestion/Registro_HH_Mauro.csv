@@ -1,0 +1,12 @@
+fecha,inicio,fin,horas,actividad,issue,modalidad,nota
+2026-09-10,19:00,20:10,1.17,Reunión C-01 y factores del entorno,E1,remoto,SRS E1
+2026-10-05,17:00,20:30,3.50,Modelo de datos y 3FN/BCNF,E1,remoto,Diseño E1
+2026-10-22,18:00,21:00,3.00,Diseño E2: modelo de datos y PoC,E2,remoto,Preparación E2
+2026-10-27,17:00,20:30,3.50,Exposición E2 y soporte técnico,E2,mixto,Incluye exposición
+2026-11-12,18:00,22:00,4.00,Migración a PostgreSQL y settings por entorno,E3,remoto,"ENG-01, PR #31"
+2026-11-16,18:00,20:00,2.00,Reuniones y revisión de corte E3,E3,mixto,Incluye reuniones
+2026-12-04,18:00,22:00,4.00,Docker, cola durable y CI sobre PostgreSQL,E3,remoto,"ENG-01/03, PR #31/#33"
+2026-12-06,18:00,22:30,4.50,QA-01: regresiones y 21 RNF,QA-01,remoto,"traceability.csv, PR #34"
+2026-12-07,18:00,22:00,4.00,E2E en 3 motores y carga en PostgreSQL,QA-01,remoto,"PR #34, `32530c7`"
+2026-12-09,18:00,22:30,4.50,Integración PR #34 y verificación de RNF,QA-01,remoto,"Integración E4, PR #26"
+2026-12-10,18:00,21:30,3.50,Regeneración E2E/auditoría y cotejo de aranceles,SCI-04,remoto,"#28, commit `93a478f`"

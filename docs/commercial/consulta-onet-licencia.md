@@ -1,6 +1,6 @@
 # BIZ-01 · Consulta a O*NET sobre la licencia aplicable al Mini-IP
 
-- **Estado:** borrador preparado, **sin enviar** (10-12-2026).
+- **Estado:** **enviado** el 10-12-2026 desde `slimmingjorge@gmail.com`; respuesta pendiente. Registro del envío en [`../release/ejecucion/registro_envio_onet.md`](../release/ejecucion/registro_envio_onet.md).
 - **Ítem asociado:** LI-1 de [`legal-checklist.md`](legal-checklist.md) (BIZ-01, #19); instrumento documentado en SCI-01 (#2).
 - **Destinatario:** O*NET Customer Service, National Center for O*NET Development — `onet@onetcenter.org` (publicado en <https://www.onetcenter.org/contact.html>). Alternativa: formulario de contacto del mismo sitio.
 - **Qué decide esta consulta:** si basta la opción 1 (CC BY-ND 4.0, copiar sin modificar) o si rige la opción 2 (*O*NET Tools Developer License*) por puntuar con software propio, usar solo el Mini-IP de 30 ítems o vincular el perfil con ocupaciones. Hasta tener respuesta, LI-1 sigue **bloqueante** y no se comercializa.
@@ -44,11 +44,11 @@
 >
 > Thank you for your guidance.
 >
-> [Full name]
-> [Role, e.g. Student, Computer Engineering / project coordinator]
+> Jorge Slimming
+> Jefe de proyecto / Product Owner, Grupo 9 — Proyecto Informático
 > Grupo 9 — Proyecto Informático, Departamento de Ingeniería Informática y Ciencias de la Computación, Universidad de Concepción
-> [Institutional email]
-> [Country: Chile]
+> slimmingjorge@gmail.com
+> Country: Chile
 
 ## Al recibir la respuesta
 

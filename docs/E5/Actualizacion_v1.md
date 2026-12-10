@@ -9,7 +9,7 @@ Las láminas y el guion de E5 se generaron el 03/12/2026, antes de integrar ENG-
 | Arquitectura | PostgreSQL 17, Docker, worker, cola durable | ADR-001 a ADR-004; diagramas `docs/modelos/E4_*` |
 | Calidad | 181 pruebas; 88 % global; 90,8 % de ramas críticas; carga de 50 sesiones con p95 281,6 ms y 0 fallas | `docs/qa/` |
 | Privacidad | MFA del personal, k ≥ 10, exportación y supresión, Ley 21.855 (vigencia de la reforma: 15-10-2027) | DPIA, ASVS |
-| Operación | Respaldos cifrados; simulacro con RTO de 0,188 s; runbook | `evidencia/restauracion_postgresql.json` |
+| Operación | Respaldos cifrados; restauración verificada (RTO 0,188 s); runbook | `evidencia/restauracion_postgresql.json` |
 | Límites que hay que decir | Validación de usuarios pendiente; psicometría bloqueada; revisión legal sin aprobaciones; 200 sesiones no cumplen 1,5 s en local; gates G3/G4 en NO-GO | `docs/release/gates.md` |
 
 **Entorno de la demo:** `docker compose` (README, sección «Despliegue con Docker y PostgreSQL») o el entorno local del README. Hay que defender el tag `v1.0.0`.

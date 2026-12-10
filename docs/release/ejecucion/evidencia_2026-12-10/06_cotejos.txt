@@ -1,0 +1,3 @@
+# Cotejos: conteo de filas · 2026-12-10T18:05:52-03:00
+docs/release/ejecucion/cotejo_duraciones.csv: filas=88 sin_coincide_si_no=88
+docs/release/ejecucion/cotejo_aranceles.csv: filas=92 sin_coincide_si_no=92

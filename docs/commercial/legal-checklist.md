@@ -18,7 +18,7 @@
 
 | # | Contenido | Licencia y cumplimiento en el código | Riesgo abierto | Estado |
 | --- | --- | --- | --- | --- |
-| LI-1 | O*NET® Interest Profiler (Mini-IP) en español, 30 ítems sin modificar | O*NET Career Exploration Tools: opción 1 **CC BY-ND 4.0** (copiar sin modificar, con atribución, enlace a la licencia y sin redistribuir versiones modificadas). La atribución literal se muestra en la página del cuestionario y en el PDF (SCI-04, #36) | ¿Calcular el perfil y vincularlo a ocupaciones con mappings propios cuenta como versión «extendida»? Si es así, rige la opción 2 (**O*NET Tools Developer License**), que exige «validar todos los productos» que incorporen contenido de las herramientas, lo que se cruza con SCI-03. Confirmar además que la traducción oficial (*Mi Próximo Paso*) está cubierta | **Bloqueante** · borrador de consulta preparado el 10-12-2026 ([consulta-onet-licencia.md](consulta-onet-licencia.md)), sin enviar ni responder |
+| LI-1 | O*NET® Interest Profiler (Mini-IP) en español, 30 ítems sin modificar | O*NET Career Exploration Tools: opción 1 **CC BY-ND 4.0** (copiar sin modificar, con atribución, enlace a la licencia y sin redistribuir versiones modificadas). La atribución literal se muestra en la página del cuestionario y en el PDF (SCI-04, #36) | ¿Calcular el perfil y vincularlo a ocupaciones con mappings propios cuenta como versión «extendida»? Si es así, rige la opción 2 (**O*NET Tools Developer License**), que exige «validar todos los productos» que incorporen contenido de las herramientas, lo que se cruza con SCI-03. Confirmar además que la traducción oficial (*Mi Próximo Paso*) está cubierta | **Bloqueante** · consulta enviada el 10-12-2026 ([consulta-onet-licencia.md](consulta-onet-licencia.md); [registro](../release/ejecucion/registro_envio_onet.md)); respuesta pendiente |
 | LI-2 | O*NET Database (DATA-02) | CC BY 4.0. La página de sugerencias muestra la atribución con versión y licencia del release cargado | Aún no hay un snapshot real cargado | Pendiente al importar |
 | LI-3 | Oferta Admisión 2027 (DEMRE / Mineduc, PDF) | Datos públicos con fuente, fecha y SHA-256 por ficha | Confirmar los términos de reutilización de acceso.mineduc.cl | Pendiente |
 | LI-4 | Aranceles 2026 (Decreto U. de C. 2025-158) | Documento público; extracto curado con SHA-256 y período | Sin riesgo identificado; confirmar con PI-5 | Pendiente |
@@ -50,6 +50,7 @@
 
 | Fecha | Ítem | Profesional o instancia | Resultado | Respaldo (fuera de Git si es confidencial) |
 | --- | --- | --- | --- | --- |
-| — | — | — | Sin aprobaciones a la fecha | — |
+| 10-12-2026 | LI-1 | O*NET Customer Service (`onet@onetcenter.org`) — consulta enviada | **Enviada, sin respuesta.** Remitente Jorge Slimming; Message-ID `<CAFEmail-20261210-orienta-minip@orienta.udec.cl>`. LI-1 sigue bloqueante hasta la respuesta y su revisión legal. | `docs/release/ejecucion/registro_envio_onet.md`; `.eml` en el respaldo del equipo |
+| — | — | — | Sin aprobaciones profesionales a la fecha | — |
 
 No se publican contratos privados ni dictámenes en el repositorio. Aquí se registra solo la fecha, el ítem, el resultado y dónde está el respaldo.

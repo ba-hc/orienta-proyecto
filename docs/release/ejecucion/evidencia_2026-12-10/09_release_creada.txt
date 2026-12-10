@@ -1,0 +1,14 @@
+# Creación de la release v1.0.0 · 2026-12-10T18:15:45-03:00
+https://github.com/ba-hc/orienta-proyecto/releases/tag/v1.0.0
+
+## Verificación
+{"createdAt":"2026-12-10T20:46:45Z","isDraft":false,"isPrerelease":false,"name":"Orienta v1.0.0","tagName":"v1.0.0","url":"https://github.com/ba-hc/orienta-proyecto/releases/tag/v1.0.0"}
+
+## Tag pelado a commit
+a883e191934568f745f69ca6b5984146642b899c
+
+## API de la release
+{"created_at":"2026-12-10T20:46:45Z","draft":false,"html_url":"https://github.com/ba-hc/orienta-proyecto/releases/tag/v1.0.0","prerelease":false,"tag_name":"v1.0.0","target_commitish":"main"}
+
+## created_at vs published_at
+{"created_at":"2026-12-10T20:46:45Z","draft":false,"prerelease":false,"published_at":"2026-12-10T21:15:46Z","tag_name":"v1.0.0","target_commitish":"main"}

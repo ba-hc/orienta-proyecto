@@ -1,0 +1,10 @@
+# git fetch / status / HEAD · 2026-12-10T18:05:34-03:00
+
+## main...origin/main
+?? docs/release/ejecucion/
+
+a883e191934568f745f69ca6b5984146642b899c
+
+a883e19 docs: README con la release v1.0.0 y lo que falta (#40)
+e69ef49 docs(REL-01): README con la release v1.0.0 y lo que falta
+c43ee68 REL-01: notas de la release v1.0.0 (#39)

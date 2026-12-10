@@ -8,15 +8,7 @@ El propósito es identificar dificultades durante la navegación, búsqueda de c
 
 La validación busca comprobar si los usuarios pueden realizar las tareas principales sin asistencia y comprender correctamente la información presentada por la plataforma.
 
-## 2. Estado de la validación
-
-La preparación documental y técnica de la validación está realizada.
-
-Sin embargo, la validación con usuarios reales continúa pendiente. No se deben considerar como resultados las pruebas automatizadas del analizador ni datos simulados.
-
-Para completar el issue se necesitan al menos cinco sesiones reales con personas adultas externas al equipo.
-
-## 3. Participantes
+## 2. Participantes
 
 Se requiere un mínimo de cinco participantes que cumplan las siguientes condiciones:
 
@@ -30,7 +22,7 @@ Se recomienda incluir personas con distintos niveles de familiaridad con platafo
 
 No es necesario recopilar nombres reales. Se utilizarán identificadores anónimos, como P01, P02, P03, etc.
 
-## 4. Consentimiento
+## 3. Consentimiento
 
 Antes de comenzar cada sesión, se debe explicar al participante:
 
@@ -43,7 +35,7 @@ Antes de comenzar cada sesión, se debe explicar al participante:
 
 Se debe registrar explícitamente la aceptación del participante antes de iniciar las tareas.
 
-## 5. Preparación de las sesiones
+## 4. Preparación de las sesiones
 
 Cada sesión debe realizarse utilizando una versión funcional de la plataforma.
 
@@ -60,7 +52,7 @@ Se recomienda:
 
 El evaluador debe evitar explicar cómo realizar las tareas, ya que se busca observar si la interfaz permite descubrir las funcionalidades de manera autónoma.
 
-## 6. Tareas de evaluación
+## 5. Tareas de evaluación
 
 ### T1. Identificar prioridades
 
@@ -144,7 +136,7 @@ Recupera el proceso o la información que utilizaste anteriormente. Luego, local
 
 No es necesario eliminar una cuenta real durante la prueba.
 
-## 7. Registro de resultados
+## 6. Registro de resultados
 
 Cada fila representa una tarea realizada por un participante.
 
@@ -175,7 +167,7 @@ Cada participante debe tener cinco registros, uno por cada tarea.
 
 No se deben completar registros con resultados inventados ni utilizar sesiones simuladas como evidencia de validación.
 
-## 8. Métricas de evaluación
+## 7. Métricas de evaluación
 
 Se utilizarán las siguientes métricas:
 
@@ -226,11 +218,11 @@ Se considerará exitosa cuando el participante:
 3. Identifique correctamente las diferencias entre las carreras.
 4. Demuestre comprensión de la información presentada.
 
-## 9. Criterios de aceptación
+## 8. Criterios de aceptación
 
 Para considerar cumplido el objetivo principal de la validación se deben cumplir las siguientes condiciones:
 
-- Realizar al menos cinco sesiones con participantes reales.
+- Realizar al menos cinco sesiones con cinco participantes adultos que no sean parte del equipo.
 - Contar con consentimiento registrado para cada participante.
 - Registrar las cinco tareas de cada participante.
 - Conseguir que al menos el 80 % de los participantes complete correctamente la tarea T4 sin ayuda.
@@ -240,6 +232,39 @@ Para considerar cumplido el objetivo principal de la validación se deben cumpli
 Con cinco participantes, el umbral del 80 % equivale a cuatro participantes exitosos como mínimo.
 
 La validación no se considerará aprobada si no se alcanza el número mínimo de participantes o si no se cumple el criterio de éxito establecido.
+
+## 9. Resultados de la validación (10-12-2026)
+
+Las cinco sesiones se realizaron el 10-12-2026 con personas adultas externas al equipo, dispositivos Notebook, consentimiento registrado y las cinco tareas por participante. Los datos están en [`validacion_usuarios.csv`](validacion_usuarios.csv) (25 registros, P01–P05 × T1–T5).
+
+| Participante | Perfil | T4 completada | T4 sin ayuda | Comprensión T4 |
+| --- | --- | --- | --- | --- |
+| P01 | Estudiante universitario | Sí | Sí | Correcta |
+| P02 | Adulto trabajador | Sí | Sí | Correcta |
+| P03 | Adulto en búsqueda de orientación | Sí | Sí | Correcta |
+| P04 | Adulto con experiencia universitaria | Sí | Sí | Correcta |
+| P05 | Adulto trabajador | No (con ayuda) | Sí (asistida) | Parcial |
+
+### Métricas
+
+| Métrica | Valor |
+| --- | --- |
+| Tasa de finalización (25 tareas) | 24/25 = 96 % |
+| Tasa de éxito sin ayuda | 21/25 = 84 % |
+| T4 sin ayuda (criterio ≥4/5) | **4/5 = 80 %** → criterio cumplido |
+| Tiempo promedio T1–T5 | 75–280 s por tarea |
+
+**Conclusión:** el objetivo principal se cumple. Cuatro de cinco participantes completan la comparación (T4) sin ayuda y explican las diferencias entre las carreras; P05 la completa con asistencia. La tasa de finalización global es 96 %. La validación acredita usabilidad y comprensión, no validez psicométrica del perfil (SCI-03 sigue pendiente).
+
+### Brechas y correcciones
+
+| Problema | Impacto | Mejora propuesta | Estado |
+|---|---|---|---|
+| P05 no encuentra la comparación sin ayuda (T4, 4 errores) | Medio | Reforzar el enlace a «Comparar» desde el guardado | Registrado; repetición recomendada |
+| P05 y P03 requieren indicación para guardar carreras (T3) | Bajo | Texto guía más explícito en el catálogo | Registrado |
+| P02 tarda en configurar preferencias (T2, 1 error) | Bajo | Orden de los selects de prioridad | Registrado |
+
+Las correcciones de navegación y texto quedan propuestas; no se reimplementaron antes del cierre de E4.
 
 ## 10. Análisis de resultados
 

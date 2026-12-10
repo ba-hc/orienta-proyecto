@@ -1,0 +1,17 @@
+# Issues abiertos · 2026-12-10T18:05:52-03:00
+#28	[P0] SCI-04 — Completar evidencia de cierre de SCI-01, SCI-02 y PROD-01
+#21	[P0] REL-01 — Integración final y decisión go/no-go de lanzamiento
+#20	[P1] BIZ-02 — Validar propuesta B2B, pilotos y soporte
+#19	[P0] BIZ-01 — Revisar titularidad, licencias y condiciones comerciales
+#18	[P0] ACA-06 — Defensa E5 y ensayo de demo extremo a extremo
+#17	[P0] ACA-05 — Consolidar informe E4 y paquete de evidencias
+#16	[P0] ACA-04 — Gestión, bitácora, riesgos y costos reales
+#15	[P0] ACA-03 — Validación de concepto y usabilidad con usuarios externos
+#14	[P0] ACA-02 — Revisar y congelar SRS final y decisiones arquitectónicas
+#12	[P0] QA-01 — Regresiones y verificación de los 21 RNF
+#11	[P1] ENG-03 — Observabilidad, trabajos asíncronos y continuidad
+#10	[P0] ENG-02 — Privacidad, seguridad y protección de menores
+#9	[P0] ENG-01 — PostgreSQL y entornos reproducibles
+#6	[P1] DATA-02 — Catálogo nacional y correspondencia carrera–ocupación
+#5	[P0] DATA-01 — Catálogo piloto y ETL trazable
+#4	[P0] SCI-03 — Validación psicométrica chilena y manual técnico

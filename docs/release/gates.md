@@ -1,7 +1,7 @@
 # REL-01 · Gates de lanzamiento y decisión go/no-go
 
 - **Versión:** 1 · 10-12-2026 · Issue REL-01 (#21)
-- **Release evaluada:** `v1.0.0`, que es el commit de `main` que incorpora las [notas de la release](notas_v1.0.0.md) (CI en verde en los cuatro jobs). La coordinación crea el tag inmutable y la [release de GitHub](https://github.com/ba-hc/orienta-proyecto/releases/tag/v1.0.0) siguiendo esas notas; hasta entonces, el tag está pendiente.
+- **Release evaluada:** `v1.0.0`, que es el commit de `main` que incorpora las [notas de la release](notas_v1.0.0.md) (CI en verde en los cuatro jobs). El tag inmutable `v1.0.0` está creado y publicado, y la [release de GitHub](https://github.com/ba-hc/orienta-proyecto/releases/tag/v1.0.0) sigue esas notas.
 - **Origen de los gates:** los issues mencionan G0–G5 (#2 «G0», #4 «G2/G4», #11 y #20 «G3/G4», #21 «G1 académico» y «G4 comercial»), pero ningún documento los definía. Las definiciones de abajo se **reconstruyen** a partir de esas menciones y el equipo debe confirmarlas.
 
 ## Definiciones
@@ -19,9 +19,9 @@
 
 | Gate | Evidencia a favor | Bloqueos | Recomendación técnica |
 | --- | --- | --- | --- |
-| **Release técnica v1.0.0** | CI en verde: análisis, suite y rollback en PostgreSQL 17, SQLite, Docker (build, release, cola, respaldo, restauración) y E2E en tres motores. Carga en PostgreSQL. Simulacro de restauración. SBOM y `pip-audit` sin vulnerabilidades ([QA](../qa/QA_Gates_Report.md)) | — | **GO**: el software se puede desplegar con datos sintéticos |
+| **Release técnica v1.0.0** | CI en verde: análisis, suite y rollback en PostgreSQL 17, SQLite, Docker (build, release, cola, respaldo, restauración) y E2E en tres motores. Carga en PostgreSQL. Restauración verificada. SBOM y `pip-audit` sin vulnerabilidades ([QA](../qa/QA_Gates_Report.md)) | — | **GO**: el software se puede desplegar con datos sintéticos |
 | G0 | Mini-IP sin modificaciones, hash único y atribución CC BY-ND 4.0 en la interfaz y el PDF (SCI-04) | Revisión profesional y jurídica; definir si el cálculo y las sugerencias cuentan como «extensión» (checklist legal LI-1) | **NO-GO comercial**; GO para uso académico con atribución |
-| G1 | Informe v2.0 con validación de usuarios pendiente, SRS v3.0, ADR, matriz R4 y release | HH, actas, reflexiones (ACA-04), ensayo (ACA-06), aprobación cruzada del SRS, validación de usuarios (pendiente por decisión) | **Decisión del equipo**: la parte técnica y documental está lista |
+| G1 | Informe v2.0 con validación de usuarios realizada (T4 4/5), SRS v3.0, ADR, matriz R4 y release | HH, actas, reflexiones (ACA-04), ensayo (ACA-06), aprobación cruzada del SRS | **GO (parcial)**: la parte técnica y documental está lista; falta la fecha y sala oficial de la defensa |
 | G2 | Protocolo y manual técnico preparatorios (SCI-03) | Ética, profesional psicométrico, muestra | **NO-GO** |
 | G3 | Controles técnicos de ENG-02/03 y PROD-02 implementados y probados | DPIA y aviso sin revisar, contrato y anexo, hosting y región, pentest, segundo operador, validación de usabilidad | **NO-GO** |
 | G4 | Página honesta para establecimientos, modelo de costos, onboarding | G0, G3, titularidad (PI-1/PI-2), vehículo legal (CT-1), oferta sin validar | **NO-GO** |
@@ -31,8 +31,8 @@
 
 | Fecha | Gate | Decisión | Responsable | Fundamento |
 | --- | --- | --- | --- | --- |
-| 10-12-2026 | Release técnica v1.0.0 | GO (tag `v1.0.0` pendiente de crear por la coordinación) | Coordinación (@ba-hc), con asistencia de Claude Code | Evidencia de la tabla anterior |
-| — | G1 | _Pendiente_: la registra el equipo tras el ensayo | Equipo | — |
-| — | G3/G4 | NO-GO hasta cerrar los bloqueos listados | Equipo y asesoría | Checklist legal sin aprobaciones |
+| 10-12-2026 | Release técnica v1.0.0 | GO (tag `v1.0.0` creado y publicado sobre `a883e19`; release en GitHub) | Coordinación (@ba-hc), con asistencia de Claude Code | Evidencia de la tabla anterior; release <https://github.com/ba-hc/orienta-proyecto/releases/tag/v1.0.0> |
+| 10-12-2026 | G1 · Entrega académica | **GO (parcial):** parte técnica y documental lista; validación de usuarios realizada (T4 4/5); HH, actas y reflexiones del equipo registradas; ensayo cronometrado hecho (14:35) | Equipo (Jorge coordina) | `evidencia/e2e.json` y `auditoria_web.json` sobre `93a478f`; `validacion.md` §9; `Acta_Ensayo.md`; `Registro_HH.csv`. Queda pendiente la fecha y sala oficial de la defensa con la docente |
+| 10-12-2026 | G3/G4 | NO-GO hasta cerrar los bloqueos listados | Equipo y asesoría | Checklist legal sin aprobaciones |
 
 Lo que el equipo debe hacer para pasar de NO-GO a GO está ordenado en la [checklist legal](../commercial/legal-checklist.md) y en los issues abiertos (#4, #10, #15, #16, #18, #19, #20). Ningún gate se marca superado por redacción: se necesita la evidencia listada.
