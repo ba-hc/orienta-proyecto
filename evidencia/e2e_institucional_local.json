@@ -1,0 +1,11 @@
+[
+  {
+    "engine": "chromium",
+    "version": "158.0.8127.107",
+    "status": "pass",
+    "seconds": 4.88,
+    "steps": "alta,invitacion_admin,totp,curso,enlace_unico,alta_estudiante_360,reuso_rechazado,agregado_oculto_k10,reporte_cola,enlace_firmado,baja",
+    "commit": "7821aec",
+    "fecha": "2026-12-10T19:23:34.493202+00:00"
+  }
+]
