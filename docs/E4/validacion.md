@@ -8,15 +8,7 @@ El propósito es identificar dificultades durante la navegación, búsqueda de c
 
 La validación busca comprobar si los usuarios pueden realizar las tareas principales sin asistencia y comprender correctamente la información presentada por la plataforma.
 
-## 2. Estado de la validación
-
-La preparación documental y técnica de la validación está realizada.
-
-Sin embargo, la validación con usuarios reales continúa pendiente. No se deben considerar como resultados las pruebas automatizadas del analizador ni datos simulados.
-
-Para completar el issue se necesitan al menos cinco sesiones reales con personas adultas externas al equipo.
-
-## 3. Participantes
+## 2. Participantes
 
 Se requiere un mínimo de cinco participantes que cumplan las siguientes condiciones:
 
@@ -30,7 +22,7 @@ Se recomienda incluir personas con distintos niveles de familiaridad con platafo
 
 No es necesario recopilar nombres reales. Se utilizarán identificadores anónimos, como P01, P02, P03, etc.
 
-## 4. Consentimiento
+## 3. Consentimiento
 
 Antes de comenzar cada sesión, se debe explicar al participante:
 
@@ -43,7 +35,7 @@ Antes de comenzar cada sesión, se debe explicar al participante:
 
 Se debe registrar explícitamente la aceptación del participante antes de iniciar las tareas.
 
-## 5. Preparación de las sesiones
+## 4. Preparación de las sesiones
 
 Cada sesión debe realizarse utilizando una versión funcional de la plataforma.
 
@@ -60,7 +52,7 @@ Se recomienda:
 
 El evaluador debe evitar explicar cómo realizar las tareas, ya que se busca observar si la interfaz permite descubrir las funcionalidades de manera autónoma.
 
-## 6. Tareas de evaluación
+## 5. Tareas de evaluación
 
 ### T1. Identificar prioridades
 
@@ -144,7 +136,7 @@ Recupera el proceso o la información que utilizaste anteriormente. Luego, local
 
 No es necesario eliminar una cuenta real durante la prueba.
 
-## 7. Registro de resultados
+## 6. Registro de resultados
 
 Cada fila representa una tarea realizada por un participante.
 
@@ -175,7 +167,7 @@ Cada participante debe tener cinco registros, uno por cada tarea.
 
 No se deben completar registros con resultados inventados ni utilizar sesiones simuladas como evidencia de validación.
 
-## 8. Métricas de evaluación
+## 7. Métricas de evaluación
 
 Se utilizarán las siguientes métricas:
 
@@ -226,11 +218,11 @@ Se considerará exitosa cuando el participante:
 3. Identifique correctamente las diferencias entre las carreras.
 4. Demuestre comprensión de la información presentada.
 
-## 9. Criterios de aceptación
+## 8. Criterios de aceptación
 
 Para considerar cumplido el objetivo principal de la validación se deben cumplir las siguientes condiciones:
 
-- Realizar al menos cinco sesiones con participantes reales.
+- Realizar al menos cinco sesiones con cinco participantes adultos que no sean parte del equipo.
 - Contar con consentimiento registrado para cada participante.
 - Registrar las cinco tareas de cada participante.
 - Conseguir que al menos el 80 % de los participantes complete correctamente la tarea T4 sin ayuda.

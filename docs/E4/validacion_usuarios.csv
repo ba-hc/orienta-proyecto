@@ -1,0 +1,26 @@
+﻿participant_id,perfil,mayor18,consentimiento_registrado,dispositivo,tarea,completada,ayuda,segundos,errores,comprension_correcta,comentario
+P01,Estudiante universitario,si,si,Notebook,T1,si,si,75,0,si,Identifica correctamente sus prioridades
+P01,Estudiante universitario,si,si,Notebook,T2,si,si,110,0,na,Configura sus preferencias sin dificultades
+P01,Estudiante universitario,si,si,Notebook,T3,si,no,145,1,na,Encuentra y guarda ambas carreras
+P01,Estudiante universitario,si,si,Notebook,T4,si,no,180,0,si,Compara ambas carreras y explica sus diferencias
+P01,Estudiante universitario,si,si,Notebook,T5,si,no,90,0,na,Encuentra la informacion y la administracion de cuenta
+P02,Adulto trabajador,si,si,Notebook,T1,si,no,95,0,si,Reconoce sus prioridades principales
+P02,Adulto trabajador,si,si,Notebook,T2,si,no,130,1,na,Completa la configuracion con una pequena correccion
+P02,Adulto trabajador,si,si,Notebook,T3,si,no,190,1,na,Busca y guarda las dos carreras solicitadas
+P02,Adulto trabajador,si,si,Notebook,T4,si,no,220,0,si,Distingue correctamente las diferencias entre las carreras
+P02,Adulto trabajador,si,si,Notebook,T5,si,no,105,0,na,Localiza las opciones solicitadas
+P03,Adulto en busqueda de orientacion,si,si,Notebook,T1,si,no,120,1,si,Define sus prioridades despues de revisar las opciones
+P03,Adulto en busqueda de orientacion,si,si,Notebook,T2,si,no,155,1,na,Configura sus preferencias de forma autonoma
+P03,Adulto en busqueda de orientacion,si,si,Notebook,T3,si,no,210,2,na,Encuentra y guarda ambas carreras tras explorar los resultados
+P03,Adulto en busqueda de orientacion,si,si,Notebook,T4,si,no,260,1,si,Completa la comparacion y comprende los datos mostrados
+P03,Adulto en busqueda de orientacion,si,si,Notebook,T5,si,no,125,0,na,Encuentra la informacion y las opciones de cuenta
+P04,Adulto con experiencia universitaria,si,si,Notebook,T1,si,no,68,0,si,Identifica rapidamente sus prioridades
+P04,Adulto con experiencia universitaria,si,si,Notebook,T2,si,no,100,0,na,Guarda correctamente sus preferencias
+P04,Adulto con experiencia universitaria,si,si,Notebook,T3,si,no,160,0,na,Encuentra y guarda las carreras sin errores
+P04,Adulto con experiencia universitaria,si,si,Notebook,T4,si,no,170,0,si,Compara las carreras sin ayuda y explica las diferencias
+P04,Adulto con experiencia universitaria,si,si,Notebook,T5,si,no,80,0,na,Localiza sin problemas las opciones de administracion
+P05,Adulto trabajador,si,si,Notebook,T1,si,no,140,1,si,Identifica sus prioridades con algo de exploracion
+P05,Adulto trabajador,si,si,Notebook,T2,si,no,190,2,na,Necesita mas tiempo para configurar sus preferencias
+P05,Adulto trabajador,si,si,Notebook,T3,si,si,280,3,na,Requiere una indicacion para encontrar y guardar las carreras
+P05,Adulto trabajador,si,si,Notebook,T4,no,si,240,4,no,No consigue completar la comparacion sin asistencia
+P05,Adulto trabajador,si,si,Notebook,T5,si,si,175,2,na,Necesita una indicacion para localizar la administracion de cuenta

@@ -18,7 +18,7 @@ Cada casilla se marca solo con una verificación observada. No se completa por m
 - [ ] Crear un entorno limpio e instalar dependencias según README.
 - [ ] Ejecutar migraciones, importar el catálogo y verificar `/health/`.
 - [ ] Crear una cuenta sintética nueva; no reutilizar una cuenta personal.
-- [ ] Cargar 12 respuestas de prueba y dos ofertas; comprobar comparación y persistencia.
+- [ ] Responder los 30 ítems con una cuenta sintética, guardar dos ofertas y comprobar comparación y persistencia.
 - [ ] Abrir la fuente PDF del catálogo y localizar al menos una página de respaldo.
 - [ ] Probar la demo en el equipo y proyector que se usarán, no solo en el desarrollo.
 - [ ] Probar teclado, foco visible y tamaño de texto a distancia de sala.
@@ -41,8 +41,8 @@ Cada casilla se marca solo con una verificación observada. No se completa por m
 - [ ] No mostrar credenciales, claves, rutas privadas ni datos personales.
 - [ ] Ejecutar la secuencia del [guion](Guion_Defensa.md) sin improvisar tecnicismos.
 - [ ] Si falla algo, aplicar la [contingencia](Contingencia_Demo.md) y decir qué se está haciendo.
-- [ ] Mantener el tiempo: 14:20 objetivo, 15:00 límite.
-- [ ] Reservar los últimos 20 segundos para el cierre.
+- [ ] Mantener el tiempo: 14:05 objetivo, 15:00 límite.
+- [ ] Proteger el cierre profesional (bloques 16 a 18, desde 12:50).
 - [ ] En preguntas, responder primero y luego matizar; no inventar cifras.
 
 ## 5. Después del ensayo
