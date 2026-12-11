@@ -931,7 +931,14 @@ def mfa_setup(request):
 def mfa_verify(request):
     from .forms import TOTPForm
     from .models import TOTPDevice
-    from .security import MFA_SESSION_KEY, decrypt_secret, verify_totp
+    from .security import (
+        MFA_SESSION_KEY,
+        clear_mfa_failures,
+        decrypt_secret,
+        mfa_locked,
+        register_mfa_failure,
+        verify_totp,
+    )
 
     if request.method not in ("GET", "POST"):
         return HttpResponseNotAllowed(["GET", "POST"])
@@ -942,16 +949,30 @@ def mfa_verify(request):
             target += f"?next={request.GET['next']}"
         return redirect(target)
     form = TOTPForm(request.POST if request.method == "POST" else None)
+    if request.method == "POST" and mfa_locked(request.user.pk):
+        AuditEvent.objects.create(kind="mfa_locked")
+        return render(
+            request,
+            "orienta/mfa_verify.html",
+            {
+                "form": TOTPForm(),
+                "next": request.GET.get("next", ""),
+                "notice": "Demasiados códigos incorrectos. Espera 15 minutos o pide al responsable técnico que revise tu cuenta.",
+            },
+            status=429,
+        )
     if request.method == "POST" and form.is_valid():
         secret = decrypt_secret(request.user.pk, device.encrypted_secret)
         counter = verify_totp(secret, form.cleaned_data["code"], device.last_counter)
         if counter is not None:
             device.last_counter = counter
             device.save(update_fields=["last_counter"])
+            clear_mfa_failures(request.user.pk)
             request.session.cycle_key()
             request.session[MFA_SESSION_KEY] = True
             AuditEvent.objects.create(kind="mfa_verified")
             return redirect(_safe_next(request))
+        register_mfa_failure(request.user.pk)
         AuditEvent.objects.create(kind="mfa_failed")
         form.add_error("code", "Código inválido o ya utilizado.")
     return render(

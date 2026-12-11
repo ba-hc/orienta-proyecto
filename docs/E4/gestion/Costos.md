@@ -47,7 +47,7 @@ No se presenta la proyección de CLP 123.250/mes de E1 como precio confirmado. C
 
 La alternativa B ya tiene una fuente verificable: precios públicos de Render consultados el 10/12/2026. El detalle está en [`docs/commercial/modelo_costos.md`](../../commercial/modelo_costos.md).
 
-- **Piloto mínimo** (web, worker, PostgreSQL 1 GB, cron y dominio): **≈ USD 37–39/mes**.
+- **Piloto mínimo** (web, worker, PostgreSQL 1 GB, cron y dominio): **≈ USD 55–57/mes**. La cotización inicial (USD 37–39) suponía una web de 0,5 CPU; la medición de demanda de CPU del informe E4 (§4.3) mostró que un curso de 50 sesiones necesita una de 1 CPU.
 - **Con margen para el SLO de 99,5 %:** ≈ USD 90–110/mes.
 - **No cubre:** horas de soporte, asesoría legal ni validación psicométrica.
 - **Condición:** usar Render implica transferencia internacional de datos (BIZ-01). La cotización no compromete gasto.

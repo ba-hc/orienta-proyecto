@@ -1,0 +1,43 @@
+digraph G {
+rankdir=TB; graph [fontname="Roboto", bgcolor="white", pad="0.15", nodesep="0.25", ranksep="0.5", fontsize=13, label="b) Catálogo público y ocupaciones. FK hacia catálogo y ocupaciones: PROTECT (no se borra una fuente referida).", labelloc=b];
+node [shape=plain, fontname="Roboto"]; edge [color="#53677B", dir=both, arrowsize=0.8, penwidth=1.2];
+subgraph cluster_0 { label="Catálogo público"; style="rounded,dashed"; color="#8A96A3"; fontsize=14; fontname="Roboto";
+"Campus" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Campus</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">name, region</FONT></TD></TR></TABLE>>];
+"Career" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Career</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">name</FONT></TD></TR></TABLE>>];
+"Source" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Source</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(url, sha256)</FONT></TD></TR></TABLE>>];
+"Offer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Offer</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(code, cycle)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">FK career, campus, source PROTECT</FONT></TD></TR></TABLE>>];
+"Datum" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Datum</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(offer, dimension)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">value NULL ≠ 0; unit; period</FONT></TD></TR></TABLE>>];
+"DataBatch" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>DataBatch</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">input_sha256; previous (JSON)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">reverted_at</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_1 { label="Ocupaciones (DATA-02)"; style="rounded,dashed"; color="#8A96A3"; fontsize=14; fontname="Roboto";
+"OccupationDatasetRelease" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>OccupationDatasetRelease</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(provider, version, sha256)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">license_name / url</FONT></TD></TR></TABLE>>];
+"Occupation" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Occupation</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(release, code)</FONT></TD></TR></TABLE>>];
+"OccupationFamily" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>OccupationFamily</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(release, code)</FONT></TD></TR></TABLE>>];
+"OccupationFamilyMembership" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>OccupationFamilyMembership</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(occupation, family)</FONT></TD></TR></TABLE>>];
+"OccupationProfileScore" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>OccupationProfileScore</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(occupation, dimension)</FONT></TD></TR></TABLE>>];
+"CareerOccupationMapping" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>CareerOccupationMapping</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(career, occupation)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">status; evidence</FONT></TD></TR></TABLE>>];
+"MappingOffer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>MappingOffer</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(mapping, offer)</FONT></TD></TR></TABLE>>];
+"MappingReview" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>MappingReview</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(mapping, reviewer)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">decision</FONT></TD></TR></TABLE>>];
+}
+"User" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#8A96A3"><TR><TD BGCOLOR="#E9ECEF"><B>User</B><BR/><FONT POINT-SIZE="10">(otra figura)</FONT></TD></TR></TABLE>>];
+"SavedOffer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#8A96A3"><TR><TD BGCOLOR="#E9ECEF"><B>SavedOffer</B><BR/><FONT POINT-SIZE="10">(otra figura)</FONT></TD></TR></TABLE>>];
+"Comparison" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#8A96A3"><TR><TD BGCOLOR="#E9ECEF"><B>Comparison</B><BR/><FONT POINT-SIZE="10">(otra figura)</FONT></TD></TR></TABLE>>];
+"Offer" -> "Career" [arrowtail=crow, arrowhead=tee];
+"Offer" -> "Campus" [arrowtail=crow, arrowhead=tee];
+"Offer" -> "Source" [arrowtail=crow, arrowhead=tee];
+"Datum" -> "Offer" [arrowtail=crow, arrowhead=tee];
+"Datum" -> "Source" [arrowtail=crow, arrowhead=tee];
+"SavedOffer" -> "Offer" [arrowtail=crow, arrowhead=tee];
+"Comparison" -> "Offer" [arrowtail=crow, arrowhead=tee];
+"Occupation" -> "OccupationDatasetRelease" [arrowtail=crow, arrowhead=tee];
+"OccupationFamily" -> "OccupationDatasetRelease" [arrowtail=crow, arrowhead=tee];
+"OccupationFamilyMembership" -> "Occupation" [arrowtail=crow, arrowhead=tee];
+"OccupationFamilyMembership" -> "OccupationFamily" [arrowtail=crow, arrowhead=tee];
+"OccupationProfileScore" -> "Occupation" [arrowtail=crow, arrowhead=tee];
+"CareerOccupationMapping" -> "Career" [arrowtail=crow, arrowhead=tee];
+"CareerOccupationMapping" -> "Occupation" [arrowtail=crow, arrowhead=tee];
+"MappingOffer" -> "CareerOccupationMapping" [arrowtail=crow, arrowhead=tee];
+"MappingOffer" -> "Offer" [arrowtail=crow, arrowhead=tee];
+"MappingReview" -> "CareerOccupationMapping" [arrowtail=crow, arrowhead=tee];
+"MappingReview" -> "User" [arrowtail=crow, arrowhead=tee];
+}

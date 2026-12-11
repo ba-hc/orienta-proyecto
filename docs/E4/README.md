@@ -4,7 +4,7 @@
 
 ## Índice
 
-- [Informe final](Informe_Final.md) ([DOCX](Informe_Final.docx) · [PDF](Informe_Final.pdf)): resumen ejecutivo, ocho capítulos y anexos.
+- [Informe final v3.0](Informe_Final.md) ([DOCX](Informe_Final.docx) · [PDF](Informe_Final.pdf)): resumen ejecutivo, ocho capítulos con la estructura del enunciado y anexos A–I. Figuras en [`figuras/`](figuras/); se regeneran con `herramientas/figuras_informe.py` y se exportan con `herramientas/exportar_informe.py`.
 - [SRS v3.0](SRS_v3_Final.md) ([DOCX](SRS_v3_Final.docx) · [PDF](SRS_v3_Final.pdf)): alcance congelado, RF-01..27, MoSCoW, sensibilidad y ADR.
 - [Matriz R4](Matriz_R4.md): 12 criterios, evidencia y brechas.
 - [Manifiesto del paquete](Manifiesto_Paquete.md): documentos, siete artefactos, evidencia y hashes ([Paquete_E4.sha256](Paquete_E4.sha256)).

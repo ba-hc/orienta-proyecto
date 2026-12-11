@@ -1,0 +1,28 @@
+digraph G {
+  rankdir=LR; graph [bgcolor="white", fontname="Roboto", pad="0.25", ranksep="0.9", nodesep="0.35", label="Orienta v1.0.1 · C4 nivel 1 (contexto) · leyenda: elipse = persona; azul oscuro = sistema construido; gris = sistema externo; línea discontinua = relación prevista, no operativa", labelloc=b, fontsize=10];
+  node [fontname="Roboto", fontsize=11, color="#223C6A", style="filled", fillcolor="#F3F6F9", margin="0.14"];
+  edge [color="#53677B", fontname="Roboto", fontsize=9];
+  Est [shape=ellipse, label="Estudiante de 3.º–4.º medio\n[Persona · usuario directo]\nExplora intereses, prioriza y compara"];
+  Ori [shape=ellipse, label="Orientación del establecimiento\n[Persona · usuario indirecto, MFA]\nVe avance agregado (k ≥ 10)"];
+  Adm [shape=ellipse, label="Administración del establecimiento\n[Persona · comprador, MFA]\nCursos, invitaciones, cupos"];
+  Apo [shape=ellipse, style="filled,dashed", label="Apoderado/a\n[Persona · afectada]\nAutoriza a menores de 14;\nsin cuenta"];
+  Rev [shape=ellipse, label="Personal de revisión\n[Persona · MFA]\nAprueba correspondencias\ncarrera–ocupación"];
+  Op  [shape=ellipse, label="Operador de plataforma\n[Persona]\nDespliega, respalda, da de alta y baja"];
+  Sys [shape=box, style="rounded,filled", fillcolor="#223C6A", fontcolor="white", label="Orienta\n[Sistema web · Django + PostgreSQL]\nCuestionario Mini-IP, perfil RIASEC, catálogo con procedencia,\ncomparación sin ranking, panel institucional agregado"];
+  Demre [shape=box, style="rounded,filled", fillcolor="#E9ECEF", label="DEMRE / Mineduc\n[Externo]\nOferta definitiva Admisión 2027 (PDF)"];
+  UdeC [shape=box, style="rounded,filled", fillcolor="#E9ECEF", label="Universidad de Concepción\n[Externo]\nFichas de admisión y decreto de aranceles"];
+  Onet [shape=box, style="rounded,filled", fillcolor="#E9ECEF", label="O*NET Resource Center\n[Externo]\nMini-IP (CC BY-ND 4.0) y base de\nocupaciones (CC BY 4.0)"];
+  Host [shape=box, style="rounded,filled,dashed", fillcolor="#E9ECEF", label="Proveedor de hosting\n[Externo, por elegir]\nTLS, PostgreSQL gestionado, cron"];
+  Hook [shape=box, style="rounded,filled", fillcolor="#E9ECEF", label="Canal de alertas\n[Externo]\nWebhook (Slack/Teams)"];
+  Est -> Sys [label="HTTPS · cuenta por alias"];
+  Ori -> Sys [label="HTTPS · panel"];
+  Adm -> Sys [label="HTTPS · panel"];
+  Apo -> Adm [style=dashed, label="autorización (fuera del sistema)"];
+  Rev -> Sys [label="cola de revisión"];
+  Op -> Sys [label="comandos del runbook"];
+  Demre -> Op [label="PDF con SHA-256"];
+  UdeC -> Op [label="extractos curados"];
+  Onet -> Op [label="instrumento y snapshot"];
+  Sys -> Host [style=dashed, label="despliegue (BIZ-01)"];
+  Sys -> Hook [label="alertas operativas"];
+}

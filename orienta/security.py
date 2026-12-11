@@ -132,6 +132,51 @@ def clear_failures(request, alias: str) -> None:
     ThrottleBucket.objects.filter(key=alias_key).delete()
 
 
+# ------------------------------------------------- límite de intentos del segundo factor
+# Un código TOTP de 6 dígitos aceptado en ±1 paso acierta al azar con probabilidad 3/10^6
+# por intento. Sin límite, quien conoce la contraseña lo adivina en horas. Se aplican dos
+# ventanas por usuario: 5 fallos en 15 minutos y 100 en 30 días (NIST SP 800-63B §5.2.2).
+MFA_LIMITS = (("mfa-15m", timedelta(minutes=15), 5), ("mfa-30d", timedelta(days=30), 100))
+
+
+def mfa_locked(user_id) -> bool:
+    from .models import ThrottleBucket
+
+    now = timezone.now()
+    for purpose, window, limit in MFA_LIMITS:
+        bucket = ThrottleBucket.objects.filter(
+            key=pseudonym(purpose, str(user_id)), window_start__gte=now - window
+        ).first()
+        if bucket and bucket.count >= limit:
+            return True
+    return False
+
+
+def register_mfa_failure(user_id) -> None:
+    from .models import ThrottleBucket
+
+    now = timezone.now()
+    with transaction.atomic():
+        for purpose, window, _limit in MFA_LIMITS:
+            bucket, created = ThrottleBucket.objects.select_for_update().get_or_create(
+                key=pseudonym(purpose, str(user_id)), defaults={"window_start": now, "count": 1}
+            )
+            if created:
+                continue
+            if bucket.window_start < now - window:
+                bucket.window_start, bucket.count = now, 1
+            else:
+                bucket.count += 1
+            bucket.save(update_fields=["window_start", "count"])
+
+
+def clear_mfa_failures(user_id) -> None:
+    from .models import ThrottleBucket
+
+    keys = [pseudonym(purpose, str(user_id)) for purpose, _w, _l in MFA_LIMITS]
+    ThrottleBucket.objects.filter(key__in=keys).delete()
+
+
 # ------------------------------------------------------------------------ TOTP (MFA)
 TOTP_STEP = 30
 TOTP_DIGITS = 6

@@ -13,9 +13,9 @@ Estados: **Cumple** (control implementado y probado), **Parcial** (falta una par
 | V3 Web Frontend Security | Cumple | CSP `default-src 'none'` sin inline, `X-Frame-Options: DENY`, COOP/CORP, `Permissions-Policy`, cookies `SameSite=Strict`; `test_security_headers_on_every_response` | — |
 | V4 API and Web Service | N/A parcial | Sin API pública; endpoints JSON propios (`snapshot`, exportación) exigen sesión y propietario | — |
 | V5 File Handling | N/A | No hay carga de archivos de usuarios; los importadores leen archivos locales del operador | — |
-| V6 Authentication | Parcial | Contraseña ≥ 12 + lista común; límite persistente por IP/alias (`ThrottleTests`); TOTP obligatorio para personal (`MFATests`) | Sin verificación contra contraseñas filtradas; sin MFA opcional para estudiantes |
+| V6 Authentication | Parcial | Contraseña ≥ 12 + lista común; límite persistente por IP/alias (`ThrottleTests`); TOTP obligatorio para personal con límite de 5 fallos en 15 min y 100 en 30 días (`MFATests`, corregido en `f087491`) | Sin verificación contra contraseñas filtradas; sin MFA opcional para estudiantes |
 | V7 Session Management | Cumple | Sesión de 30 min que expira al cerrar; rotación al iniciar sesión y al verificar MFA; cookies `__Host-`, `Secure`, `HttpOnly` en prod | — |
-| V8 Authorization | Cumple | Filtro por propietario en todas las vistas; 404 ante ID ajeno; personal separado; `test_cross_account_routes_return_404` | La matriz de roles institucionales se cierra en PROD-02 |
+| V8 Authorization | Cumple | Filtro por propietario en todas las vistas; 404 ante ID ajeno; personal separado; `test_cross_account_routes_return_404` | Matriz de roles institucionales probada en PROD-02 (`tests/test_prod02.py`) |
 | V9 Self-contained Tokens | Cumple | Enlaces firmados con caducidad (`sign_link`/`read_link`); sin JWT | — |
 | V10 OAuth and OIDC | N/A | Sin federación | — |
 | V11 Cryptography | Parcial | AES-256-GCM con nonce aleatorio y AAD; PBKDF2 de Django; claves por entorno con validación de largo; rotación probada | **Sin KMS/HSM**: la clave vive en variables de entorno o secretos montados |
