@@ -10,7 +10,7 @@ Segunda release de Orienta (Grupo 9, Proyecto Informático UdeC). Incorpora las 
 - **Licencia y consulta O*NET (BIZ-01, #19):** borrador de consulta a O*NET sobre la licencia aplicable al Mini-IP (LI-1), enviada el 10-12-2026; registro en `docs/release/ejecucion/registro_envio_onet.md`.
 - **Release y verificación (REL-01, #21):** tag `v1.0.0` y release de GitHub sobre `a883e19`; PR #41 mergeado (`93a478f`); verificación en seco 180 filas válidas, 89/91 duración, 91/91 arancel, lote `1` no revertido; gates G0–G5 con evaluación y decisión registrada.
 - **Evidencia (#28, SCI-04):** E2E (6/6) y auditoría web (18 pantallas, 0 violaciones axe 4.14.1) regenerados sobre `93a478f`; `PROD01_Cierre.md` con PR, SHA, revisor y HH.
-- **Paquete de ejecución:** `docs/release/ejecucion/` con CHECKLIST, cotejos, registros HH, reflexiones, revisiones y 17 archivos de evidencia.
+- **Paquete de ejecución:** `docs/release/ejecucion/` con CHECKLIST, cotejos, revisiones y 17 archivos de evidencia; los registros HH y reflexiones individuales de Jorge, con plantillas para los demás integrantes.
 
 ## Evidencia (CI en `main`)
 
