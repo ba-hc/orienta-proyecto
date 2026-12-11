@@ -25,6 +25,8 @@ REQUERIDOS = [
     E5 / "Defensa_Final.pdf",
 ]
 VOCES = ["Jorge", "Benjamín", "Mauro", "Diego", "Lucas"]
+BLOQUES = 18  # bloques cronometrados del guion
+LAMINAS = 29  # 17 de exposición + 12 de respaldo, todas con notas
 PATRON_ENLACE = re.compile(r"!?\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 PATRON_BLOQUE = re.compile(r"```.*?```", re.DOTALL)
 PATRON_CODIGO = re.compile(r"`[^`]*`")
@@ -65,10 +67,10 @@ def verificar_pptx() -> tuple[int, int, list[str]]:
             notas = [n for n in nombres if re.fullmatch(r"ppt/notesSlides/notesSlide\d+\.xml", n)]
     except zipfile.BadZipFile:
         return 0, 0, ["Defensa_Final.pptx no es un OOXML válido"]
-    if len(laminas) != 15:
-        errores.append(f"se esperaban 15 láminas y hay {len(laminas)}")
-    if len(notas) != 15:
-        errores.append(f"se esperaban 15 notas de expositor y hay {len(notas)}")
+    if len(laminas) != LAMINAS:
+        errores.append(f"se esperaban {LAMINAS} láminas y hay {len(laminas)}")
+    if len(notas) != LAMINAS:
+        errores.append(f"se esperaban {LAMINAS} notas de expositor y hay {len(notas)}")
     return len(laminas), len(notas), errores
 
 
@@ -86,11 +88,11 @@ def main() -> int:
     for voz in VOCES:
         if voz not in guion:
             errores.append(f"el guion no menciona la voz {voz}")
-    for numero in range(1, 15):
+    for numero in range(1, BLOQUES + 1):
         if f"| {numero} |" not in guion:
             errores.append(f"el guion no contiene el bloque {numero}")
-    if "14:00–14:20" not in guion:
-        errores.append("el guion no reserva el cierre 14:00–14:20")
+    if "13:55–14:05" not in guion:
+        errores.append("el guion no reserva el cierre 13:55–14:05")
     if "15 minutos" not in guion:
         errores.append("el guion no declara el formato de 15 minutos")
 
@@ -98,7 +100,7 @@ def main() -> int:
     for campo in ["Fecha y hora", "Participantes", "Tiempos observados", "Validación del acta"]:
         if campo not in acta:
             errores.append(f"el acta no contiene el campo «{campo}»")
-    if "Completar solo después de un ensayo real" not in acta:
+    if "Completar después del ensayo" not in acta:
         errores.append("el acta no advierte que debe completarse tras un ensayo real")
 
     laminas, notas, errores_pptx = verificar_pptx()
@@ -116,7 +118,7 @@ def main() -> int:
         "fecha": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "documentos": len(REQUERIDOS),
         "voces": len(VOCES),
-        "bloques_guion": 14,
+        "bloques_guion": BLOQUES,
         "laminas": laminas,
         "notas_expositor": notas,
         "pdf_bytes": pdf_bytes,
@@ -126,7 +128,7 @@ def main() -> int:
     }
 
     print(f"Documentos: {len(REQUERIDOS)}")
-    print(f"Voces: {len(VOCES)} · bloques: 14")
+    print(f"Voces: {len(VOCES)} · bloques: {BLOQUES}")
     print(f"Láminas: {laminas} · notas: {notas} · PDF: {pdf_bytes} bytes")
     print(f"Enlaces locales: {enlaces}")
     print(f"Errores: {len(errores)}")

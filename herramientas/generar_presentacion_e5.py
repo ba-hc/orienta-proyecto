@@ -1,4 +1,8 @@
-"""Genera el borrador de diapositivas de la defensa E5 desde el guion."""
+"""Genera el borrador de diapositivas de la defensa E5 del 03-12-2026.
+
+Histórico: lo reemplazan docs/E5/Defensa_Final.pptx y Guion_Defensa.md del 10-12-2026.
+Ejecutarlo sobrescribe esa versión con el borrador de 15 láminas.
+"""
 
 from pathlib import Path
 

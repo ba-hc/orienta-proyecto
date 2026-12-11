@@ -1,146 +1,193 @@
 # Guion de defensa E5 · 15 minutos + 10 de preguntas
 
-Guion de preparación. Los tiempos se calibraron para 14:20 y dejan 40 segundos de holgura. Cada integrante estudia su bloque y puede responder al menos una pregunta de otra área. La participación se registra en el [acta de ensayo](Acta_Ensayo.md).
+Versión del 10-12-2026, alineada con el informe final v3.0 y con las [diapositivas](Defensa_Final.pptx) (cada lámina trae este mismo texto en sus notas). El guion suma 14:05 y deja 55 segundos de holgura. Hablan los cinco integrantes; las voces son una propuesta según los roles del curso y la participación efectiva se registra en el [acta de ensayo](Acta_Ensayo.md).
 
-Reglas de la exposición: no mostrar credenciales, claves, correos, RUT ni consolas con datos privados; no afirmar validación con personas, operación institucional ni cifras que no estén en la evidencia; decir «no lo medimos» cuando corresponda.
+Se defiende `main` en el commit `6f8d78f` (release `v1.0.1` más la corrección del límite de intentos del segundo factor). Si se publica un tag `v1.0.2` sobre ese commit, se usa el tag. Todos los datos de la demo son sintéticos.
 
-## 1. Estructura y tiempos
+## 1. Reparto y tiempos
 
-| # | Intervalo | Voz propuesta | Bloque | Lámina |
+La demo dura 4 minutos porque vale el 25 % de la nota y un nivel 1 en ella reprueba el proyecto.
+
+| # | Intervalo | Voz | Lámina | Bloque del enunciado |
 | --- | --- | --- | --- | --- |
-| 1 | 00:00–00:50 | Jorge | Problema, afectados y pregunta | 2 |
-| 2 | 00:50–01:35 | Jorge | Alcance: qué es y qué no es | 3 |
-| 3 | 01:35–02:25 | Benjamín | Requisitos y evolución E1→E4 | 4 |
-| 4 | 02:25–03:10 | Benjamín | Tres soluciones y decisión | 5 |
-| 5 | 03:10–04:10 | Mauro | Arquitectura y operación local | 6 |
-| 6 | 04:10–04:55 | Mauro | Ciencias: 3FN/BCNF | 7 |
-| 7 | 04:55–05:40 | Mauro | Ciencias: AES-256-GCM | 8 |
-| 8 | 05:40–08:40 | Benjamín | Demo end-to-end y persistencia | 9 |
-| 9 | 08:40–10:10 | Diego | Verificación, RNF y defectos | 10 |
-| 10 | 10:10–11:00 | Lucas | Validación con usuarios: estado real | 11 |
-| 11 | 11:00–12:00 | Lucas | Costos, riesgos y continuidad | 12 |
-| 12 | 12:00–13:00 | Jorge | Ética, licencias y decisiones abiertas | 13 |
-| 13 | 13:00–14:00 | Jorge | Conclusiones y aprendizaje | 14 |
-| 14 | 14:00–14:20 | Todos | Cierre y paso a preguntas | 15 |
+| 1 | 00:00–00:15 | Jorge | 1 · Portada | Apertura |
+| 2 | 00:15–01:10 | Jorge | 2 · Los datos existen, pero no se comparan | Problema y solución |
+| 3 | 01:10–01:55 | Jorge | 3 · Orienta acompaña, no decide | Problema y solución |
+| 4 | 01:55–02:35 | Benjamín | 4 · Lo que gobernó el diseño | Fundamentación del diseño |
+| 5 | 02:35–03:25 | Benjamín | 5 · Tres alternativas, una decisión robusta | Fundamentación del diseño |
+| 6 | 03:25–04:15 | Benjamín | 6 · La iteración clave | Fundamentación del diseño |
+| 7 | 04:15–05:00 | Benjamín | 7 · Monolito modular | Fundamentación del diseño |
+| 8 | 05:00–05:45 | Mauro | 8 · Datos de menores | Fundamentación del diseño |
+| 9 | 05:45–08:30 | Lucas | 9 · Demostración en vivo | Demostración: estudiante |
+| 10 | 08:30–09:45 | Mauro | Navegador | Demostración: privacidad y colegio |
+| 11 | 09:45–10:35 | Diego | 10 · Calidad medida | Calidad, costos y continuidad |
+| 12 | 10:35–11:10 | Diego | 11 · Capacidad | Calidad, costos y continuidad |
+| 13 | 11:10–11:40 | Diego | 12 · Validación con usuarios | Calidad, costos y continuidad |
+| 14 | 11:40–12:20 | Lucas | 13 · Costos | Calidad, costos y continuidad |
+| 15 | 12:20–12:50 | Lucas | 14 · Operable por terceros | Calidad, costos y continuidad |
+| 16 | 12:50–13:25 | Jorge | 15 · Entregado y pendiente | Cierre profesional |
+| 17 | 13:25–13:55 | Jorge | 16 · Lecciones | Cierre profesional |
+| 18 | 13:55–14:05 | Jorge | 17 · Preguntas | Paso a preguntas |
 
-## 2. Bloques y contenido
+Tiempo de cada voz: Jorge 3:10, Benjamín 3:05 (y soporte de la demo), Lucas 3:55, Mauro 2:00 y Diego 1:55. Las láminas 18 a 29 son de respaldo y se muestran solo si una pregunta las necesita.
 
-### Bloque 1 · Problema y afectados (Jorge, 50 s)
+## 2. Problema y diseño
 
-«Orienta aborda una decisión acotada: un estudiante de 3.º o 4.º medio quiere explorar intereses y comparar dos ofertas de educación superior sin que un sistema decida por él. La información existe, pero está dispersa y mezcla ciclos, costos y definiciones. Nuestra encuesta E1 —muestra de conveniencia, no representativa— registró 82 de 156 respuestas con alta identificación con el miedo a equivocarse. Ese dato describe el problema; no valida la solución.
+### 1 · Jorge · 00:00–00:15 · lámina 1
 
-Los afectados directos son el estudiante, su apoderado y el orientador. El estudiante puede ser menor de edad, así que el diseño minimiza datos: alias, sin RUT por defecto, sesión corta y supresión propia. No prometemos reducir el abandono ni acertar una vocación: eso no se midió.»
+«Buenas tardes. Somos el Grupo 9 y presentamos Orienta, una aplicación web para que estudiantes de tercero y cuarto medio exploren sus intereses y comparen carreras con datos oficiales. Defendemos la versión 1.0.1.»
 
-### Bloque 2 · Alcance (Jorge, 45 s)
+### 2 · Jorge · 00:15–01:10 · lámina 2
 
-«El producto es un monolito Django con ficha original de 12 ítems, resumen de intereses, prioridades, catálogo UdeC 2027 de 91 ofertas y comparación factual de dos alternativas. No hay ranking, diagnóstico, chat de IA, pago ni recomendación automática. La comparación muestra duración, ubicación, prioridad y fuente; los faltantes se ven como faltantes, no como cero.
+«Elegir qué estudiar mezcla intereses, costos, distancia y presión familiar. En mayo encuestamos a 156 estudiantes de tercero y cuarto medio: más de la mitad se identificó fuertemente con el miedo a equivocarse, y más de un cuarto con la sensación de decidir a ciegas. Es una muestra de conveniencia: nos dice que el problema existe en nuestro grupo, no que nuestra solución funcione.
 
-La ficha no es el Mini-IP ni RIASEC validado. Es un instrumento exploratorio, sin baremos chilenos. La licencia CC BY del texto es una propuesta, no una concesión formal. Esa distinción es parte del diseño, no una nota al pie.»
+A nivel nacional, el 22 % de quienes entraron a la educación superior en 2025 no siguió en el mismo programa. Tiene muchas causas y no se lo atribuimos a la orientación.
 
-### Bloque 3 · Requisitos y evolución (Benjamín, 50 s)
+Lo que sí atacamos son tres cosas: los datos están repartidos en documentos que usan años distintos; el 42 % no ha hecho un test vocacional; y los usuarios pueden ser menores de edad.»
 
-«El SRS E3, base de este informe, parte de 17 RF y 21 RNF de E1, y agrega RF-18 de importación atómica y RF-19 de supresión propia. Los 11 Must originales se mantienen; RF-07 se divide en 07a y 07b sin perder trazabilidad. La matriz RF→regla→RNF→componente→prueba está versionada y marca lo que sigue parcial.
+### 3 · Jorge · 01:10–01:55 · lámina 3
 
-Dos brechas condicionan el cierre: RF-02 pedía un instrumento autorizado y hoy usamos una ficha original no validada; y la prueba versionada de RF-12/13 es incompleta. No presentamos esas brechas como resueltas. El congelamiento final depende de ACA-02 y de una decisión humana sobre RF-02.»
+«Orienta lo resuelve en cuatro pasos. El estudiante entra con un alias, sin nombre, RUT ni correo. Responde el Mini Interest Profiler de O*NET, 30 preguntas oficiales sin modificar. Ve su perfil en seis dimensiones, con el aviso de que no es un diagnóstico. Declara qué le importa y compara dos carreras de la UdeC: cada dato con su fuente, y lo que falta aparece como faltante, nunca como cero.
 
-### Bloque 4 · Tres soluciones y decisión (Benjamín, 45 s)
+Orienta no ordena carreras ni da porcentajes de compatibilidad. El valor para el estudiante es que lo que hoy exige cruzar tres documentos oficiales queda en una pantalla. Benjamín explica cómo llegamos a este diseño.»
 
-«E2 comparó tres arquitecturas: monolito Django con estado propio, separación frontend/API/base y adquisición de un proveedor vocacional. La matriz ponderada dio 3,95, 3,60 y 2,20. Los pesos son juicios de ingeniería derivados de requisitos y restricciones, no mediciones de mercado.
+### 4 · Benjamín · 01:55–02:35 · lámina 4
 
-Elegimos el monolito por menor costo operativo para cinco roles, estado propio y posibilidad de verificar el recorrido sin depender de un proveedor. La separación se descartó por integración y operación sin equipo dedicado; el proveedor, por licencia, API, consentimiento y costo no verificados. La decisión es reconstruible; no prueba que sea la mejor en un mercado real.»
+«Cuatro restricciones gobernaron el diseño: cien mil pesos de caja, un semestre con 400 horas, usuarios que pueden ser menores y un instrumento con licencia, y que cinco personas puedan mantenerlo.
 
-### Bloque 5 · Arquitectura y operación (Mauro, 60 s)
+De ahí salen umbrales que se miden: que el 95 % de las acciones responda en menos de un segundo con un curso completo, cero accesos cruzados, accesibilidad WCAG AA en teléfono y computador, y al menos 90 % de las ramas críticas probadas.
 
-«La arquitectura es un monolito Django con presentación HTML, dominio y persistencia en un solo despliegue. El navegador ejecuta HTML, CSS y JavaScript mínimo. La base local es SQLite; PostgreSQL es la base objetivo del diseño, pero no se probó. Un comando interno importa snapshots revisados.
+El MVP de E1 está completo: de 27 requisitos funcionales, 25 están implementados con prueba y 2, el ranking, se excluyeron a propósito.»
 
-El runtime vive fuera de Git, en `.runtime/`; las claves no se versionan. La demo corre en loopback con datos sintéticos. No hay TLS público, KMS ni entornos diferenciados. Esas son condiciones de ENG-01/ENG-02 y están declaradas como brecha, no como logro. La operación real exige TLS, cifrado integral, respaldo periódico y un responsable de incidentes.»
+### 5 · Benjamín · 02:35–03:25 · lámina 5
 
-### Bloque 6 · 3FN/BCNF (Mauro, 45 s)
+«En E2 comparamos tres alternativas al mismo nivel de detalle: un monolito Django con PostgreSQL, una interfaz React con una API separada, e integrar un proveedor vocacional comercial.
 
-«La relación universal duplicaría fuente e identidad en cada respuesta. La descomposición separa Campus, Career, Source, Offer, Datum, Process, InterestResponse, Priority, SavedOffer, Comparison y AuditEvent. Bajo las dependencias declaradas, todo determinante no trivial es una superclave; por implicación, las relaciones cumplen BCNF y 3FN.
+Los pesos salen de las restricciones: cobertura del recorrido 25 %, calendario 20 %, costo y privacidad 15 % cada uno. El monolito obtuvo 3,95, contra 3,60 y 2,20.
 
-No afirmamos que una prueba automática demuestre normalización. Las pruebas observan consecuencias: unicidad, integridad referencial, rechazo de autocomparación y borrado en cascada sin perder catálogo. El razonamiento depende del dominio acotado y debe revisarse si cambia.»
+Probamos la robustez. Si perturbamos los pesos hasta un 50 %, el monolito gana las diez mil corridas, y la API separada solo ganaría si la evolución independiente pesara 19 % en vez de 5. Pero si cada nota varía un punto, gana el 78 %: la decisión depende de la nota de calendario, y por eso la contrastamos con lo que realmente ejecutamos.»
 
-### Bloque 7 · AES-256-GCM (Mauro, 45 s)
+### 6 · Benjamín · 03:25–04:15 · lámina 6
 
-«Cada respuesta se cifra con AES-256-GCM. La clave es de 32 bytes, el nonce de 12 bytes es aleatorio y los datos asociados incluyen UUID del proceso, ítem y versión. Se almacena nonce, ciphertext y etiqueta. Cambiar contenido, etiqueta o contexto invalida la autenticación y falla cerrado.
+«Tuvimos siete iteraciones; la que más cambió el sistema fue pasar de SQLite a PostgreSQL. El disparador: SQLite admite un solo escritor, y la cola de trabajos y la venta a varios colegios necesitaban concurrencia. Decidimos PostgreSQL 17 en producción y, sobre todo, correr la integración continua obligatoria sobre PostgreSQL. El efecto verificado: la CI encontró dos defectos que SQLite ocultaba, y con 50 sesiones el p95 quedó en 282 milisegundos.
 
-La cota de colisión de nonce para 4.320 respuestas es aproximadamente 1,18 × 10^-22 por clave; no justifica reutilizar nonce ni operar indefinidamente con la misma clave. Las pruebas cubren manipulación de etiqueta, cambio de proceso o ítem, credencial incorrecta, caducidad y CSRF. Es evidencia reproducible; no es certificación criptográfica. El cifrado no cubre todo SQLite, prioridades ni respaldos, y no hay TLS público ni KMS.»
+Los intercambios los asumimos explícitamente. Por ejemplo, sacrificamos mostrar el avance de cursos con menos de diez autorizaciones para que ningún estudiante sea identificable ante su colegio, en razón de la ley de datos de menores.»
 
-### Bloque 8 · Demo end-to-end (Benjamín, 180 s)
+### 7 · Benjamín · 04:15–05:00 · lámina 7
 
-Aplicar el [guion de demo E3](../E3/Guion_Demo.md) y la [contingencia](Contingencia_Demo.md). Anunciar si el proceso está precargado. Secuencia mínima:
+«La arquitectura, en notación C4 de contenedores, es un monolito modular: una sola imagen corre dos procesos, la web con Gunicorn y un worker para la cola, sobre PostgreSQL como única fuente de verdad.
 
-1. Entrar con alias sintético y mostrar proceso propio.
-2. Abrir intereses y resumen; recordar que es exploración, no test validado.
-3. Guardar una prioridad; las demás quedan sin definir.
-4. Buscar dos códigos del catálogo 2027, revisar fuente y guardar.
-5. Elegir exactamente dos ofertas distintas y comparar; mostrar duración, prioridad, fuente y faltantes.
-6. Salir, retomar y comprobar persistencia.
-7. Mostrar supresión de la cuenta propia; cancelar o confirmar, nunca borrar cuentas ajenas.
+Cada tecnología responde a un requisito: Django trae autenticación, CSRF y migraciones reversibles; PostgreSQL, concurrencia y una cola con SKIP LOCKED; el HTML generado en el servidor no exige JavaScript, lo que facilita la accesibilidad y una política de seguridad estricta; y Docker con la CI despliega, respalda y restaura en cada push. Mauro sigue con la protección de datos.»
 
-«La comparación no calcula ganador. Los faltantes no son cero. El catálogo viene de la publicación oficial 2027 y se conserva localmente para no depender de internet durante la demo.»
+### 8 · Mauro · 05:00–05:45 · lámina 8
 
-### Bloque 9 · Verificación y RNF (Diego, 90 s)
+«Como los usuarios pueden ser menores, la privacidad fue un requisito desde E1. Minimizamos: alias y tramo de edad, nada más. Cada respuesta se cifra con AES-256-GCM, ligada a su proceso, ítem y versión. El colegio solo ve conteos cuando diez o más estudiantes autorizan. Y el estudiante puede exportar y borrar su cuenta; el borrado se reaplica incluso si se restaura un respaldo antiguo.
 
-«La suite tiene 24 pruebas y cobertura de 414/421 líneas (98,34 %) y 89/92 ramas (96,74 %). Cuatro recorridos E2E pasan en Chromium y Firefox. Doce pantallas se revisaron con axe sin violaciones automáticas; eso no sustituye lector de pantalla ni revisión manual.
+Al cuantificar cada mecanismo encontramos un defecto real: el segundo factor del personal no limitaba intentos, y con la contraseña se podía adivinar en unas dos horas. Lo corregimos, y la probabilidad bajó a tres en diez mil por mes. Ahora Lucas les muestra el sistema funcionando.»
 
-La carga usó 50 usuarios virtuales durante 600 segundos, 70 % lecturas y 30 % guardados, con 30.000 operaciones. El p95 fue 697,2 ms y no hubo fallos. Es una medición local sobre SQLite; no demuestra latencia escolar ni capacidad institucional. La restauración midió 0,496 s sobre un snapshot consistente; el RPO de 24 horas no está operativo.
+## 3. Demostración en vivo: 05:45–09:45
 
-Los 21 RNF tienen método, resultado y veredicto. Cumplen en el alcance local R02, R03, R04, S01, S02, S04, U03, C01, C02, M01, M02 y M03. Quedan parciales R01, D02, S05, U01 y P01/P02. No se acreditan D01, S03 y U02. No presentamos un parcial como cumplido.»
+Lucas conduce el teclado los cuatro minutos; Mauro narra los pasos 7 y 8; Benjamín queda junto al notebook de respaldo. Al terminar la lámina 8 se cambia al navegador, que ya está en `/acceso/` con zoom de 125 %.
 
-### Bloque 10 · Validación con usuarios (Lucas, 50 s)
+| Paso | Voz | Acción en pantalla | Qué decir | Tiempo |
+| --- | --- | --- | --- | --- |
+| 1 · Acceso | Lucas | Crear cuenta: alias nuevo, contraseña de 12 caracteres, tramo 14–17 y aviso aceptado | «No pedimos nombre, RUT ni correo. El tramo y la versión del aviso quedan como registro del consentimiento.» | 0:20 |
+| 2 · Intereses | Lucas | Responder los 30 ítems con el teclado (Tab y el número) y pulsar «Completar y ver perfil» | «Es el cuestionario oficial con su atribución; se puede guardar a medias. Seis dimensiones de 0 a 20; los empates se muestran, no se rompen.» | 0:50 |
+| 3 · Prioridades | Lucas | Duración alta, arancel media; guardar | «Cada estudiante declara lo suyo; el sistema no lo supone.» | 0:15 |
+| 4 · Catálogo | Lucas | Buscar 13073 (Ingeniería Civil Informática) y guardar; buscar 13086 (Medicina) y guardar | «Cada dato trae su fuente, su fecha y su período.» | 0:30 |
+| 5 · Comparar | Lucas | Elegir ambas y pulsar «Guardar y comparar» | «Cuatro semestres y 2,8 millones al año de diferencia, sin ganadora. La empleabilidad dice información no disponible: no la inventamos.» | 0:30 |
+| 6 · Persistencia | Lucas | Salir; «Retomar proceso» con el mismo alias; abrir Comparar | «La comparación sigue guardada en PostgreSQL.» | 0:20 |
+| 7 · Derechos | Mauro (Lucas al teclado) | Inicio: exportar mis datos; «Eliminar mi proceso y cuenta» y escribir ELIMINAR | «Se borra todo lo del estudiante sin tocar el catálogo, y el borrado se reaplica si se restaura un respaldo.» | 0:25 |
+| 8 · Colegio | Mauro (Lucas al teclado) | Entrar con la cuenta de orientación precargada y el código TOTP del teléfono; abrir el curso | «Con menos de diez autorizaciones no se muestra ninguna estadística. El colegio nunca ve respuestas ni perfiles, y para invitar a menores de 14 exige la autorización del representante.» | 0:35 |
 
-«El protocolo de validación define cinco tareas, consentimiento, análisis y una regla de decisión de 4/5 para RNF-U02. El CSV solo tiene encabezados: no se ejecutaron sesiones reales. Las encuestas E1 describen necesidades; no son usabilidad. Los tests, bots y evaluaciones de IA no son estudiantes.
+Los 15 segundos restantes son para volver a las láminas; Diego empieza en la lámina 10.
 
-Por eso la validación se declara pendiente, no «casi completa». Lo que sí existe es el diseño del estudio y el análisis que rechaza una planilla vacía. Ejecutarlo requiere personas, consentimiento y tiempo real; no se sustituye con datos sintéticos.»
+**Si vamos atrasados:** se salta la ficha del paso 4 y la exportación del paso 7. Nunca se salta la comparación ni la persistencia, que son el flujo principal.
 
-### Bloque 11 · Costos, riesgos y continuidad (Lucas, 60 s)
+**Si algo falla:** Benjamín levanta el entorno de respaldo y Lucas dice «levantamos el respaldo: misma versión y mismos datos sintéticos». El video solo se usa si la docente lo autorizó antes de empezar, y se presenta como respaldo, no como demo en vivo ([contingencia](Contingencia_Demo.md)).
 
-«La línea base E1 era 400 HH más 100 HH de reserva, con caja máxima de CLP 100.000. No hay registro horario por integrante, así que no calculamos variación ni presentamos el tiempo del agente como HH humana.
+## 4. Calidad, costos y cierre
 
-La ejecución acreditada no tuvo desembolsos nuevos: no se contrató hosting, dominio, validación ni licencia. Eso no significa costo total cero; usa equipo, energía y accesos existentes. La valorización de E3 usa un rango de ingreso de egresados y 182 horas mensuales: CLP 13.736–16.484 por hora, CLP 5,49–6,59 millones para 400 HH. Es sensibilidad, no cotización.
+### 11 · Diego · 09:45–10:35 · lámina 10
 
-Los riesgos principales son datos sin vigencia, validación ausente, datos de menores, SQLite bajo concurrencia, dependencia de fuentes y continuidad sin responsable. Cada uno tiene mitigación y residual. La operación permanente no está decidida.»
+«Lo que acaban de ver está medido. 183 pruebas automáticas sin fallas cubren el 88 % del código y el 90,7 % de las ramas críticas, sobre la meta de 90. El recorrido completo pasa en Chromium, Firefox y WebKit, en computador y teléfono, y la herramienta axe no encuentra violaciones en 18 pantallas, aunque falta revisar con lector de pantalla. Con un curso completo, 50 sesiones durante diez minutos, el 95 % de las acciones respondió en 282 milisegundos, sin ninguna falla en treinta mil.
 
-### Bloque 12 · Ética y decisiones abiertas (Jorge, 60 s)
+De los 21 requisitos no funcionales, 12 se cumplen en lo medido, 7 son parciales, la disponibilidad no está acreditada porque no hay hosting, y la usabilidad sin ayuda está pendiente.»
 
-«El sistema trata datos de estudiantes, potencialmente menores. El diseño minimiza: alias, sin RUT por defecto, aislamiento por propietario, cifrado de respuestas y supresión. Pero no hay TLS público, cifrado integral ni KMS. La demo no debe usarse con datos reales; cualquier piloto exige consentimiento, entorno cerrado y tratamiento de NNA.
+### 12 · Diego · 10:35–11:10 · lámina 11
 
-Siguen abiertas las decisiones de visibilidad y licencia del repositorio, permiso de la marca UdeC, metadatos de documentos, exposición de un tercero en comentarios docentes y el instrumento autorizado para RF-02. El proyecto decidió no implementar ranking, diagnóstico, chat, pago ni recomendación. También decidió no inventar participantes, firmas, horas ni aprobaciones.»
+«El objetivo comercial de 200 sesiones no se cumple en nuestro equipo: 1,64 segundos contra una meta de 1,5. Lo explicamos con la ley de utilización: medimos 9,9 milisegundos de CPU por operación, así que dos CPU no pueden pasar de unas 200 operaciones por segundo; medimos entre 168 y 172, con la CPU al 91 %. No es un defecto del código: es capacidad. Eso cambió el despliegue: el piloto va en 1 vCPU, y 200 sesiones necesitan tres instancias. Esa predicción la verificaremos en el proveedor.»
 
-### Bloque 13 · Conclusiones (Jorge, 60 s)
+### 13 · Diego · 11:10–11:40 · lámina 12
 
-«El proyecto cumplió los objetivos técnicos de su alcance local: recorrido completo, persistencia, aislamiento por propietario, cifrado de respuestas, catálogo importable y comparación sin ganador. La verificación tiene cifras reproducibles y límites declarados. La recuperación E2 cerró una brecha documental: 79 activos inventariados, 76 coincidencias byte a byte y 51 enlaces locales sin errores.
+«Sobre la validación con usuarios, sin eufemismos. Validamos el problema con 156 estudiantes y 36 apoderados, y eso nos llevó a comparar sin declarar ganadora. Diez orientadores y directivos declararon interés en evaluarla: es una señal, no una compra. La validación de uso con cinco personas está diseñada, pero no se ejecutó en esta entrega por decisión del coordinador. Por eso no afirmamos que se entienda sin ayuda, y el piloto con estudiantes queda bloqueado hasta hacerla.»
 
-No cumplió los objetivos que dependen de personas u operación real: validación con estudiantes, instrumento autorizado, TLS, PostgreSQL, segundo operador, licencia y marca. Presentarlos como cumplidos sería falso. La conclusión correcta es: demo académica verificada, validación pendiente.
+### 14 · Lucas · 11:40–12:20 · lámina 13
 
-Qué haríamos distinto: congelar requisitos y resolver RF-02 antes de construir la ficha; separar entornos desde el inicio; ejecutar validación en paralelo al desarrollo; y registrar horas y actas durante el semestre, no reconstruirlas después.»
+«En costos: presupuestamos cien mil pesos de caja y gastamos cero, porque usamos integración continua gratuita y no contratamos hosting; parte de ese ahorro es lo que no hicimos. En horas planificamos 400, pero solo uno de los cinco registró las suyas: es una falla de gestión y la declaramos.
 
-### Bloque 14 · Cierre (Todos, 20 s)
+Operar un piloto con un colegio cuesta unos 56 dólares al mes. Con soporte, son entre 3 700 y 4 150 pesos por estudiante al año, frente a un precio en estudio de 6 000 a 8 000. El equilibrio son cuatro colegios. Falta cotizar la asesoría legal.»
 
-«Dejamos el recorrido funcionando, la evidencia reproducible y los límites explícitos. Podemos mostrar el flujo y explicar por qué cambió. Gracias; quedamos atentos a las preguntas.»
+### 15 · Lucas · 12:20–12:50 · lámina 14
 
-## 3. Distribución de preguntas
+«Para que lo opere otra persona hay runbook, alertas cada cinco minutos, respaldo diario cifrado y una restauración que se prueba en cada push. Los objetivos: 99,5 % de disponibilidad, un día de RPO y cuatro horas de RTO. Propusimos un responsable por rol, pendiente de aceptación. Y hay tres caminos de continuidad: archivo académico a costo cero, piloto con uno a tres colegios si se cumplen las condiciones, o comercial si se constituye una persona jurídica.»
 
-Cada integrante responde al menos una pregunta de otra área. La primera respuesta puede apoyarse en el banco, pero no se lee textual.
+### 16 · Jorge · 12:50–13:25 · lámina 15
 
-| Área | Responsable principal | Apoyo |
+«Cerramos como un contrato. Entregamos el software en la release 1.0.1, desplegable con Docker y con la CI en verde; el informe final, el SRS y los siete artefactos de diseño; y manuales, runbook, DPIA y la autoevaluación de seguridad. Quedan abiertos, y lo decimos explícitamente: la validación de uso, la revisión legal, la respuesta de O*NET sobre la licencia, la prueba de penetración y verificar las 200 sesiones en el proveedor.
+
+Nuestra responsabilidad: Orienta no se usa con estudiantes reales hasta cumplir esas condiciones.»
+
+### 17 · Jorge · 13:25–13:55 · lámina 16
+
+«Tres lecciones. Funcionó separar lo medido de lo afirmado: cada cifra que vieron tiene método, entorno y commit. Funcionó usar las ciencias como herramienta: encontraron un defecto de seguridad y corrigieron el costo. Y lo que haríamos distinto: validar con usuarios en la semana doce, sobre el primer recorrido navegable, y registrar horas y actas cada semana, no al final.»
+
+### 18 · Jorge · 13:55–14:05 · lámina 17
+
+«Gracias. Quedamos atentos a sus preguntas; cada uno responde su área.»
+
+## 5. Preparación de la demo
+
+**La víspera**
+
+- [ ] Clonar el repositorio en el commit que se defiende, en el notebook de la defensa y en el de respaldo.
+- [ ] Copiar `.env.example` a `.env` y completar los secretos; ese archivo nunca se proyecta.
+- [ ] Levantar con `docker compose up --build -d db`, luego `docker compose run --rm web release` y `docker compose up -d web worker`.
+- [ ] Crear el colegio: `docker compose run --rm web manage crear_institucion demo "Colegio Demo" --cupos 50 --url-base http://localhost:8000`.
+- [ ] Abrir la invitación que imprime el comando, crear la cuenta de orientación y configurar su TOTP en el teléfono de Mauro.
+- [ ] Crear el curso 4.º A 2027, generar una invitación y aceptarla con un estudiante sintético que autorice compartir su avance: el panel debe mostrar el aviso de menos de diez.
+- [ ] Crear una cuenta de respaldo con el cuestionario completo, por si el paso 2 se atrasa.
+- [ ] Revisar que 13073 y 13086 aparecen en el catálogo con arancel y duración.
+- [ ] Grabar un video del flujo real, solo como contingencia.
+- [ ] Hacer al menos dos ensayos cronometrados con las cinco voces y probar una vez el cambio al entorno de respaldo ([checklist](Checklist_Ensayo.md)).
+
+**30 minutos antes**
+
+- [ ] Comprobar que `http://localhost:8000/health/ready/` responde en los dos notebooks.
+- [ ] Dejar el navegador en `/acceso/` con zoom de 125 %, sin otras pestañas y con las notificaciones silenciadas.
+- [ ] Abrir la presentación en vista del moderador (las notas traen este guion) y tener el PDF como respaldo.
+- [ ] Anotar un alias nuevo para la demo (`demo-e5-01`, `demo-e5-02`…): el del ensayo se borró en el paso 7.
+- [ ] Pedir a la docente, antes de empezar, autorización para usar el video solo si fallan ambos entornos.
+
+## 6. Preguntas
+
+Responde primero quien está indicado y otro completa solo si falta algo; ninguna respuesta pasa de 40 segundos. Las respuestas de referencia están en el [banco de preguntas](Banco_Preguntas.md).
+
+| Área | Responde | Apoyo |
 | --- | --- | --- |
-| Problema, contexto y stakeholders | Jorge | Benjamín |
-| Requisitos, RF-02 y trazabilidad | Benjamín | Jorge |
-| Alternativas, matriz y trade-offs | Benjamín | Jorge |
-| Arquitectura, ciencias y seguridad | Mauro | Diego |
-| Verificación, RNF y defectos | Diego | Mauro |
-| Validación, costos y riesgos | Lucas | Jorge |
-| Ética, licencias y continuidad | Jorge | Lucas |
+| Problema, alcance, IA y cierre | Jorge | Lucas |
+| Requisitos, alternativas, iteraciones y arquitectura | Benjamín | Jorge |
+| Datos, privacidad, criptografía y normalización | Mauro | Benjamín |
+| Pruebas, RNF, capacidad y validación | Diego | Mauro |
+| Costos, operación, continuidad y demo | Lucas | Diego |
 
-## 4. Ensayo
+## 7. Reglas
 
-1. Ensayar con cronómetro y las cinco voces.
-2. Registrar duración por bloque, no solo total.
-3. Probar la contingencia B al menos una vez.
-4. Anotar preguntas que no se supieron responder y asignar dueño.
-5. Completar el [acta](Acta_Ensayo.md) con fecha, participantes, incidencias y acuerdos.
+A los 15 minutos la comisión corta la exposición y lo que no se alcanzó a decir no se evalúa; por eso el cierre profesional no se sacrifica.
 
-Si el ensayo no se ejecuta, este guion queda como preparación y la defensa como no ensayada.
+- Se recortan ejemplos, nunca limitaciones: si Diego entra después de 10:00, cada voz siguiente omite su última frase.
+- No se leen las láminas: las notas son apoyo y cada cifra se dice una sola vez.
+- Ante una cifra que no está medida se dice «no lo medimos» y se ofrece el límite conocido; no se improvisa un número.
+- No se afirma validación de uso, operación en un colegio ni 200 sesiones en producción.
+- No se proyectan secretos, el archivo `.env`, correos ni datos reales.
+- Frases prohibidas: «esto normalmente funciona», «los datos son reales», «ya validamos con usuarios» y «el video cuenta como demo».

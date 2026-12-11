@@ -1,5 +1,7 @@
 # Defensa E5 · cambios desde que se prepararon las láminas
 
+> **Histórico.** Esta hoja sirvió entre el 03-12 y el 10-12-2026. El [guion](Guion_Defensa.md) y las [diapositivas](Defensa_Final.pptx) del 10-12-2026 ya incorporan estos cambios y los de la release `v1.0.1`; donde las cifras difieran, valen las del guion.
+
 Las láminas y el guion de E5 se generaron el 03/12/2026, antes de integrar ENG-01/02/03, PROD-02/03, DATA-01 y QA-01. Esta hoja lista lo que cambió en la release `v1.0.0` para que cada voz actualice su parte **antes del ensayo**. No reemplaza el ensayo ni el acta.
 
 | Bloque del guion | Qué cambió | Dato que se puede mostrar o citar |

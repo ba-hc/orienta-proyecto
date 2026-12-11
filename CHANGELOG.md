@@ -11,6 +11,7 @@
 - `herramientas/figuras_informe.py`: figuras de sensibilidad, latencias, análisis operacional y secuencia UML; sensibilidad a las notas de la matriz.
 - `herramientas/exportar_informe.py`: exportación del informe a DOCX y PDF con índice, figuras y tablas.
 - Modelo de costos: la web del piloto pasa a 1 CPU (≈ USD 55–57 al mes) según la demanda medida.
+- Defensa E5 actualizada al estado final: 29 diapositivas (17 de exposición y 12 de respaldo) con el guion en las notas, guion de 18 bloques que suma 14:05, banco de 45 preguntas y plantilla de acta con los tiempos nuevos. `herramientas/verificar_e5.py` valida la estructura nueva.
 
 ## v1.0.1 · 10-12-2026
 
