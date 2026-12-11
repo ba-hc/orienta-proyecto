@@ -1,9 +1,27 @@
 # Cambios
 
-## Sin publicar
+## v1.0.1 · 10-12-2026
+
+Segunda release. Incorpora las duraciones de carrera, la consulta a O*NET y el cierre de la Fase 0 (release, merge y verificación) con su paquete de ejecución. La validación de usuarios y el lanzamiento comercial siguen pendientes (ver [gates](docs/release/gates.md)).
 
 ### Datos (DATA-01, #5)
 - Duración nominal publicada en 89 de 91 ofertas UdeC 2027 (antes 3/91), leída de las fichas oficiales de admisión UdeC el 10-12-2026 (extracto curado `data/extracto_duraciones_udec_2026.txt`, con SHA-256 por fila). En Artes Visuales y Astronomía la ficha declara etapas intermedias y se registra el total hasta el título profesional. Quedan sin dato explícito Traducción/Interpretación (13058: la ficha da totales distintos según el título) e Ingeniería Civil Primer Año Común (13068: la ficha no declara duración); el faltante no se convierte en cero.
+- Cotejo de duraciones (88 filas) y aranceles (92 filas) contra la ficha oficial y el Decreto U. de C. 2025-158; la diferencia 92/91 se explica por 4 filas del decreto sin oferta 2027.
+- Extracto de duraciones incluido en la imagen Docker.
+
+### Licencia y consulta O*NET (BIZ-01, #19)
+- Borrador de consulta a O*NET sobre la licencia aplicable al Mini-IP (LI-1), enviada el 10-12-2026; registro en `docs/release/ejecucion/registro_envio_onet.md`.
+
+### Release y verificación (REL-01, #21)
+- Tag `v1.0.0` y release de GitHub sobre `a883e19`; PR #41 mergeado (`93a478f`).
+- Verificación en seco: 180 filas válidas, 89/91 duración, 91/91 arancel; lote `1` no revertido.
+- Gates G0–G5 con evaluación y decisión registrada.
+
+### Evidencia (#28, SCI-04)
+- E2E (6/6) y auditoría web (18 pantallas, 0 violaciones axe 4.14.1) regenerados sobre `93a478f`; `PROD01_Cierre.md` con PR, SHA, revisor y HH.
+
+### Paquete de ejecución
+- `docs/release/ejecucion/`: CHECKLIST, cotejos, registros HH, reflexiones, revisiones y 17 archivos de evidencia.
 
 ## v1.0.0 · 10-12-2026
 
