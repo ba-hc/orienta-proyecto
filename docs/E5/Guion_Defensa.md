@@ -22,7 +22,7 @@ La demo dura 4 minutos porque vale el 25 % de la nota y un nivel 1 en ella repru
 | 10 | 08:30–09:45 | Mauro | Navegador | Demostración: privacidad y colegio |
 | 11 | 09:45–10:35 | Diego | 10 · Calidad medida | Calidad, costos y continuidad |
 | 12 | 10:35–11:10 | Diego | 11 · Capacidad | Calidad, costos y continuidad |
-| 13 | 11:10–11:40 | Diego | 12 · Validación con usuarios | Calidad, costos y continuidad |
+| 13 | 11:10–11:40 | Diego | 12 · Validación: el problema y el uso | Calidad, costos y continuidad |
 | 14 | 11:40–12:20 | Lucas | 13 · Costos | Calidad, costos y continuidad |
 | 15 | 12:20–12:50 | Lucas | 14 · Operable por terceros | Calidad, costos y continuidad |
 | 16 | 12:50–13:25 | Jorge | 15 · Entregado y pendiente | Cierre profesional |
@@ -112,7 +112,7 @@ Los 15 segundos restantes son para volver a las láminas; Diego empieza en la l�
 
 «Lo que acaban de ver está medido. 183 pruebas automáticas sin fallas cubren el 88 % del código y el 90,7 % de las ramas críticas, sobre la meta de 90. El recorrido completo pasa en Chromium, Firefox y WebKit, en computador y teléfono, y la herramienta axe no encuentra violaciones en 18 pantallas, aunque falta revisar con lector de pantalla. Con un curso completo, 50 sesiones durante diez minutos, el 95 % de las acciones respondió en 282 milisegundos, sin ninguna falla en treinta mil.
 
-De los 21 requisitos no funcionales, 12 se cumplen en lo medido, 7 son parciales, la disponibilidad no está acreditada porque no hay hosting, y la usabilidad sin ayuda está pendiente.»
+De los 21 requisitos no funcionales, 13 se cumplen en lo medido, 7 son parciales y solo la disponibilidad no está acreditada, porque no hay hosting.»
 
 ### 12 · Diego · 10:35–11:10 · lámina 11
 
@@ -120,7 +120,7 @@ De los 21 requisitos no funcionales, 12 se cumplen en lo medido, 7 son parciales
 
 ### 13 · Diego · 11:10–11:40 · lámina 12
 
-«Sobre la validación con usuarios, sin eufemismos. Validamos el problema con 156 estudiantes y 36 apoderados, y eso nos llevó a comparar sin declarar ganadora. Diez orientadores y directivos declararon interés en evaluarla: es una señal, no una compra. La validación de uso con cinco personas está diseñada, pero no se ejecutó en esta entrega por decisión del coordinador. Por eso no afirmamos que se entienda sin ayuda, y el piloto con estudiantes queda bloqueado hasta hacerla.»
+«Validamos en dos niveles. El problema, con 156 estudiantes y 36 apoderados: eso nos llevó a comparar sin ganadora. Y el uso: cinco adultos externos hicieron las cinco tareas del protocolo. Cuatro de cinco compararon sin ayuda, el 80 % que exigíamos, con una mediana de 220 segundos. Quien no lo logró nos dice qué mejorar: la pantalla de comparar. Son adultos, no estudiantes, así que no lo extrapolamos.»
 
 ### 14 · Lucas · 11:40–12:20 · lámina 13
 
@@ -134,13 +134,13 @@ Operar un piloto con un colegio cuesta unos 56 dólares al mes. Con soporte, son
 
 ### 16 · Jorge · 12:50–13:25 · lámina 15
 
-«Cerramos como un contrato. Entregamos el software en la release 1.0.1, desplegable con Docker y con la CI en verde; el informe final, el SRS y los siete artefactos de diseño; y manuales, runbook, DPIA y la autoevaluación de seguridad. Quedan abiertos, y lo decimos explícitamente: la validación de uso, la revisión legal, la respuesta de O*NET sobre la licencia, la prueba de penetración y verificar las 200 sesiones en el proveedor.
+«Cerramos como un contrato. Entregamos el software en la release 1.0.1 con la CI en verde; el informe final, el SRS y los siete artefactos; manuales, runbook, DPIA y la autoevaluación de seguridad; y la validación de uso, con cuatro de cinco participantes que comparan sin ayuda. Lo que sigue depende de terceros: la revisión legal, la respuesta de O*NET sobre la licencia, la prueba de penetración y medir las 200 sesiones en el proveedor.
 
 Nuestra responsabilidad: Orienta no se usa con estudiantes reales hasta cumplir esas condiciones.»
 
 ### 17 · Jorge · 13:25–13:55 · lámina 16
 
-«Tres lecciones. Funcionó separar lo medido de lo afirmado: cada cifra que vieron tiene método, entorno y commit. Funcionó usar las ciencias como herramienta: encontraron un defecto de seguridad y corrigieron el costo. Y lo que haríamos distinto: validar con usuarios en la semana doce, sobre el primer recorrido navegable, y registrar horas y actas cada semana, no al final.»
+«Tres lecciones. Funcionó separar lo medido de lo afirmado: cada cifra tiene método, entorno y commit. Funcionó usar las ciencias como herramienta: encontraron un defecto de seguridad y corrigieron el costo. Y haríamos distinto: validar antes, en la semana doce, porque la validación llegó al cierre y aún mostró qué mejorar; y registrar horas y actas cada semana.»
 
 ### 18 · Jorge · 13:55–14:05 · lámina 17
 
@@ -188,6 +188,6 @@ A los 15 minutos la comisión corta la exposición y lo que no se alcanzó a dec
 - Se recortan ejemplos, nunca limitaciones: si Diego entra después de 10:00, cada voz siguiente omite su última frase.
 - No se leen las láminas: las notas son apoyo y cada cifra se dice una sola vez.
 - Ante una cifra que no está medida se dice «no lo medimos» y se ofrece el límite conocido; no se improvisa un número.
-- No se afirma validación de uso, operación en un colegio ni 200 sesiones en producción.
+- No se afirma operación en un colegio ni 200 sesiones en producción, y la validación de uso se presenta como lo que es: 5 adultos, no estudiantes.
 - No se proyectan secretos, el archivo `.env`, correos ni datos reales.
-- Frases prohibidas: «esto normalmente funciona», «los datos son reales», «ya validamos con usuarios» y «el video cuenta como demo».
+- Frases prohibidas: «esto normalmente funciona», «los datos son reales», «validamos con estudiantes» y «el video cuenta como demo».

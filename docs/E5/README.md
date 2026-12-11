@@ -29,7 +29,7 @@ Preparación de la defensa de 15 minutos y 10 minutos de preguntas. Reúne guion
 
 - La demo debe ejecutarse sobre una versión identificada por commit. Si el ensayo se hace sobre otra rama, el SHA se registra en el acta.
 - Los datos son sintéticos. No se usan RUT, nombres reales, correos personales ni respuestas de estudiantes.
-- No se afirma validación de uso con personas, operación en un colegio, TLS de un proveedor ni 200 sesiones en producción.
+- La validación de uso se hizo con 5 adultos externos (4/5 sin ayuda); no se afirma validación con estudiantes, operación en un colegio, TLS de un proveedor ni 200 sesiones en producción.
 - El video contingente solo se usa si la docente lo autoriza. No reemplaza la demo en vivo por defecto.
 - Las voces propuestas son una planificación. La participación efectiva se acredita con el acta, no con este documento.
 

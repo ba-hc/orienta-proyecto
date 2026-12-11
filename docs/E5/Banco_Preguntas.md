@@ -60,13 +60,13 @@ Respuestas de referencia actualizadas al 10-12-2026 (informe final v3.0, `main` 
 
 **25. ¿Cero violaciones de axe prueba WCAG AA?** No: cubre los criterios automatizables en 18 pantallas. Falta la revisión con lector de pantalla (NVDA y Orca, M-08), por eso U01 queda parcial. *Diego.*
 
-**26. ¿Qué RNF no se cumplen?** D01 (disponibilidad) no está acreditado porque no hay hosting; U02 (comparar sin ayuda) está pendiente; siete son parciales: R01, D02, S03, S05, U01, P01 y P02. *Diego.*
+**26. ¿Qué RNF no se cumplen?** D01 (disponibilidad) no está acreditado porque no hay hosting, y siete son parciales: R01, D02, S03, S05, U01, P01 y P02. Los otros 13 se cumplen en lo medido, incluido U02 tras la validación de uso. *Diego.*
 
 **27. ¿Qué defectos encontraron?** Trece, cada uno con el mecanismo que lo detectó: por ejemplo, D-01 solo en el navegador, D-04 y D-05 solo en PostgreSQL y D-12 solo en el análisis cuantitativo. Las limitaciones abiertas son L-01 a L-11. *Diego.*
 
-**28. ¿Por qué no hicieron la validación de uso?** Por decisión del coordinador se priorizó el cierre técnico. Está diseñada: cinco tareas con personas externas, consentimiento y meta de 4 de 5 sin ayuda. Sin ella no afirmamos usabilidad y el piloto queda bloqueado. Fue el principal error de proceso. *Jorge.*
+**28. ¿Cómo fue la validación de uso?** Cinco adultos externos al equipo, con consentimiento registrado, hicieron las cinco tareas del protocolo (25 registros en `docs/E4/validacion_usuarios.csv`). 4 de 5 completaron la comparación sin ayuda (80 %, el umbral de RNF-U02), con mediana de 220 s (170–260). 24 de 25 tareas se completaron y 20 de 25 sin ayuda. *Diego.*
 
-**29. ¿Sirven los tests, el E2E o la IA como validación?** No: verifican el software, no la comprensión de una persona. Tampoco los datos sintéticos. *Diego.*
+**29. ¿Qué aprendieron de quien no lo logró?** P05 necesitó ayuda para buscar, comparar y administrar la cuenta, y no completó la comparación. La pantalla de comparar es la primera mejora. Límite: muestra intencional de adultos, no de estudiantes; se repite con 3.º–4.º medio en el piloto. *Diego.*
 
 **30. ¿Qué validación sí hicieron?** La del concepto en mayo (156 estudiantes y 36 apoderados) y una encuesta a 10 compradores potenciales: 10/10 interés en evaluarla y 7/10 prefieren CLP 6 000–8 000 por estudiante. Es una señal de interés, no de compra. *Diego.*
 
@@ -92,13 +92,13 @@ Respuestas de referencia actualizadas al 10-12-2026 (informe final v3.0, `main` 
 
 **39. ¿Cuánto hizo la IA?** Parte del código y de los documentos, declarado en el Anexo H. Todo pasa por la CI, las pruebas y los ADR. No se generaron participantes, firmas, horas ni actas, y defender lo entregado es responsabilidad del equipo (riesgo R17). *Jorge.*
 
-**40. ¿Qué harían distinto?** Validar con cinco personas en S12–13 sobre el primer recorrido navegable; registrar horas y actas cada semana; fijar el instrumento y su licencia antes de programar la puntuación; correr la CI sobre la base de producción desde el primer commit. *Jorge.*
+**40. ¿Qué harían distinto?** Validar antes, en S12–13, sobre el primer recorrido navegable (la validación llegó al cierre); registrar horas y actas cada semana; fijar el instrumento y su licencia antes de programar la puntuación; correr la CI sobre la base de producción desde el primer commit. *Jorge.*
 
 ## Preguntas de presión
 
 **41. «Eso no es un test vocacional».** Correcto: es una exploración de intereses con un cuestionario oficial y una comparación factual. La pantalla dice que no es un diagnóstico. *Benjamín.*
 
-**42. «Sin validación de uso, ¿para qué sirve?»** Es un sistema verificado y operable, listo para un estudio con personas. No afirmamos eficacia; la validación es la condición siguiente, no un resultado. *Diego.*
+**42. «Cinco personas no prueban nada».** Correcto para extrapolar: no lo hacemos. Sirven para lo que exige el protocolo, detectar problemas de uso y verificar el umbral de 4 de 5, y ya mostraron qué mejorar. *Diego.*
 
 **43. «¿La demo es real o grabada?»** Real, sobre la versión congelada con datos sintéticos. Si se usa el entorno de respaldo se declara; el video solo con autorización previa. *Lucas.*
 
