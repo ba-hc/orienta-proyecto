@@ -33,7 +33,7 @@ Segunda release. Incorpora las duraciones de carrera, la consulta a O*NET y el c
 - E2E (6/6) y auditoría web (18 pantallas, 0 violaciones axe 4.14.1) regenerados sobre `93a478f`; `PROD01_Cierre.md` con PR, SHA, revisor y HH.
 
 ### Paquete de ejecución
-- `docs/release/ejecucion/`: CHECKLIST, cotejos, registros HH, reflexiones, revisiones y 17 archivos de evidencia.
+- `docs/release/ejecucion/`: CHECKLIST, cotejos, revisiones y 17 archivos de evidencia; los registros HH y reflexiones individuales de Jorge, con plantillas para los demás integrantes.
 
 ## v1.0.0 · 10-12-2026
 
