@@ -28,7 +28,9 @@ from orienta.security import (
     MFA_SESSION_KEY,
     PIISanitizingFilter,
     decrypt_secret,
+    mfa_locked,
     pseudonym,
+    register_mfa_failure,
     read_link,
     sign_link,
     totp_at,
@@ -238,6 +240,42 @@ class MFATests(TestCase):
         self.assertIsNone(verify_totp(secret, totp_at(secret, counter), last_counter=accepted))
         self.assertIsNone(verify_totp(secret, "12345"))
         self.assertIsNone(verify_totp(secret, "abcdef"))
+
+    def _confirm(self):
+        device, secret = self._enroll()
+        counter = int(timezone.now().timestamp() // 30)
+        self.client.post(reverse("mfa_setup"), {"code": totp_at(secret, counter)})
+        session = self.client.session
+        session.pop(MFA_SESSION_KEY, None)
+        session.save()
+        return device, secret
+
+    def test_mfa_verification_is_rate_limited(self):
+        # 5 códigos erróneos en 15 min bloquean incluso el correcto (P(acierto) = 3/10^6 por intento).
+        _device, secret = self._confirm()
+        for _ in range(5):
+            self.assertEqual(
+                self.client.post(reverse("mfa_verify"), {"code": "000000"}).status_code, 400
+            )
+        counter = int(timezone.now().timestamp() // 30) + 1
+        locked = self.client.post(reverse("mfa_verify"), {"code": totp_at(secret, counter)})
+        self.assertEqual(locked.status_code, 429)
+        self.assertNotIn(MFA_SESSION_KEY, self.client.session)
+        self.assertTrue(AuditEvent.objects.filter(kind="mfa_locked").exists())
+
+    def test_mfa_failures_reset_after_success_and_expire(self):
+        _device, secret = self._confirm()
+        for _ in range(4):
+            self.client.post(reverse("mfa_verify"), {"code": "000000"})
+        counter = int(timezone.now().timestamp() // 30) + 1
+        ok = self.client.post(reverse("mfa_verify"), {"code": totp_at(secret, counter)})
+        self.assertEqual(ok.status_code, 302)
+        self.assertFalse(mfa_locked(self.staff.pk))
+        # La ventana mensual cuenta aparte: 100 fallos en 30 días bloquean.
+        for _ in range(100):
+            register_mfa_failure(self.staff.pk)
+        ThrottleBucket.objects.filter(key=pseudonym("mfa-15m", str(self.staff.pk))).delete()
+        self.assertTrue(mfa_locked(self.staff.pk))
 
     def test_open_redirect_is_rejected_after_mfa(self):
         _device, secret = self._enroll()
