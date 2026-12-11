@@ -1,0 +1,17 @@
+{
+  "fuente": "docs/antecedentes/Matriz_Decision_E2.csv",
+  "metodo": "10 000 corridas; cada una de las 21 notas cambia de forma independiente en -1, 0 o +1 con igual probabilidad (acotada a 1..5); pesos base. Semilla 20261211.",
+  "gana": {
+    "ALT1": 7824,
+    "ALT2": 2176,
+    "ALT3": 0
+  },
+  "prob_gana_ALT1": 0.7824,
+  "margen_ALT1_menos_ALT2": {
+    "media": 0.365,
+    "p05": -0.45,
+    "p95": 1.15
+  },
+  "umbral_analitico_EVO": 0.1915,
+  "margen_pesos_min": 0.132
+}

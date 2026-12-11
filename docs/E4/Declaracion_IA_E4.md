@@ -33,7 +33,7 @@ Se conservan las fuentes y licencias declaradas en [Exposición y licencias](../
 
 | Documento | Asistencia | Revisión humana |
 | --- | --- | --- |
-| [Informe_Final.md](Informe_Final.md) v2.0 | Actualización al corte `v1.0.0` (Claude, a pedido del coordinador, 10/12/2026) | Pendiente |
+| [Informe_Final.md](Informe_Final.md) v3.0 | Reescritura completa contra el enunciado y la rúbrica R4, mediciones de demanda de CPU, figuras y exportación (Claude, a pedido del coordinador, 10/12/2026); corrección del límite de intentos del segundo factor (`f087491`) | Pendiente |
 | [Matriz_R4.md](Matriz_R4.md) | Trazabilidad de criterios | Pendiente por área |
 | [gestion/](gestion/README.md) | Plan, riesgos, costos y plantillas | Pendiente de HH y actas |
 | [Manifiesto_Paquete.md](Manifiesto_Paquete.md) | Índice y estado | Pendiente |

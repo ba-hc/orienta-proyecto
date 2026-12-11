@@ -6,7 +6,7 @@
 
 | Documento | Ruta | Estado |
 | --- | --- | --- |
-| Informe final v2.0 | [Markdown](Informe_Final.md) · [DOCX](Informe_Final.docx) · [PDF](Informe_Final.pdf) | Listo; validación de usuarios declarada pendiente |
+| Informe final v3.0 | [Markdown](Informe_Final.md) · [DOCX](Informe_Final.docx) · [PDF](Informe_Final.pdf) | Listo; estructura del enunciado y criterios R4; validación de uso declarada pendiente |
 | SRS v3.0 | [Markdown](SRS_v3_Final.md) · [DOCX](SRS_v3_Final.docx) · [PDF](SRS_v3_Final.pdf) | Listo; falta la aprobación cruzada |
 | Matriz R4 | [Matriz_R4.md](Matriz_R4.md) | Actualizada con la evidencia E4 |
 | ADR | [ADR-001..004](../adr/) | Aceptadas |
@@ -47,7 +47,9 @@ python3 herramientas/verificar_e4.py                 # enlaces del paquete E4
 python3 herramientas/verificar_antecedentes.py       # paquete E2 y hashes
 sha256sum -c docs/E4/Paquete_E4.sha256               # exportaciones E4
 .venv/bin/coverage run --branch --source=orienta manage.py test tests --noinput
-python herramientas/exportar_documentos.py docs/E4/Informe_Final.md docs/E4/SRS_v3_Final.md --pdf
+python3 herramientas/figuras_informe.py
+.venv/bin/python herramientas/exportar_informe.py docs/E4/Informe_Final.md
+python herramientas/exportar_documentos.py docs/E4/SRS_v3_Final.md --pdf
 ```
 
 ## 5. Qué falta para declararlo completo

@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-11T01:10:56.187920+00:00",
+  "commit": "6270530",
+  "metodo": "Ley de utilización D_k = U_k / X. U_k: CPU-segundos por segundo de cada grupo de procesos en una ventana estable de la fase de carga (se descartan los bordes); X: operaciones / duración de la fase de carga. Muestreo de /proc cada 1 s.",
+  "cpus": 2,
+  "usuarios_virtuales": 50,
+  "servidor": "gunicorn 3 workers × 8 threads",
+  "ventana_segundos": 148.5,
+  "rendimiento_ops_s": 49.89,
+  "latencia": {
+    "p50_ms": 170.5,
+    "p95_ms": 328.2,
+    "p99_ms": 358.7
+  },
+  "fallas": 0,
+  "utilizacion_cpu": {
+    "servidor": 0.36,
+    "base": 0.082,
+    "cliente": 0.052
+  },
+  "utilizacion_total_sobre_capacidad": 0.247,
+  "demanda_ms_por_operacion": {
+    "servidor": 7.21,
+    "base": 1.64,
+    "cliente": 1.05
+  },
+  "demanda_total_ms": 9.89,
+  "demanda_servicio_ms": 8.84,
+  "x_max_predicho_ops_s": 202.1,
+  "evidencia_carga": "evidencia/carga_demanda_cpu_50.json",
+  "limites": "Equipo local compartido por servidor, base y cliente; HTTP por loopback, sin TLS ni red. Supone demanda independiente de la carga y la CPU como único cuello de botella."
+}

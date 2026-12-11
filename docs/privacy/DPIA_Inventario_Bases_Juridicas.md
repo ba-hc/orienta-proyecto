@@ -45,7 +45,7 @@ No se recogen: nombre, RUT, correo, teléfono, fecha de nacimiento, IP en claro,
 | --- | --- | --- | --- | --- | --- | --- |
 | R1 | Acceso a procesos ajenos | Media | Alta | Consultas filtradas por propietario; 404 sin confirmar existencia | `test_cross_account_routes_return_404` | Bajo |
 | R2 | Fuerza bruta / credential stuffing | Media | Media | Límite persistente por IP y alias (HMAC); contador de sesión | `ThrottleTests` | Bajo-medio (sin CAPTCHA) |
-| R3 | Robo de cuenta con privilegios | Baja | Alta | TOTP obligatorio, sin reutilización de códigos, secreto cifrado | `MFATests` | Bajo |
+| R3 | Robo de cuenta con privilegios | Baja | Alta | TOTP obligatorio, sin reutilización de códigos, secreto cifrado y límite de 5 fallos en 15 min y 100 en 30 días por usuario | `MFATests` | Bajo |
 | R4 | Fuga de respuestas desde la base o un respaldo | Baja | Alta | AES-256-GCM por respuesta; clave fuera de la base; rotación | `KeyRotationTests` | Medio: sin KMS ni HSM |
 | R5 | Identificadores en logs | Media | Media | Filtro que borra correo, RUT, UUID y query strings; sin logs de acceso | `test_log_filter_removes_identifiers` | Bajo |
 | R6 | Cuenta suprimida que reaparece al restaurar | Baja | Media | Lápidas fuera de la base + `reaplicar_supresiones` | `test_deletions_are_reapplied_after_restoring_an_old_backup` | Bajo, si el registro externo se respalda aparte |

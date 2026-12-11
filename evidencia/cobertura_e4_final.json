@@ -1,0 +1,56 @@
+{
+  "commit": "f087491",
+  "fecha": "2026-12-11",
+  "entorno": "SQLite local, Python 3.13 (la CI repite la suite sobre PostgreSQL 17)",
+  "pruebas": 183,
+  "comando": "coverage run --branch --source=orienta manage.py test tests --noinput",
+  "global": {
+    "lineas_y_ramas": "88.1 %",
+    "lineas": "2528/2804",
+    "ramas": "618/766"
+  },
+  "modulos_criticos": {
+    "orienta/domain.py": {
+      "lineas_y_ramas": "96.0 %",
+      "ramas": "31/34"
+    },
+    "orienta/riasec.py": {
+      "lineas_y_ramas": "96.2 %",
+      "ramas": "34/36"
+    },
+    "orienta/security.py": {
+      "lineas_y_ramas": "96.1 %",
+      "ramas": "43/50"
+    },
+    "orienta/institutions.py": {
+      "lineas_y_ramas": "95.0 %",
+      "ramas": "39/44"
+    },
+    "orienta/catalogue.py": {
+      "lineas_y_ramas": "100.0 %",
+      "ramas": "24/24"
+    },
+    "orienta/enrichment.py": {
+      "lineas_y_ramas": "98.3 %",
+      "ramas": "29/30"
+    },
+    "orienta/occupations.py": {
+      "lineas_y_ramas": "90.8 %",
+      "ramas": "45/52"
+    }
+  },
+  "ramas_criticas": {
+    "cubiertas": 245,
+    "total": 270,
+    "porcentaje": 90.7
+  },
+  "sin_cobertura_unitaria": {
+    "orienta/management/commands/respaldar.py": "0 % (se ejerce en el job docker de la CI y en el simulacro de restauración)",
+    "orienta/management/commands/restaurar.py": "0 % (ídem)",
+    "orienta/backups.py": "53.8 %"
+  },
+  "umbrales": {
+    "global": ">= 80 %",
+    "ramas_criticas": ">= 90 %"
+  }
+}

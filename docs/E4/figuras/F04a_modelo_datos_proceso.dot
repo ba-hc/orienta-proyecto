@@ -1,0 +1,42 @@
+digraph G {
+rankdir=TB; graph [fontname="Roboto", bgcolor="white", pad="0.15", nodesep="0.25", ranksep="0.5", fontsize=13, label="a) Proceso del estudiante y establecimientos. Pata de gallo = muchos; barra = uno; trazo grueso = relación 1:1. FK del titular: CASCADE.", labelloc=b];
+node [shape=plain, fontname="Roboto"]; edge [color="#53677B", dir=both, arrowsize=0.8, penwidth=1.2];
+subgraph cluster_0 { label="Proceso del estudiante"; style="rounded,dashed"; color="#8A96A3"; fontsize=14; fontname="Roboto";
+"User" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>User</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">username = alias UNIQUE</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">password PBKDF2</FONT></TD></TR></TABLE>>];
+"ConsentRecord" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>ConsentRecord</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(user, notice_version)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">age_band; basis</FONT></TD></TR></TABLE>>];
+"Process" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Process</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UUID PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">owner 1:1 CASCADE</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">instrument / scoring version</FONT></TD></TR></TABLE>>];
+"InterestResponse" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>InterestResponse</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(process, item)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">encrypted_value AES-GCM</FONT></TD></TR></TABLE>>];
+"RiasecResult" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>RiasecResult</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">process 1:1</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">CHECK 0 ≤ R..C ≤ 20</FONT></TD></TR></TABLE>>];
+"Priority" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Priority</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(process, dimension)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">CHECK level 1..3</FONT></TD></TR></TABLE>>];
+"SavedOffer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>SavedOffer</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(process, offer)</FONT></TD></TR></TABLE>>];
+"Comparison" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Comparison</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">process 1:1</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">CHECK offer_a ≠ offer_b</FONT></TD></TR></TABLE>>];
+"TOTPDevice" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>TOTPDevice</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">user 1:1</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">encrypted_secret</FONT></TD></TR></TABLE>>];
+}
+subgraph cluster_1 { label="Establecimientos (tenant)"; style="rounded,dashed"; color="#8A96A3"; fontsize=14; fontname="Roboto";
+"Organization" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Organization</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">slug UNIQUE</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">seats; active</FONT></TD></TR></TABLE>>];
+"Membership" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Membership</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(user, organization)</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">role admin | orientador</FONT></TD></TR></TABLE>>];
+"Cohort" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Cohort</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">UNIQUE(org, name, year)</FONT></TD></TR></TABLE>>];
+"Invitation" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Invitation</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">token_hash UNIQUE</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">CHECK estudiante ⇒ cohort</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">guardian_authorization</FONT></TD></TR></TABLE>>];
+"Enrollment" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#223C6A"><TR><TD BGCOLOR="#223C6A"><FONT COLOR="white" POINT-SIZE="13"><B>Enrollment</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">id PK</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">user 1:1</FONT></TD></TR><TR><TD ALIGN="LEFT"><FONT POINT-SIZE="11">share_progress</FONT></TD></TR></TABLE>>];
+}
+"Offer" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#8A96A3"><TR><TD BGCOLOR="#E9ECEF"><B>Offer</B><BR/><FONT POINT-SIZE="10">(otra figura)</FONT></TD></TR></TABLE>>];
+"MappingReview" [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4" COLOR="#8A96A3"><TR><TD BGCOLOR="#E9ECEF"><B>MappingReview</B><BR/><FONT POINT-SIZE="10">(otra figura)</FONT></TD></TR></TABLE>>];
+"ConsentRecord" -> "User" [arrowtail=crow, arrowhead=tee];
+"Process" -> "User" [arrowtail=tee, arrowhead=tee, penwidth=2];
+"InterestResponse" -> "Process" [arrowtail=crow, arrowhead=tee];
+"RiasecResult" -> "Process" [arrowtail=tee, arrowhead=tee, penwidth=2];
+"Priority" -> "Process" [arrowtail=crow, arrowhead=tee];
+"SavedOffer" -> "Process" [arrowtail=crow, arrowhead=tee];
+"SavedOffer" -> "Offer" [arrowtail=crow, arrowhead=tee];
+"Comparison" -> "Process" [arrowtail=tee, arrowhead=tee, penwidth=2];
+"Comparison" -> "Offer" [arrowtail=crow, arrowhead=tee];
+"Membership" -> "User" [arrowtail=crow, arrowhead=tee];
+"Membership" -> "Organization" [arrowtail=crow, arrowhead=tee];
+"Cohort" -> "Organization" [arrowtail=crow, arrowhead=tee];
+"Invitation" -> "Organization" [arrowtail=crow, arrowhead=tee];
+"Invitation" -> "Cohort" [arrowtail=crow, arrowhead=tee];
+"Enrollment" -> "User" [arrowtail=tee, arrowhead=tee, penwidth=2];
+"Enrollment" -> "Cohort" [arrowtail=crow, arrowhead=tee];
+"TOTPDevice" -> "User" [arrowtail=tee, arrowhead=tee, penwidth=2];
+"MappingReview" -> "User" [arrowtail=crow, arrowhead=tee];
+}

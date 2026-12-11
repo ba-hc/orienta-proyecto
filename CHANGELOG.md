@@ -1,5 +1,17 @@
 # Cambios
 
+## Sin publicar
+
+### Seguridad
+- El segundo factor (TOTP) del personal ahora limita los intentos: 5 fallos en 15 minutos o 100 en 30 días bloquean al usuario (NIST SP 800-63B §5.2.2). Antes, quien conociera la contraseña podía adivinar el código en unas 2 horas. Encontrado en el análisis criptográfico del informe E4.
+
+### Documentación y medición
+- Informe final E4 v3.0 con la estructura del enunciado y los 12 criterios de R4: resumen ejecutivo, 8 capítulos, 42 tablas, 9 figuras y anexos (ABET, bitácora, riesgos, instrumentos, manuales, gestión, IA).
+- `herramientas/demanda_cpu.py`: demanda de CPU por operación con la ley de utilización (50 y 200 sesiones).
+- `herramientas/figuras_informe.py`: figuras de sensibilidad, latencias, análisis operacional y secuencia UML; sensibilidad a las notas de la matriz.
+- `herramientas/exportar_informe.py`: exportación del informe a DOCX y PDF con índice, figuras y tablas.
+- Modelo de costos: la web del piloto pasa a 1 CPU (≈ USD 55–57 al mes) según la demanda medida.
+
 ## v1.0.1 · 10-12-2026
 
 Segunda release. Incorpora las duraciones de carrera, la consulta a O*NET y el cierre de la Fase 0 (release, merge y verificación) con su paquete de ejecución. La validación de usuarios y el lanzamiento comercial siguen pendientes (ver [gates](docs/release/gates.md)).
